@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"><head><script>document.documentElement.classList.add("js")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grassroots Sports School</title>
+<meta name="description" content="Year-round, holistic multi-sport education focused on skill development, physical literacy, social-emotional growth and healthy lifestyles.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--c:#6a4fb0}
+*{box-sizing:border-box}
+:root{color-scheme:light;--n:#023852;--a:#f7a832;--ink:#12212b;--mute:#566673;--line:#e1e7ec;--soft:#f3f6f8;--r:12px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Outfit,sans-serif;line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,40px)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,100% - 2*max(5vw,16px));margin:0 auto}
+.band{padding-block:clamp(56px,8vw,96px)}.soft{background:var(--soft)}
+.kick{color:color-mix(in srgb,var(--c) 70%,#000);font-weight:600;font-size:14px;margin:0 0 6px;letter-spacing:.02em}
+.mute{color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--a);color:#0b1d29;font-weight:600;text-decoration:none;border:2px solid var(--a);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.kf{background:var(--n);color:#dbe7ef;font-size:13px}
+.kf .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
+.kf a{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.kf img{height:16px;width:auto}
+.kf .kfo{opacity:.85}.kf a:hover{color:#fff}
+@media(max-width:560px){.kf .kfo{display:none}}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand b{font:700 18px Outfit,sans-serif}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px;white-space:nowrap;color:var(--mute)}
+.top nav a:hover{color:var(--ink);background:var(--soft)}
+@media(max-width:820px){.top .wrap{flex-direction:column;align-items:stretch;gap:0;padding-block:8px}.top nav{margin:0 -8px}}
+.pb{--c:var(--n);width:56px;height:56px;flex:none;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 6px 16px rgba(2,30,45,.18);overflow:hidden}
+.pb svg{width:52%;height:52%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pb.logo{background:#fff}.pb.logo img{width:84%;height:84%;object-fit:contain}.pb.logo.full img{width:100%;height:100%}
+.pb.sm{width:40px;height:40px;box-shadow:none}
+.pb.xl{width:clamp(84px,10vw,120px);height:clamp(84px,10vw,120px);box-shadow:0 0 0 5px rgba(255,255,255,.9),0 14px 40px rgba(0,0,0,.35);animation:pop .8s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+.hero{position:relative;color:#fff;background:#011c2a;overflow:hidden;min-height:min(88vh,760px);display:flex;align-items:flex-end}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);animation:kb 22s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,20,30,.1) 0%,rgba(1,20,30,.55) 45%,rgba(1,20,30,.94) 100%),linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,transparent),transparent 60%)}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--c);z-index:2}
+.hin{position:relative;z-index:1;padding-block:clamp(48px,8vw,96px)}
+.hin>*:not(.pb){animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}.hin>:nth-child(3){animation-delay:.1s}.hin>:nth-child(4){animation-delay:.18s}.hin>:nth-child(5){animation-delay:.26s}.hin>:nth-child(6){animation-delay:.34s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.hk{margin:22px 0 6px;color:var(--a);font-weight:600}
+.hero h1{font-size:clamp(42px,7vw,86px);margin:0}
+.tag{font:italic 500 18px Inter,sans-serif;color:#d2e1ea;margin:8px 0 0}
+.lead{font-size:clamp(17px,1.8vw,20px);color:#e1ecf3;max-width:58ch;margin:16px 0 26px}
+.doors{display:flex;gap:12px;flex-wrap:wrap}
+.stats{background:var(--n);color:#fff;padding-block:34px}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:20px 10px;text-align:center}
+.stats b{display:block;font:700 clamp(30px,3.6vw,44px)/1 Outfit,sans-serif;color:var(--a)}.stats span{color:#c4d6e2;font-size:14px}
+.facts{border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.facts .wrap>div{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:22px 20px 22px 0}
+.facts .wrap>div+div{border-left:1px solid var(--line);padding-left:20px}
+@media(max-width:720px){.facts .wrap>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.fi{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:10px;background:var(--soft);fill:none;stroke:var(--n);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.facts span{font-size:13px;color:var(--mute);font-weight:500}.facts b{font-weight:600;font-size:15.5px}
+.leadp{display:inline-flex;align-items:center;gap:8px}.leadp img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top}
+.mv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+@media(max-width:900px){.mv{grid-template-columns:1fr}}
+.mvc{border-radius:var(--r);padding:28px;border:1px solid var(--line);border-top:6px solid var(--c);box-shadow:0 10px 30px rgba(2,56,82,.06)}
+.mi{width:42px;height:42px;fill:none;stroke:var(--c);stroke-width:1.7;margin-bottom:10px}
+.mvc span{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.mvc p{font:600 20px/1.35 Outfit,sans-serif;margin:0}
+.mva{display:flex;align-items:center}.mva p{color:var(--mute);margin:0}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
+.feats div{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--r);background:#fff;border:1px solid var(--line);font-weight:500}
+.ck{width:32px;height:32px;flex:none;padding:7px;border-radius:50%;background:var(--c);fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gal{display:grid;gap:12px;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:clamp(150px,19vw,250px)}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.gal img:first-child{grid-row:span 2}.gal.g4 img:nth-child(4){grid-column:span 2}.gal.g3{grid-template-columns:2fr 1fr}
+@media(max-width:620px){.gal,.gal.g3{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal img:first-child{grid-column:span 2;grid-row:auto}.gal.g4 img:nth-child(4){grid-column:auto}}
+.path3{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.path3>div{flex:1 1 200px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:24px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.path3>div.on{border:2px solid var(--c);box-shadow:0 12px 30px rgba(2,56,82,.12)}
+.path3 b{font:600 17px Outfit,sans-serif}.path3 span{font-size:13px;color:var(--mute)}
+.path3 .arr{font-size:28px;color:var(--c);flex:none}
+@media(max-width:700px){.path3 .arr{transform:rotate(90deg);width:100%;text-align:center}}
+.steps7{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:20px}
+.steps7 div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:4px}
+.steps7 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 14px Outfit,sans-serif;margin-bottom:6px}
+.steps7 b{font:600 16px Outfit,sans-serif}.steps7 span{font-size:13.5px;color:var(--mute)}
+.socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:20px}
+.socials a,.ways a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:18px;border-radius:var(--r);background:#fff;border:1px solid var(--line);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.socials a:hover,.ways a:hover{box-shadow:0 12px 28px rgba(2,56,82,.12);transform:translateY(-2px)}
+.socials svg,.ways svg{grid-row:span 2;width:46px;height:46px;padding:11px;border-radius:50%;background:var(--c);fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.socials b,.ways b{font:600 17px Outfit,sans-serif}.socials span,.ways span{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.embed{margin-top:20px}
+.coachband{background:var(--n);color:#fff;padding-block:30px}
+.cb{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cb>div{display:flex;align-items:center;gap:16px}.cb b{display:block;font:600 20px Outfit,sans-serif}.cb span{color:#c4d6e2}
+.gi{width:50px;height:50px;padding:12px;border-radius:50%;background:var(--a);fill:none;stroke:#0b1d29;stroke-width:1.7;flex:none}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+.ways{display:grid;gap:12px}
+footer{background:#011c2a;color:#b9cddb;padding-block:44px;border-top:6px solid var(--c);font-size:14.5px}
+footer .fl img{height:30px;width:auto}footer p{max-width:70ch}footer a{color:#fff}.fsm{font-size:14px}
+
+.plogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:20px}.plogos span{background:#fff;border:1px solid var(--line);border-radius:var(--r);height:112px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.plogos img{max-height:58px;max-width:100%;object-fit:contain}.plogos small{font-size:12px;font-weight:600;color:var(--mute)}
+
+/* brighter, happier look */
+.hero{background:#0d3b55}
+.hero::after{background:linear-gradient(90deg,rgba(2,40,60,.78) 0%,rgba(2,40,60,.45) 45%,rgba(2,40,60,0) 80%),linear-gradient(180deg,transparent 55%,rgba(2,40,60,.45) 100%)}
+.hero .tag,.hero .lead{color:#f2f7fa}
+.soft{background:color-mix(in srgb,var(--c) 7%,#f8fbfd)}
+.stats{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--n);padding-block:40px;border-bottom:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.stats b{color:var(--n)}
+.stats .wrap>div{position:relative;padding-top:14px}
+.stats .wrap>div::before{content:"";position:absolute;top:0;left:50%;width:34px;height:5px;border-radius:5px;background:var(--c);transform:translateX(-50%)}
+.stats span{color:#3d5361;font-weight:500}
+.coachband{background:linear-gradient(90deg,#fff3dc,#fff8ea);color:var(--n);border-block:1px solid #f6dfb2}
+.cb span{color:var(--mute)}
+.mvc{background:#fff;transition:transform .25s,box-shadow .25s}.mvc:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(2,56,82,.1)}
+.gal img{transition:transform .5s}.gal a:hover img,.gal>*:hover img{transform:scale(1.04)}
+
+/* ---------- motion ---------- */
+.prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--c),var(--a));z-index:50;pointer-events:none}
+.js .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.rl{transform:translateX(-40px)}.js .rv.rr{transform:translateX(40px)}.js .rv.rl.in,.js .rv.rr.in{transform:none}
+.hero .pb.xl{animation:pop .8s cubic-bezier(.2,1.4,.4,1) backwards,bob 5s ease-in-out 1s infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hbg{will-change:transform}
+.hero h1{background:linear-gradient(100deg,#fff 40%,color-mix(in srgb,var(--a) 70%,#fff) 50%,#fff 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .9s cubic-bezier(.2,.8,.2,1) .1s backwards,shine 3.5s ease 1.2s 1 both}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.btn .ar{display:inline-block;transition:transform .25s}.btn:hover .ar{transform:translateX(5px)}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}.btn:hover::after{left:120%}
+.stats .wrap>div::before{transform:translateX(-50%) scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1) .2s}.stats .in::before,.stats .wrap>div.in::before{transform:translateX(-50%) scaleX(1)}
+.feats div{transition:transform .25s,box-shadow .25s,border-color .25s}.feats div:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(2,56,82,.1);border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.feats .ck{transition:transform .5s cubic-bezier(.2,1.4,.4,1)}.feats div:hover .ck{transform:rotate(360deg) scale(1.12)}
+.gal img{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,opacity .75s ease}.gal img:hover{transform:scale(1.025);box-shadow:0 18px 40px rgba(2,30,45,.22);z-index:1;position:relative}
+.js .gal img.rv{transform:translateY(34px) scale(.96)}.js .gal img.rv.in{transform:none}.js .gal img.rv.in:hover{transform:scale(1.025)}
+.path3>div{transition:transform .25s,box-shadow .25s}.path3>div:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(2,56,82,.12)}
+.path3 .arr{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(6px)}}
+@media(max-width:700px){.path3 .arr{animation:none}}
+.steps7 div{transition:transform .25s,box-shadow .25s}.steps7 div:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(2,56,82,.1)}
+.js .steps7 .in i{animation:pop .6s cubic-bezier(.2,1.4,.4,1) calc(var(--i,0)*80ms + .2s) backwards}
+.ways a,.socials a,.plogos span{transition:transform .25s,box-shadow .25s}.plogos span:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(2,56,82,.1)}
+.ways a:hover svg,.socials a:hover svg{animation:wig .5s ease}@keyframes wig{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.gi{animation:bob 4s ease-in-out infinite}
+.top nav a{position:relative}.top nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--c);transform:scaleX(0);transition:transform .3s}.top nav a.cur{color:var(--ink)}.top nav a.cur::after,.top nav a:hover::after{transform:scaleX(1)}
+.fi{transition:transform .3s}.facts .wrap>div:hover .fi{transform:scale(1.1) rotate(-6deg);background:color-mix(in srgb,var(--c) 18%,#fff)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1!important;transform:none!important}.hero h1{background:none;color:#fff}.prog{display:none}}
+html,body{overflow-x:clip}
+
+.brand .bwm{height:32px;width:auto;flex:none;display:block}
+.brand .bdiv{width:1px;height:26px;background:var(--line,#d7e0e6);flex:none}
+.brand b{font-size:17px;line-height:1.15}
+@media(max-width:600px){.brand .bwm{height:24px}.brand .bdiv{height:20px}.brand{gap:9px}.brand b{font-size:14.5px}}
+</style></head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<div class="kf"><div class="wrap"><a href="../" target="_blank" rel="noopener"><img src="img/wordmark-white.png" alt="Khelum Foundation"><span>A Khelum Foundation project</span></a><a href="../#eco" target="_blank" rel="noopener" class="kfo">All eight projects ↗</a></div></div>
+<header class="top"><div class="wrap"><a class="brand" href="#top"><img class="bwm" src="img/wordmark.png" alt="Khelum"><i class="bdiv" aria-hidden="true"></i><b>Grassroots Sports School</b></a>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#highlights">Highlights</a><a href="#gallery">Gallery</a><a href="#parents">Parents</a><a href="#contact">Contact</a></nav></div></header>
+<main id="top">
+<section class="hero"><img class="hbg" src="img/hero.jpg" alt=""><div class="wrap hin">
+  <p class="hk">Multi-sport</p>
+  <h1>Grassroots Sports School</h1>
+  
+  <p class="lead">Year-round, holistic multi-sport education focused on skill development, physical literacy, social-emotional growth and healthy lifestyles.</p>
+  <div class="doors"><a class="btn" href="#parents">Register a child <span class="ar">→</span></a><a class="btn ghost" href="#about">About us</a></div>
+</div></section>
+<section class="stats"><div class="wrap"><div><b>200+</b><span>students</span></div><div><b>200+</b><span>sports sessions</span></div><div><b>7+</b><span>coaches</span></div><div><b>6</b><span>days a week</span></div><div><b>80</b><span>minutes a session</span></div><div><b>2024</b><span>since October</span></div></div></section>
+<section class="facts"><div class="wrap"><div><svg viewBox="0 0 24 24" aria-hidden="true" class=fi><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.2 4.3 1.9 5 4.9"/></svg><span>For</span><b>Junior to senior students</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=fi><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Where</span><b>Taktse International School</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=fi><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>Part of</span><b><a href="../#eco" target="_blank" rel="noopener">Khelum Foundation ↗</a></b></div></div></section>
+<section class="band" id="about"><div class="wrap mv">
+  <div class="mvc"><svg viewBox="0 0 24 24" aria-hidden="true" class=mi><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Mission</span><p>Integrate academic and athletic excellence through structured, year-round multi-sport training.</p></div>
+  <div class="mvc"><svg viewBox="0 0 24 24" aria-hidden="true" class=mi><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Vision</span><p>Schools where sport is part of every child&#x27;s day.</p></div>
+  <div class="mva"><p>Delivered with Taktse International School, whose community also runs The Taktse Run with us each year.</p></div>
+</div></section>
+<section class="band soft" id="highlights"><div class="wrap"><p class="kick">What makes it work</p><h2>Key features</h2>
+  <div class="feats"><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Whole-school sports management</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Several sports, one programme</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Structured, consistent sessions</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Skill-based exposure opportunities</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>With Taktse International School</span></div></div></div></section>
+<section class="band" id="gallery"><div class="wrap"><div class="gal g4"><img src="img/g1.jpg" alt="Grassroots Sports School" loading="lazy"><img src="img/g2.jpg" alt="Grassroots Sports School" loading="lazy"><img src="img/g3.jpg" alt="Grassroots Sports School" loading="lazy"><img src="img/g4.jpg" alt="Grassroots Sports School" loading="lazy"></div></div></section>
+
+<section class="band soft" id="parents"><div class="wrap"><p class="kick">For parents</p><h2>Your child at GSS</h2><p class="mute">Report cards, certificates and registration. Sign in to see what your child's coach has shared with you.</p>
+  <div class="embed" id="embParents"><p><a href="../#parents-gss" target="_blank" rel="noopener">Open the parent section ↗</a></p></div></div></section>
+<section class="band" id="contact"><div class="wrap ct">
+  <div><p class="kick">Get in touch</p><h2>Talk to the GSS team</h2><p class="mute">Questions, partnerships or a visit: reach us through Khelum Foundation.</p></div>
+  <div class="ways">
+    <a href="tel:+917892203613"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg><b>Call</b><span>+91 78922 03613</span></a>
+    <a href="mailto:khelumfoundation@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><b>Email</b><span>khelumfoundation@gmail.com</span></a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Opposite%20Iris%20Villa%2C%20near%20Enchey%20Gumpa%2C%20Chandmari%2C%20Gangtok%2C%20Sikkim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Visit</b><span>Opposite Iris Villa, near Enchey Gumpa, Chandmari, Gangtok, Sikkim</span></a>
+  </div></div></section>
+</main>
+<footer><div class="wrap"><a href="../" target="_blank" rel="noopener" class="fl"><img src="img/wordmark-white.png" alt="Khelum Foundation"></a>
+<p>Grassroots Sports School is a project of Khelum Foundation, a not-for-profit Section 8 company in Gangtok, Sikkim. AIFF Best Grassroots Academy in India, 2023–24.</p>
+<p class="fsm"><a href="../" target="_blank" rel="noopener">Khelum Foundation ↗</a> · <a href="../#eco" target="_blank" rel="noopener">All projects ↗</a></p></div></footer>
+<script>
+(()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=[['.stats .wrap>div'],['.facts .wrap>div'],['.band .kick,.band h2,.band>.wrap>.mute'],['.mvc','rl'],['.mva','rr'],['.feats>div'],['.gal img'],['.path3>*'],['.steps7>div'],['.plogos span'],['.ways a','rr'],['.socials a'],['.cb>*'],['.embed']];
+const els=[];for(const [q,c] of G){const groups=new Map();document.querySelectorAll(q).forEach(el=>{const k=el.parentElement;const n=groups.get(k)||0;groups.set(k,n+1);el.classList.add('rv');if(c)el.classList.add(c);el.style.setProperty('--i',Math.min(n,8));els.push(el)})}
+const count=el=>{const b=el.querySelector('b');if(!b||b.dataset.done)return;const m=b.textContent.trim().match(/^(\d+)(\D*)$/);b.dataset.done=1;if(!m||R)return;const n=+m[1],suf=m[2];if(n>=1900&&n<=2100&&!suf)return;const t0=performance.now(),d=1400;const f=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v+suf;if(k<1)requestAnimationFrame(f)};b.textContent='0'+suf;requestAnimationFrame(f)};
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.closest('.stats'))count(e.target);o.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});els.forEach(e=>o.observe(e))}else els.forEach(e=>e.classList.add('in'));
+const bar=document.querySelector('.prog'),bg=document.querySelector('.hbg'),hero=document.querySelector('.hero');
+const links=[...document.querySelectorAll('.top nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let tick=0;const onS=()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?y/h:0})`;
+if(!R&&bg&&y<hero.offsetHeight+200)bg.style.translate=`0 ${y*.3}px`;
+let cur=null;for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.35)cur=s;links.forEach(a=>a.classList.toggle('cur',!!cur&&a.getAttribute('href')==='#'+cur.id))})};
+addEventListener('scroll',onS,{passive:true});onS()})();
+</script>
+
+<script type="module">
+const E=[["embParents", "../#parents-gss", {"project": "gss"}]];
+try{const embed=await window.claude?.use?.("embed");if(embed?.render)for(const [id,slug,input] of E){const el=document.getElementById(id);if(el)await embed.render(el,{server:"Artifacts",tool:"render_artifact",input:{slug,input}})}}catch(e){}
+</script>
+</body></html>
