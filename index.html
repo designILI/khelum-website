@@ -1887,6 +1887,20 @@ html{scroll-padding-top:calc(var(--hh,72px) + 16px)}
  .pphead .wrap{flex-direction:column;align-items:flex-start!important;gap:12px!important}
  .pphead #ppLogo .pbadge{position:static!important;transform:none!important}
 }
+
+.champs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 26px}
+.champs div{position:relative;overflow:hidden;background:#023852;color:#fff;border-radius:18px;padding:22px 24px 20px;display:flex;flex-direction:column;gap:6px}
+.champs div::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:2px solid rgba(247,168,50,.35)}
+.champs .chl{font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffcf70}
+.champs b{font:800 clamp(26px,3vw,38px)/1.05 Outfit,sans-serif}
+.champs .fs{color:#d6e4ee;font-size:15px}.champs em{font-style:normal;font-weight:800;color:#f7a832}
+.inthenews{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:clamp(22px,4vw,48px);align-items:center;margin-top:30px;padding-top:30px;border-top:1px solid var(--line)}
+.inthenews .clip{display:block;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(2,39,58,.22);border-radius:4px;overflow:hidden;background:#fff;padding:8px}
+.inthenews .clip img{display:block;width:100%;height:auto}
+.inthenews h3{font:800 clamp(22px,2.4vw,30px)/1.15 Outfit,sans-serif;margin:0 0 8px}
+a.btn.line{background:transparent;color:#02273a;box-shadow:inset 0 0 0 2px #02273a}a.btn.line:hover{background:#02273a;color:#fff}
+.evdate.ev2 b{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:720px){.champs{grid-template-columns:1fr}.inthenews{grid-template-columns:1fr}.inthenews .clip{max-width:260px;margin:0 auto}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -2306,21 +2320,33 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 
   <div class="band"><div class="wrap">
     <div class="evhead">
-      <div class="evdate"><b>29</b><span>Nov 2026</span></div>
-      <div><p class="kicker" style="margin:0 0 4px">Latest tournament</p><h2 style="margin:0">U12 Boys and Girls</h2></div>
+      <div class="evdate ev2"><b>29–30</b><span>Nov 2026</span></div>
+      <div><p class="kicker" style="margin:0 0 4px">Latest tournament · Finished</p><h2 style="margin:0">Grassroots Inter-School Tournament 2026</h2><p class="mute" style="margin:4px 0 0">Under-12 boys and girls at Tashi Namgyal Academy, Gangtok</p></div>
     </div>
     <div class="evfacts">
+      <div><b>6</b><span>schools</span></div>
       <div><b>10</b><span>teams</span></div>
-      <div><b>10</b><span>matches</span></div>
-      <div><b>2</b><span>pitches</span></div>
-      <div><b>10:00–14:30</b><span>kick-off to final whistle</span></div>
+      <div><b>15</b><span>matches</span></div>
+      <div><b>76</b><span>goals</span></div>
+    </div>
+    <div class="champs">
+      <div><span class="chl">U12 Boys champions</span><b>TNA×GFS Dragons</b><span class="fs">Final: TNA×GFS Dragons <em>6–2</em> TNA×GFS Phoenix</span></div>
+      <div><span class="chl">U12 Girls champions</span><b>TNA×GFS Girls</b><span class="fs">Final: TNA×GFS Girls <em>5–0</em> King George Girls</span></div>
     </div>
     <div class="groups">
       <div><h3>U12 Boys · Group A</h3><ol><li>Bojoghari<li>Nazitam School<li>Amitabha School<li>TNA×GFS Phoenix</ol></div>
       <div><h3>U12 Boys · Group B</h3><ol><li>King George<li>Enchey School<li>TNA×GFS Dragons</ol></div>
       <div><h3>U12 Girls</h3><ol><li>TNA×GFS Girls<li>Amitabha Girls<li>King George Girls</ol></div>
     </div>
-    <p class="small mute" style="margin-top:14px">Full fixtures, scores and standings are on <a href="#tournaments" data-go>Khelum Go!</a></p>
+    <div class="inthenews">
+      <a class="clip" href="img/news/se-u12-2026.jpg" target="_blank" rel="noopener"><img src="img/news/se-u12-2026.jpg" alt="Sikkim Express clipping: Khelum Grassroots U-12 Inter-School Football Tournament kicks off" loading="lazy"></a>
+      <div>
+        <p class="kicker" style="margin:0 0 6px">In the news</p>
+        <h3>Khelum Grassroots U-12 Inter-School Football Tournament kicks off</h3>
+        <p class="mute" style="margin:0 0 18px">Sikkim Express · Hemika Nag · 29 Nov 2026</p>
+        <div class="doors"><a class="btn" href="#news-u12-inter-school-2026">Read our story</a><a class="btn line" href="https://sikkimgrassrootstournament.vercel.app/t/f62fe865-ab8b-4f18-93bd-9d9961fa3a0a" target="_blank" rel="noopener">All 15 results on Khelum Go! ↗</a></div>
+      </div>
+    </div>
   </div></div>
 
   <div class="band paper"><div class="wrap">
