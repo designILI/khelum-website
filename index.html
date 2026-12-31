@@ -860,6 +860,25 @@ footer.fmin .wrap{display:block}
 .estats b{font-variant-numeric:tabular-nums}
 @media(max-width:560px){.enav{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.estage::before,.elines .fl.go,.ecore::before,.enode .pbadge,.ephoto img,.eprog{animation:none!important}}
+/* dynamic glance */
+.glrow{perspective:1000px}
+.gl{--c:var(--flag);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;will-change:transform}
+.gl:hover,.gl:focus-visible{box-shadow:0 26px 50px rgba(2,30,45,.28),0 0 0 3px var(--c)}
+.gl .gli{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease,transform 6s ease-out;transform:scale(1.12)}
+.gl .gli.on{opacity:1;transform:scale(1)}
+.gl>img:first-child{transition:opacity 1.2s ease,transform 6s ease-out}
+.gl.cyc>img:first-child{opacity:0;transform:scale(1.12)}.gl.cyc>img:first-child.on{opacity:1;transform:scale(1)}
+.gl::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .4s}
+.gl:hover::before{opacity:1}
+.gl span{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.gl:hover span,.gl:focus-visible span{transform:translateY(-8px)}
+.gl span::before{content:"";display:block;width:34px;height:4px;border-radius:4px;background:var(--c);margin-bottom:8px;transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.gl:hover span::before,.gl:focus-visible span::before{width:72px}
+.gl .gln{position:absolute;z-index:1;left:14px;top:12px;font:800 13px/1 Outfit,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.gl .gld{position:absolute;z-index:1;right:12px;top:14px;display:flex;flex-direction:row;gap:4px}
+.gl .gld i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .4s,width .4s}
+.gl .gld i.on{background:#fff;width:16px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.gl,.gl .gli,.gl>img:first-child,.gl span{transition:none!important}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -2298,5 +2317,22 @@ addEventListener('scroll',onS,{passive:true});addEventListener('hashchange',()=>
 const go=n=>{i=n;S.forEach((e,j)=>e.classList.toggle('on',j==n));B.forEach((e,j)=>{e.classList.remove('on');void e.offsetWidth;e.classList.toggle('on',j==n)})};
 const run=()=>{clearInterval(t);if(!R)t=setInterval(()=>{if(!document.hidden&&h.offsetParent)go((i+1)%S.length)},6000)};
 h.querySelector('.h2chap').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);run()}});run()}}</script>
+<script>{const K={cubs:'#1f6fb5',gfs:'#e8b21a',gpd:'#1597b5',gss:'#6a4fb0',cmcs:'#ef8a1f',camp:'#1fb35a',media:'#5b6b78',gcc:'#ef5a5a'};const X={gfs:[2,3,4],cubs:[2,4],gpd:[2,3,4],gss:[2,3,4],cmcs:[2,3],camp:[3,4],media:[2,3],gcc:[2,3,4]},R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tiles=[...document.querySelectorAll('.glrow .gl')];
+tiles.forEach((g,n)=>{const im=g.querySelector('img');const id=(im.getAttribute('src').match(/glance\/(\w+)\./)||[])[1];if(!id)return;
+ if(K[id])g.style.setProperty('--c',K[id]);
+ g.insertAdjacentHTML('afterbegin',`<em class="gln">${String(n+1).padStart(2,'0')}</em>`);
+ const ex=R?[]:(X[id]||[]);if(!ex.length)return;
+ im.classList.add('on');g.classList.add('cyc');
+ im.insertAdjacentHTML('afterend',ex.map(k=>`<img class="gli" src="img/g/${id}-${k}.jpg" alt="" loading="lazy">`).join(''));
+ g.insertAdjacentHTML('beforeend',`<div class="gld" aria-hidden="true">${[0,...ex].map((_,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div>`);
+ g._i=0;g._n=ex.length+1});
+// move number before image so img stays first child
+tiles.forEach(g=>{const e=g.querySelector('.gln'),im=g.querySelector('img');if(e&&im)g.insertBefore(im,e)});
+let vis=false,k=0;const row=document.querySelector('.glrow');
+if(row){new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.2}).observe(row);
+ if(!R)setInterval(()=>{if(!vis||document.hidden)return;const g=tiles[k%tiles.length];k++;if(!g._n||g.matches(':hover'))return;
+  const ims=[...g.querySelectorAll(':scope>img')];g._i=(g._i+1)%g._n;ims.forEach((e,j)=>e.classList.toggle('on',j==g._i));g.querySelectorAll('.gld i').forEach((e,j)=>e.classList.toggle('on',j==g._i))},900);
+ if(!R&&matchMedia('(hover:hover)').matches)tiles.forEach(g=>{g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;g.style.transform=`rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*10}deg) translateZ(10px)`;g.style.setProperty('--mx',x*100+'%');g.style.setProperty('--my',y*100+'%')});g.addEventListener('pointerleave',()=>{g.style.transform=''})})}}</script>
 </body>
 </html>
