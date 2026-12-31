@@ -986,6 +986,11 @@ footer.fmin.in .fsoc a:nth-child(1){animation-delay:.5s}footer.fmin.in .fsoc a:n
 .ftop.go svg{animation:froll .7s cubic-bezier(.3,0,.3,1)}
 @keyframes froll{50%{transform:translateY(-10px) rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){footer.fmin::before,.fsky,.fmist i,.fmade .fsun,footer.fmin.in .fsoc a{animation:none!important}footer.fmin.pre *{opacity:1!important;transform:none!important}}
+/* video thumb: keep the kick clear */
+#khVid .vplay{left:clamp(20px,3vw,36px);top:auto;bottom:clamp(20px,3vw,36px);margin:0}
+#khVid .vcap{left:calc(clamp(20px,3vw,36px) + clamp(68px,9vw,96px) + 16px);right:auto;bottom:calc(clamp(20px,3vw,36px) + clamp(68px,9vw,96px)/2 - 10px);text-align:left;font-size:17px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#khVid::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(0deg,rgba(2,20,30,.55),transparent);pointer-events:none}
+@media(max-width:600px){#khVid .vplay{width:52px;height:52px;left:14px;bottom:14px;box-shadow:0 0 0 6px rgba(247,168,50,.3)}#khVid .vcap{left:80px;bottom:28px;font-size:14px}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -1082,7 +1087,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
   <div class="band vidband"><div class="wrap">
     <div class="vidhead"><p class="kicker">Watch</p><h2>See Khelum in action</h2></div>
     <a class="vid" id="khVid" href="https://www.youtube.com/watch?v=k8yYN1yVcVo" target="_blank" rel="noopener" data-yt="k8yYN1yVcVo" aria-label="Play the Khelum video on YouTube">
-      <img src="img/hero.jpg" alt="Khelum players lined up on match day" loading="lazy">
+      <img src="img/action.jpg" alt="Young Khelum players contesting the ball in a training game" loading="lazy" style="object-position:55% 50%">
       <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
       <span class="vcap">Play video</span>
     </a>
