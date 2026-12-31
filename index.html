@@ -830,6 +830,36 @@ footer.fmin .wrap{display:block}
 .h2chap strong{font:700 16px Outfit,sans-serif;display:block}.h2chap small{font-size:13px;opacity:.85;display:block;line-height:1.35}
 @media(max-width:720px){.h2chap small,.h2chap strong{display:none}.h2chap button{padding:14px 0}.h2chap i{margin:0}.h2chap .wrap{gap:6px}.h2chap{bottom:14px}.hero2.cine{padding-bottom:80px}}
 @media(prefers-reduced-motion:reduce){.h2slides .hs.on img,.h2chap button.on i b{animation:none}.h2chap button.on i b{width:100%}}
+/* dynamic ecosystem */
+.estage{--sc:var(--flag)}
+.estage::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sc) 26%,transparent) 0%,color-mix(in srgb,var(--sc) 8%,transparent) 42%,transparent 68%);transition:background .8s ease;animation:breathe 5s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{transform:scale(1.06);opacity:.75}}
+.elines .fl{stroke:var(--sc);stroke-width:1.1;stroke-linecap:round;stroke-dasharray:.1 3.4;opacity:0;transition:opacity .4s}
+.elines .fl.go{opacity:1;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-3.5}}
+.ecore::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,var(--c,var(--flag)),transparent 35%,transparent 65%,var(--c,var(--flag)));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 3.2s linear infinite;transition:background .5s}
+.enode .pbadge{animation:bob 4.5s ease-in-out infinite;animation-delay:calc(var(--d) * -3)}
+@keyframes bob{50%{translate:0 -6px}}
+.enode.on .pbadge{animation-play-state:paused}
+.ecard{min-height:0}.ecard::before{z-index:2}
+.ephoto{position:relative;height:clamp(150px,15vw,200px);overflow:hidden;background:var(--c)}
+.ephoto img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;animation:ekb 6s ease-out forwards}
+@keyframes ekb{from{transform:scale(1.15)}to{transform:scale(1)}}
+.ephoto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--c) 55%,rgba(1,20,30,.6)) 100%)}
+.enum{position:absolute;z-index:1;right:14px;top:16px;background:rgba(1,20,30,.6);color:#fff;font:700 12px/1 Outfit,sans-serif;letter-spacing:.08em;padding:7px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+.ephoto+.ecin{padding-top:0}
+.ephoto+.ecin .echd{margin-top:-34px;position:relative;z-index:2;align-items:flex-start}.ephoto+.ecin .echd>div{padding-top:40px}
+.ephoto+.ecin .echd .pbadge{width:78px;height:78px;box-shadow:0 0 0 5px var(--card),0 10px 24px rgba(2,30,45,.25);flex:none}
+.ephoto+.ecin .echd .ekf{background:var(--card);padding:10px 14px;border-radius:12px;height:64px;box-shadow:0 10px 24px rgba(2,30,45,.18)}
+.eprog{position:absolute;z-index:3;left:0;top:0;height:6px;width:0;background:rgba(255,255,255,.75);animation:eprog 5.2s linear forwards}
+.held .eprog{display:none}
+@keyframes eprog{to{width:100%}}
+.enav{display:flex;gap:8px;margin-left:auto;margin-top:-56px}
+.enav button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);color:var(--navyink);font-size:18px;transition:background .2s,border-color .2s,color .2s}
+.enav button:hover,.enav button:focus-visible{background:var(--c);border-color:var(--c);color:#fff}
+.estats b{font-variant-numeric:tabular-nums}
+@media(max-width:560px){.enav{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.estage::before,.elines .fl.go,.ecore::before,.enode .pbadge,.ephoto img,.eprog{animation:none!important}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -1490,43 +1520,47 @@ function ringHTML(){
 }
 const PSITE={gfs:'gfs/',cubs:'cubs/',gpd:'gpd/',gss:'gss/',cmcs:'cmcs/',camp:'camp/',media:'media/',gcc:'gcc/'};
 const psite=id=>{const u=String((siteVal('sites')||{})[id]||PSITE[id]||'');return (u.startsWith('https://')||/^[a-z]+\/$/.test(u))?u:''};
-let ecoSel='',ecoTimer=null,ecoUser=false;
+let ecoSel='',ecoTimer=null,ecoUser=false,ecoT=0;const ecoHold=()=>{ecoUser=true;ecoT=Date.now();document.getElementById('ecoWrap')?.classList.add('held')};
 function drawEco(){
   const n=RING.length,pos=RING.map((id,i)=>{const a=(-90+i*360/n)*Math.PI/180;return [50+40*Math.cos(a),50+40*Math.sin(a)]});
   $('#ecoWrap').innerHTML=`<div class="estage" id="eStage">
-    <svg class="elines" viewBox="0 0 100 100" aria-hidden="true">${pos.map(([x,y],i)=>`<line data-l="${RING[i]}" x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}"/>`).join('')}</svg>
+    <svg class="elines" viewBox="0 0 100 100" aria-hidden="true">${pos.map(([x,y],i)=>`<line data-l="${RING[i]}" x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}"/><line class="fl" data-f="${RING[i]}" x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}"/>`).join('')}</svg>
     <div class="orbit o1" aria-hidden="true"></div><div class="orbit o2" aria-hidden="true"></div>
     <div class="ecore" id="eCore"></div>
     ${RING.map((id,i)=>{const p=P(id);return `<button type="button" class="enode" data-eco="${id}" style="left:${pos[i][0].toFixed(2)}%;top:${pos[i][1].toFixed(2)}%;--c:${p.c};--d:${(i*90)}ms" aria-label="${esc(p.t)}">${badge(p)}<b>${p.s==='GFS'||p.s==='GSS'||p.s==='CMCS'||p.s==='GPD'?p.t:p.t}</b></button>`}).join('')}
   </div><div class="ecard" id="eCard" aria-live="polite"></div>`;
   const W=$('#ecoWrap');
-  W.addEventListener('pointerover',e=>{if(e.target.closest('.ecore')&&e.pointerType==='mouse'){ecoUser=true;W.classList.add('act');return selEco('kf')}const b=e.target.closest('.enode');if(b&&e.pointerType==='mouse'){ecoUser=true;W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('pointerleave',()=>W.classList.remove('act'));
-  W.addEventListener('click',e=>{const b=e.target.closest('.enode');if(b){ecoUser=true;W.classList.add('act');selEco(b.dataset.eco)}});
-  W.addEventListener('focusin',e=>{if(e.target.closest('.ecore')){ecoUser=true;W.classList.add('act');return selEco('kf')}const b=e.target.closest('.enode');if(b){ecoUser=true;W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget))W.classList.remove('act')});
+  W.addEventListener('pointerover',e=>{if(e.target.closest('.ecore')&&e.pointerType==='mouse'){ecoHold();W.classList.add('act');return selEco('kf')}const b=e.target.closest('.enode');if(b&&e.pointerType==='mouse'){ecoHold();W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('pointerleave',()=>W.classList.remove('act'));
+  W.addEventListener('click',e=>{const st=e.target.closest('[data-step]');if(st){ecoHold();const i=Math.max(0,RING.indexOf(ecoSel));return selEco(RING[(i+ +st.dataset.step+RING.length)%RING.length])}const b=e.target.closest('.enode');if(b){ecoHold();W.classList.add('act');selEco(b.dataset.eco)}});
+  W.addEventListener('focusin',e=>{if(e.target.closest('.ecore')){ecoHold();W.classList.add('act');return selEco('kf')}const b=e.target.closest('.enode');if(b){ecoHold();W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget))W.classList.remove('act')});
   const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){W.classList.add('in');io.disconnect();startEco()}})},{threshold:.25});io.observe(W);
   selEco(RING[1],true);
 }
-function startEco(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearInterval(ecoTimer);ecoTimer=setInterval(()=>{if(ecoUser)return clearInterval(ecoTimer);selEco(RING[(RING.indexOf(ecoSel)+1)%RING.length],true)},4200)}
+function startEco(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearInterval(ecoTimer);ecoTimer=setInterval(()=>{const W=document.getElementById('ecoWrap');if(!W||document.hidden||!W.offsetParent)return;if(ecoUser){if(Date.now()-ecoT<12000||W.matches(':hover'))return;ecoUser=false;W.classList.remove('held')}const i=RING.indexOf(ecoSel);selEco(RING[(i<0?0:i+1)%RING.length],true)},5200)}
 function selEco(id,auto){
   if(id===ecoSel)return;ecoSel=id;
-  if(id==='kf'){document.querySelectorAll('.enode').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.elines line').forEach(l=>l.classList.add('on'));
+  if(id==='kf'){document.querySelectorAll('.enode').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.elines line[data-l]').forEach(l=>l.classList.add('on'));document.querySelectorAll('.elines .fl').forEach(l=>l.classList.add('go'));document.getElementById('eStage')?.style.setProperty('--sc','var(--flag)');
     const core=$('#eCore');core.classList.add('on');core.style.setProperty('--c','var(--flag)');const c=$('#eCard');c.style.setProperty('--c','var(--flag)');
-    c.innerHTML=`<div class="ecin"><div class="echd"><img class="ekf" src="img/wordmark.png" alt="Khelum Foundation"></div><span class="lbl">Not-for-profit · Section 8 company · Gangtok, Sikkim</span>
+    c.innerHTML=`<div class="ephoto"><img src="img/hero/scale.jpg" alt=""><span class="enum">8 projects</span></div><div class="ecin"><div class="echd"><img class="ekf" src="img/wordmark.png" alt="Khelum Foundation"></div><span class="lbl">Not-for-profit · Section 8 company · Gangtok, Sikkim</span>
     <p>The parent of eight projects that use sport to grow children, and the parents, coaches and leaders around them.</p>
     <div class="estats"><div><b>8</b><span>projects</span></div><div><b>2023–24</b><span>AIFF Best Grassroots Academy</span></div><div><b>6</b><span>districts reached</span></div></div>
     <a class="btn" href="#about">About Khelum Foundation →</a></div>`;return}
   $('#eCore')?.classList.remove('on');
   const p=P(id);const url=psite(id);
   document.querySelectorAll('.enode').forEach(b=>b.classList.toggle('on',b.dataset.eco===id));
-  document.querySelectorAll('.elines line').forEach(l=>l.classList.toggle('on',l.dataset.l===id));
+  document.querySelectorAll('.elines line[data-l]').forEach(l=>l.classList.toggle('on',l.dataset.l===id));document.querySelectorAll('.elines .fl').forEach(l=>l.classList.toggle('go',l.dataset.f===id));document.getElementById('eStage')?.style.setProperty('--sc',p.c);
   const core=$('#eCore');core.style.setProperty('--c',p.c);if(!core.firstChild)core.innerHTML=`<a class="kcore" href="#about" aria-label="About Khelum Foundation"><img class="wm-l" src="img/wordmark.png" alt="Khelum Foundation"><img class="wm-d" src="img/wordmark-white.png" alt=""><span>Not-for-profit parent<br>of eight projects</span></a>`;
   const c=$('#eCard');c.style.setProperty('--c',p.c);
-  c.innerHTML=`<div class="ecin"><div class="echd">${badge(p)}<div><span class="lbl">${esc(p.pillar)} · ${esc(p.k)}</span><h3>${esc(p.t)}</h3></div></div>
+  const ix=RING.indexOf(id);
+  c.innerHTML=`<i class="eprog" aria-hidden="true"></i><div class="ephoto"><img src="img/glance/${esc(id)}.jpg" alt=""><span class="enum">${String(ix+1).padStart(2,'0')} / ${String(RING.length).padStart(2,'0')}</span></div><div class="ecin"><div class="echd">${badge(p)}<div><span class="lbl">${esc(p.pillar)} · ${esc(p.k)}</span><h3>${esc(p.t)}</h3></div></div>
     <p>${esc(p.d)}</p>
     ${p.st?`<div class="estats">${p.st.slice(0,3).map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`:''}
-    ${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Visit ${esc(p.s)} website ↗</a>`:`<span class="btn quiet" aria-disabled="true">Website coming soon</span>`}</div>`;
+    ${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Visit ${esc(p.s)} website ↗</a>`:`<span class="btn quiet" aria-disabled="true">Website coming soon</span>`}
+    <div class="enav"><button type="button" data-step="-1" aria-label="Previous project">←</button><button type="button" data-step="1" aria-label="Next project">→</button></div></div>`;
+  ecoCount(c);
 }
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-eco]');if(!a)return;e.preventDefault();ecoUser=true;selEco(a.dataset.eco);const t=document.getElementById('eco');if(location.hash&&location.hash!=='#home')location.hash='#home';setTimeout(()=>document.getElementById('eco').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),30)});
+function ecoCount(c){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;c.querySelectorAll('.estats b').forEach(b=>{const m=b.textContent.trim().match(/^(\d[\d,]*)(\+|%)?$/);if(!m)return;const to=+m[1].replace(/,/g,''),sf=m[2]||'',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=v+sf;if(k<1)requestAnimationFrame(f)};b.textContent='0'+sf;requestAnimationFrame(f)})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-eco]');if(!a)return;e.preventDefault();ecoHold();selEco(a.dataset.eco);const t=document.getElementById('eco');if(location.hash&&location.hash!=='#home')location.hash='#home';setTimeout(()=>document.getElementById('eco').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),30)});
 
 /* ---------- parents (embedded on project sites) ---------- */
 let FAMDOC=null,ppTab='rep';
