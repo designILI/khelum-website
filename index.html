@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:light-dark(#ffffff,#07141d);--ink:light-dark(#0b1d29,#e8f0f5);--mute:light-dark(#4a5d6a,#a3b6c3);--paper:light-dark(#eef3f7,#0e2130);--card:light-dark(#ffffff,#102636);--line:light-dark(#d3dee6,#21394b);--pitch:light-dark(#023852,#032c42);--pitch2:light-dark(#012637,#011a27);--sky:#7cc4ef;--flag:#f7a832;--flagink:light-dark(#a35f00,#f7b54f);--ok:light-dark(#137a3e,#5fd08b);--warn:light-dark(#a35f00,#ffbf66);--bad:light-dark(#b3261e,#ff8a80);--navyink:light-dark(#023852,#8fc7e8)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#07141d);--ink:light-dark(#0b1d29,#e8f0f5);--mute:light-dark(#4a5d6a,#a3b6c3);--paper:light-dark(#eef3f7,#0e2130);--card:light-dark(#ffffff,#102636);--line:light-dark(#d3dee6,#21394b);--pitch:light-dark(#023852,#032c42);--pitch2:light-dark(#012637,#011a27);--sky:#7cc4ef;--flag:#f7a832;--flagink:light-dark(#8a4f00,#f7b54f);--ok:light-dark(#137a3e,#5fd08b);--warn:light-dark(#8a4f00,#ffbf66);--bad:light-dark(#b3261e,#ff8a80);--navyink:light-dark(#023852,#8fc7e8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -1476,7 +1476,7 @@ body.app .progball,body.bare .progball{display:none}
 .ed-chips{margin:1.6em 0;font-family:Inter,sans-serif}
 .ed-chips>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .ed-chips>div>span{display:flex;flex-direction:column;padding:12px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);font:800 22px Outfit,sans-serif;color:var(--ink);box-shadow:0 6px 16px rgba(2,56,82,.06)}
-.ed-chips small{font:700 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tc,#a35f00)}
+.ed-chips small{font:700 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tc,#8a4f00)}
 .ed-chips i{font:800 22px Outfit,sans-serif;color:var(--mute);font-style:normal}
 .ed-chips.rv0>div>span{opacity:0;transform:translateY(14px)}.ed-chips.rv0.mcin>div>span{opacity:1;transform:none;transition:all .5s calc(var(--i)*.12s)}
 /* unit chart: categorical slots 1 and 2 */
@@ -1783,6 +1783,98 @@ html{accent-color:#f7a832;scrollbar-color:#9db1bf transparent}
  .fsoc a{width:44px;height:44px;display:inline-grid;place-items:center}
  .mcdots button{position:relative}.mcdots button::before{content:'';position:absolute;inset:-20px -1px}
 }
+/* ---- bolder: phone menu + quick-action bar (shared) ---- */
+.mnav,.kqbar{display:none}
+@media(max-width:720px){
+ .mnav{all:unset;box-sizing:border-box;margin-left:auto;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:999px;font:600 15px/1 Inter,sans-serif;cursor:pointer;color:inherit;background:rgba(127,140,150,.14);flex:none}
+ .mnav:focus-visible{outline:2px solid #f7a832;outline-offset:2px}
+ .mb{display:grid;gap:4px;width:18px}.mb i{display:block;height:2px;background:currentColor;border-radius:2px;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+ body.navopen .mb i:nth-child(1){transform:translateY(6px) rotate(45deg)}body.navopen .mb i:nth-child(2){opacity:0}body.navopen .mb i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+ body.navopen{overflow:hidden}
+ .kqbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;padding:6px;border-radius:999px;background:rgba(2,39,58,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 34px rgba(0,20,35,.35);transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+ .kqbar.one{grid-template-columns:1fr}
+ .kqbar.show{transform:none}
+ .kqbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font:700 15px/1 Inter,sans-serif;text-decoration:none;color:#fff;-webkit-tap-highlight-color:transparent}
+ .kqbar a.k1{background:#f7a832;color:#02273a}
+ .kqbar a:active{transform:scale(.97)}
+ body.navopen .kqbar{transform:translateY(160%)}
+}
+@media (prefers-reduced-motion:reduce){.kqbar,.mb i{transition:none!important}}
+
+/* ---- bolder pass ---- */
+html{scroll-padding-top:calc(var(--hh,72px) + 16px)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #f7a832!important;outline-offset:2px;box-shadow:0 0 0 5px #02273a}
+.pagehead .kicker{color:#ffcf70}
+/* tags: darker shade of each colour so white text reads */
+.mctag,.mcbar .chip[aria-pressed=true]{background:color-mix(in srgb,var(--tc,#f7a832) 58%,#0b1d29)!important}
+.mchlist a small em,.mcc .sts b{color:color-mix(in srgb,var(--tc) 58%,#0b1d29)!important}
+.sqp .tag i{background:color-mix(in srgb,currentColor 0%,#02273a)!important;color:#fff!important;font-size:12px!important}
+/* hero: full-colour photos, one big word per slide */
+.hero2.cine::after{background:linear-gradient(90deg,rgba(1,20,30,.76) 0%,rgba(1,20,30,.5) 44%,rgba(1,20,30,0) 72%),linear-gradient(0deg,rgba(1,20,30,.72) 0%,rgba(1,20,30,0) 38%)!important}
+.hero2 .h2in .lead{text-shadow:0 1px 14px rgba(1,20,30,.55)}
+.h2word{position:absolute;z-index:2;right:max(3vw,24px);bottom:calc(var(--chh,64px) + 118px);text-align:right;pointer-events:none;color:#fff;max-width:46vw}
+.h2word b{display:inline-flex;align-items:baseline;font:800 clamp(64px,10vw,156px)/.86 Outfit,sans-serif;letter-spacing:-.045em;color:#f7a832;text-shadow:0 6px 40px rgba(1,20,30,.45)}
+.h2word b i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:#fff;margin-left:.06em}
+.h2word small{display:block;margin-top:14px;font:600 clamp(15px,1.3vw,18px)/1.35 Inter,sans-serif;color:#fff;text-shadow:0 1px 12px rgba(1,20,30,.7)}
+.h2word.go b{animation:kword .7s cubic-bezier(.2,1.3,.35,1) both}.h2word.go small{animation:kwsm .6s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kword{from{opacity:0;transform:translateY(.25em) scale(.92)}}@keyframes kwsm{from{opacity:0;transform:translateY(10px)}}
+.hero2.cine.peek .h2word{opacity:0}
+.h2chap small{display:none}
+.h2chap button strong{font-size:14px}
+/* award becomes a rosette badge */
+.hero2 .award-chip{background:#f7a832!important;color:#02273a!important;border-radius:999px!important;padding:8px 24px 8px 8px!important;outline:2px dashed rgba(2,39,58,.45);outline-offset:-6px;box-shadow:0 16px 36px rgba(0,15,25,.38)!important;transform:rotate(-1.5deg);max-width:min(420px,100%)!important;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.hero2 .award-chip:hover{transform:rotate(0) scale(1.03)}
+.hero2 .award-chip *{color:inherit!important}
+.hero2 .award-chip img{border-radius:50%!important;border:3px solid #fff}
+/* scoreboard */
+.scoreband{background:#023852;color:#fff;position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(56px,7vw,96px)!important}
+.scoreband::before{content:"";position:absolute;inset:clamp(12px,2vw,24px);border:2px solid rgba(255,255,255,.09);border-radius:6px;z-index:-1;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.09) 0 calc(50% + 1px),transparent 0)}
+.scoreband::after{content:"";position:absolute;left:50%;top:50%;width:min(240px,40vw);aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.09);border-radius:50%;z-index:-1}
+.scoreband .stat{border-color:rgba(255,255,255,.16)!important}
+.scoreband .stat b{color:#f7a832!important;font-size:clamp(50px,6.4vw,92px)!important;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.scoreband .stat span{color:#d6e4ee!important;font-size:15px}
+/* mission & vision: one navy */
+.mvv{background:#023852!important}
+/* get involved: two big doors */
+.gigrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+.gic:nth-child(4){order:1;background:#f7a832!important;border-color:#f7a832!important;color:#02273a!important}
+.gic:nth-child(2){order:2;background:#fff!important;border-color:#fff!important;color:#02273a!important}
+.gic:nth-child(4),.gic:nth-child(2){padding:clamp(26px,3vw,40px)!important;min-height:250px;backdrop-filter:none!important}
+.gic:nth-child(4) b,.gic:nth-child(2) b{font-size:clamp(28px,3vw,40px)!important;line-height:1.05!important;letter-spacing:-.02em}
+.gic:nth-child(4) .gid,.gic:nth-child(2) .gid{color:#21445c!important;font-size:16px!important;max-width:36ch}
+.gic:nth-child(4) .gia,.gic:nth-child(2) .gia{color:#02273a!important;font-size:16px!important;font-weight:700!important}
+.gic:nth-child(4) .gii{background:#02273a!important}.gic:nth-child(4) .gii svg{stroke:#f7a832!important}
+.gic:nth-child(2) .gii{background:#02273a!important}.gic:nth-child(2) .gii svg{stroke:#fff!important}
+.gic:nth-child(1){order:3}.gic:nth-child(3){order:4}
+.gic:nth-child(1),.gic:nth-child(3){display:grid!important;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:20px 22px!important}
+.gic:nth-child(1) .gii,.gic:nth-child(3) .gii{grid-row:span 3;margin:0!important;width:44px!important;height:44px!important}
+.gic:nth-child(1) .gid,.gic:nth-child(3) .gid{font-size:14px!important}
+.gic:nth-child(1) .gia,.gic:nth-child(3) .gia{margin-top:2px!important}
+.gic:nth-child(4):hover,.gic:nth-child(2):hover{transform:translateY(-6px) rotate(-.5deg)!important;box-shadow:0 22px 44px rgba(0,10,20,.35)}
+/* phone */
+@media(max-width:720px){
+ header.top .wrap{flex-wrap:nowrap!important;gap:8px!important;padding-block:8px!important}
+ header.top .logo img.wm{height:30px!important}
+ nav.main{display:none!important}
+ body.navopen nav.main{display:flex!important;position:absolute;left:0;right:0;top:100%;height:calc(100svh - 100%);flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;text-align:left;gap:2px;margin:0!important;padding:18px 20px 40px;background:#02273a;overflow-y:auto;z-index:30;width:auto!important}
+ body.navopen nav.main a{color:#fff!important;background:none!important;font:700 30px/1.1 Outfit,sans-serif!important;padding:14px 6px!important;border-radius:0!important;justify-content:flex-start!important;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+ body.navopen nav.main a[aria-current=page]{color:#f7a832!important}
+ body.navopen nav.main a.cta{margin-top:18px;border:0;background:#f7a832!important;color:#02273a!important;border-radius:999px!important;justify-content:center;font-size:20px!important;padding:16px!important}
+ body.navopen nav.main .navink{display:none}
+ body.vhome header.top:not(.solid) .mnav{color:#fff;background:rgba(255,255,255,.16)}
+ body.navopen header.top{background:#02273a!important;color:#fff}
+ body.navopen header.top .wm-l{display:none!important}body.navopen header.top .wm-d{display:block!important}
+ body.navopen header.top .mnav{color:#fff;background:rgba(255,255,255,.16)}
+ .h2word{right:20px;left:20px;top:calc(var(--hh,60px) + 18px);bottom:auto;max-width:none}
+ .h2word b{font-size:clamp(46px,15vw,72px)}
+ .h2word small{display:none}
+ .gigrid{grid-template-columns:1fr!important}
+ [data-view=contact] .whom a,[data-view=contact] .ways a,[data-view=careers] .ways a{display:inline-flex;align-items:center;min-height:44px}
+ .gic:nth-child(4),.gic:nth-child(2){min-height:0}
+ .scoreband .stat b{font-size:clamp(40px,12vw,56px)!important}
+ .pphead .wrap{flex-direction:column;align-items:flex-start!important;gap:12px!important}
+ .pphead #ppLogo .pbadge{position:static!important;transform:none!important}
+}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -1823,14 +1915,14 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" aria-label="Khelum Foundation home"><img class="wm wm-l" src="img/wordmark.png" alt=""><img class="wm wm-d" src="img/wordmark-white.png" alt=""></a>
   <nav class="main" aria-label="Main">
-    <a href="#home">Home</a><a href="#eco" data-to="eco">Projects</a><a href="#about">About</a><a href="#media">Media</a><a href="#contact">Contact</a><a href="#contact" class="cta"><span>Partner with us</span><span class="ar" aria-hidden="true">→</span></a><span class="navink" aria-hidden="true"></span>
+    <a href="#home">Home</a><a href="#eco" data-to="eco">Projects</a><a href="#about">About</a><a href="#media">Media</a><a href="#contact">Contact</a><a href="#contact-partner" class="cta"><span>Partner with us</span><span class="ar" aria-hidden="true">→</span></a><span class="navink" aria-hidden="true"></span>
   </nav>
 </div></header>
 
 <main>
 <!-- HOME -->
 <section data-view="home">
-  <div class="band hero2 cine"><div class="h2bg h2slides"><div class="hs on"><img src="img/hero/play.jpg" alt="Girls in Khelum kits hugging and laughing"></div><div class="hs"><img src="img/hero/grow.jpg" alt="A boy in a Khelum Foundation shirt standing with his arms spread wide on the pitch" loading="lazy"></div><div class="hs"><img src="img/hero/cheer.jpg" alt="Young players in Khelum kits cheering from the sideline" loading="lazy"></div><div class="hs"><img src="img/hero/scale.jpg" alt="A big group of young players celebrating at Paljor Stadium" loading="lazy"></div><div class="hs"><img src="img/hero/families.jpg" alt="A mother filming her son holding a Top Scorer trophy" loading="lazy"></div><div class="hs"><img src="img/hero/coaches.jpg" alt="A coach talking to a line of young players on a misty pitch" loading="lazy"></div><div class="hs"><img src="img/hero/win.jpg" alt="Young players sharing a trophy in front of a champions banner" loading="lazy"></div></div><div class="wrap h2in">
+  <div class="band hero2 cine"><div class="h2bg h2slides"><div class="hs on"><img src="img/hero/play.jpg" alt="Girls in Khelum kits hugging and laughing"></div><div class="hs"><img data-src="img/hero/grow.jpg" alt="A boy in a Khelum Foundation shirt standing with his arms spread wide on the pitch" loading="lazy"></div><div class="hs"><img data-src="img/hero/cheer.jpg" alt="Young players in Khelum kits cheering from the sideline" loading="lazy"></div><div class="hs"><img data-src="img/hero/scale.jpg" alt="A big group of young players celebrating at Paljor Stadium" loading="lazy"></div><div class="hs"><img data-src="img/hero/families.jpg" alt="A mother filming her son holding a Top Scorer trophy" loading="lazy"></div><div class="hs"><img data-src="img/hero/coaches.jpg" alt="A coach talking to a line of young players on a misty pitch" loading="lazy"></div><div class="hs"><img data-src="img/hero/win.jpg" alt="Young players sharing a trophy in front of a champions banner" loading="lazy"></div></div><div class="wrap h2in">
     
     <h1>Bringing positive change<br>through play</h1>
     <p class="lead">Sport that grows everyone it touches: children, parents, coaches and leaders. Eight projects, one 360° ecosystem.</p>
@@ -1871,7 +1963,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
   </div></div>
   <div hidden id="mtpHome"></div>
 
-  <div class="band"><div class="wrap"><div class="stats" id="statsHome"></div></div></div>
+  <div class="band scoreband"><div class="wrap"><div class="stats" id="statsHome"></div></div></div>
 
   <div hidden id="flowHome"></div>
 
@@ -2195,7 +2287,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
       <p class="kicker">Grassroots Playday League</p>
       <h1>Tournaments</h1>
       <p class="lead">Age-group tournaments where every child plays, with no trials and no bench. Fixtures, match sheets and results run on Khelum Go!, our phone-first tournament app.</p>
-      <div class="doors"><a class="btn" id="goLink" href="https://sikkimgrassrootstournament.vercel.app">Open Khelum Go!</a><a class="btn ghost" href="#prog-gpd">About the league</a></div>
+      <div class="doors"><a class="btn" id="goLink" href="https://sikkimgrassrootstournament.vercel.app">Open Khelum Go!</a><a class="btn ghost" href="gpd/" target="_blank" rel="noopener">About the league ↗</a></div>
     </div>
     <img src="img/girls.jpg" alt="Girls' football match">
   </div></div>
@@ -2314,6 +2406,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
     <form class="form card" id="conForm">
       <h3 style="font-size:24px;margin:0">Send a message</h3>
       <p class="mute small" style="margin:0">Goes straight to the Khelum team.</p>
+      <label class="fld">I am<select id="con-who"><option value="">Choose one</option><option>A parent</option><option>A partner or funder</option><option>A school or government office</option><option>A coach or volunteer</option><option>From the media</option><option>Something else</option></select></label>
       <div class="grid2">
         <label class="fld">First name<input id="con-first" required autocomplete="given-name"></label>
         <label class="fld">Last name<input id="con-last" required autocomplete="family-name"></label>
@@ -2346,7 +2439,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <footer class="fmin"><span class="fsky" aria-hidden="true"></span><span class="fmist" aria-hidden="true"><i></i><i></i></span><div class="wrap">
   <div class="fgrid">
     <div class="fbrand"><a class="logo" href="#home" aria-label="Khelum Foundation home"><img class="wm" src="img/wordmark-white.png" alt=""></a><p>Grassroots sport that grows whole communities.</p></div>
-    <nav class="fnav" aria-label="Footer"><a href="#eco" data-to="eco">Projects</a><a href="#about">About</a><a href="#media">Media Centre</a><a href="#contact">Partner with us</a><a href="#contact">Contact</a></nav>
+    <nav class="fnav" aria-label="Footer"><a href="#eco" data-to="eco">Projects</a><a href="#about">About</a><a href="#media">Media Centre</a><a href="#contact-partner">Partner with us</a><a href="#contact">Contact</a></nav>
     <div class="fside"><span id="contactBox"></span><a class="faddr" href="https://www.google.com/maps/search/?api=1&amp;query=Opposite%20Iris%20Villa%2C%20near%20Enchey%20Gumpa%2C%20Chandmari%2C%20Gangtok%2C%20Sikkim" target="_blank" rel="noopener">Chandmari, Gangtok, Sikkim</a><div class="fsoc"><a href="https://www.instagram.com/khelum_foundation/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a><a href="https://www.facebook.com/grassrootsfootballschool/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z"/></svg></a><a href="https://www.linkedin.com/company/grassroots-football-school/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a><a href="https://www.youtube.com/@khelummedia4656" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></a></div></div>
   </div>
   <div class="flegal"><span>© 2026 Khelum Foundation</span><span class="fmade"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 15 9 5l4 5 5-8 9 13z"/><circle class="fsun" cx="22" cy="4" r="2.4"/></svg>Made in the hills of Sikkim</span><button type="button" class="ftop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 2.5v4.7M15.4 9.7l4.3-1.6M14.1 13.7l2.6 3.9M9.9 13.7l-2.6 3.9M8.6 9.7 4.3 8.1"/></svg><span>Top</span></button></div>
@@ -2512,7 +2605,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-eco]');if
 
 /* ---------- parents (embedded on project sites) ---------- */
 let FAMDOC=null,ppTab='rep';
-function renderParents(){
+function ppDefault(){if(window.ppPicked)return;const has=!!(db&&(FAMDOC?.kids||[]).length);const t=window.ppWant||(has?'rep':'reg');window.ppWant='';ppTab=t;document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-selected',x.dataset.pt===t));['rep','cert','reg'].forEach(x=>{const el=document.getElementById('pp-'+x);if(el)el.hidden=x!==t})}
+function renderParents(){setTimeout(ppDefault,0);
   const p=PPROJ&&P(PPROJ);
   $('#ppLogo').innerHTML=p?badge(p,'xl'):'';
   $('#ppKick').textContent=p?p.t+' · Parents':'Khelum parents';
@@ -2525,7 +2619,7 @@ function renderParents(){
   cert.innerHTML=kids.map(k=>`<h3 style="margin-top:18px">${esc(k.name)}</h3>`+((k.certs||[]).length?`<div class="certs">${k.certs.map((c,i)=>`<div class="certmini"><div class="cmv">${certInner(k,c)}</div><button type="button" class="sm" data-cdl="${esc(k.name)}|${i}">Download certificate</button></div>`).join('')}</div>`:'<p class="mute">No certificates yet.</p>')).join('');
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-pt]');if(t){ppTab=t.dataset.pt;document.querySelectorAll('[data-pt]').forEach(b=>b.setAttribute('aria-selected',b===t));['rep','cert','reg'].forEach(x=>$('#pp-'+x).hidden=x!==ppTab);return}
+  const t=e.target.closest('[data-pt]');if(t){ppTab=t.dataset.pt;window.ppPicked=1;document.querySelectorAll('[data-pt]').forEach(b=>b.setAttribute('aria-selected',b===t));['rep','cert','reg'].forEach(x=>$('#pp-'+x).hidden=x!==ppTab);return}
   const r=e.target.closest('[data-rdl]');if(r){const [n,i]=r.dataset.rdl.split('|');const k=(FAMDOC?.kids||[]).find(x=>x.name===n);if(k)download(`${slug(k.name)}-${slug(k.reports[+i].term)}.html`,cardFile(k,k.reports[+i]));return}
   const c=e.target.closest('[data-cdl]');if(c){const [n,i]=c.dataset.cdl.split('|');const k=(FAMDOC?.kids||[]).find(x=>x.name===n);if(k)download(`${slug(k.name)}-certificate-${slug(k.certs[+i].title||'')}.html`,certFile(k,k.certs[+i]))}
 });
@@ -2678,8 +2772,9 @@ function route(){
   let v=h,anchor='';
   if(h.startsWith('staff'))v='staff';
   else if(h.startsWith('prog-')){v='home'}
-  else if(h==='parents'||h.startsWith('parents-')){v='parents';PPROJ=h.slice(8)||PPROJ;renderParents()}
+  else if(h==='parents'||h.startsWith('parents-')){v='parents';let q=h.slice(8);if(/(^|-)reg$/.test(q)){q=q.replace(/-?reg$/,'');window.ppWant='reg'}PPROJ=q||PPROJ;renderParents()}
   else if(h.startsWith('news-')){v='story';renderStory(h.slice(5))}
+  else if(h.startsWith('contact-')){v='contact';const w=document.getElementById('con-who');if(w&&h==='contact-partner')w.value='A partner or funder'}
   else if(h==='happenings'||h==='media-center'||h==='news'){v='media'}
   if(!VIEWS.includes(v))v='home';
   if(v!=='story'){currentStory='';if(document.title!=='Khelum Foundation'&&/ · Khelum Foundation$/.test(document.title))document.title='Khelum Foundation'}
@@ -2735,7 +2830,7 @@ async function submitEnquiry(type,fields,out,form){
 $('#fundForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;submitEnquiry('Funder',{name:$('#fund-name').value.trim(),org:$('#fund-org').value.trim(),contact:$('#fund-contact').value.trim(),interest:$('#fund-interest').value,message:$('#fund-msg').value.trim()},'#fundOut',f)});
 $('#famForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;submitEnquiry('Family',{name:$('#fam-name').value.trim(),contact:$('#fam-phone').value.trim(),child:$('#fam-child').value.trim(),age:$('#fam-age').value,school:$('#fam-school').value.trim(),programme:$('#fam-prog').value,message:$('#fam-msg').value.trim()},'#famOut',f)});
 $('#jobForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;submitEnquiry('Careers',{name:$('#job-name').value.trim(),contact:$('#job-contact').value.trim(),licence:$('#job-lic').value,role:$('#job-role').value,message:$('#job-msg').value.trim()},'#jobOut',f)});
-$('#conForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;submitEnquiry('Contact',{name:($('#con-first').value.trim()+' '+$('#con-last').value.trim()).trim(),contact:[$('#con-email').value.trim(),$('#con-phone').value.trim()].filter(Boolean).join(' · '),message:$('#con-msg').value.trim()},'#conOut',f)});
+$('#conForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.reportValidity())return;submitEnquiry('Contact',{name:($('#con-first').value.trim()+' '+$('#con-last').value.trim()).trim(),contact:[$('#con-email').value.trim(),$('#con-phone').value.trim()].filter(Boolean).join(' · '),message:(($('#con-who').value?'['+$('#con-who').value+'] ':'')+$('#con-msg').value.trim())},'#conOut',f)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-give]');if(g){const s=$('#fund-interest');s.value='Sponsoring a programme';const m=$('#fund-msg');if(!m.value)m.value='I am interested in: '+g.dataset.give;setTimeout(()=>$('#fund-name').focus(),50)}});
 
 /* ---------- family reports ---------- */
@@ -3506,5 +3601,53 @@ H.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(e.point
 E.addEventListener('click',()=>{const on=!H.classList.contains('peek');peek(on);locked=on;if(!on)arm();else clearTimeout(t)});
 Bk.addEventListener('click',()=>{locked=false;peek(false);arm()});
 new IntersectionObserver(es=>{if(es[0].isIntersecting)arm();else{clearTimeout(t)}}).observe(H);arm()}}</script>
+<script>
+window.KBOLD={h:'header.top',n:'nav.main',bar:[['#eco','Enrol a child','eco'],['#contact-partner','Partner with us']],after:'body.vhome .hero2',count:'.stat b',countIn:'#statsHome'};
+(function(){
+var C=window.KBOLD||{};
+var H=document.querySelector(C.h),N=H&&H.querySelector(C.n),B=document.body;
+if(H&&N){
+ var b=document.createElement('button');b.type='button';b.className='mnav';N.id=N.id||'kMainNav';
+ b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',N.id);
+ b.innerHTML='<span class="mb" aria-hidden="true"><i></i><i></i><i></i></span><span class="ml">Menu</span>';
+ N.parentNode.insertBefore(b,N);
+ var set=function(o){B.classList.toggle('navopen',o);b.setAttribute('aria-expanded',o?'true':'false');b.querySelector('.ml').textContent=o?'Close':'Menu'};
+ b.addEventListener('click',function(){set(!B.classList.contains('navopen'))});
+ N.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&B.classList.contains('navopen')){set(false);b.focus()}});
+ addEventListener('resize',function(){if(innerWidth>720&&B.classList.contains('navopen'))set(false)});
+}
+if(C.bar&&C.bar.length){
+ var bar=document.createElement('nav');bar.className='kqbar';bar.setAttribute('aria-label','Quick actions');
+ C.bar.forEach(function(l,i){var a=document.createElement('a');a.href=l[0];a.textContent=l[1];if(/^https?:/.test(l[0])){a.target='_blank';a.rel='noopener'}if(l[2])a.setAttribute('data-to',l[2]);if(i===0)a.className='k1';bar.appendChild(a)});
+ if(C.bar.length===1)bar.classList.add('one');
+ B.appendChild(bar);
+ var upd=function(){var lim=C.after?(document.querySelector(C.after)||{}).offsetHeight*.55||300:300;
+  var nearEnd=scrollY+innerHeight>document.documentElement.scrollHeight-320;
+  var off=B.classList.contains('app')||B.classList.contains('bare');
+  var on=scrollY>lim&&!nearEnd&&!off;bar.classList.toggle('show',on);bar.inert=!on};
+ addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',function(){setTimeout(upd,60)});addEventListener('resize',upd);upd();
+}
+if(C.count){
+ var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var run=function(el){if(el.dataset.kc)return;el.dataset.kc=1;var t=el.textContent,m=t.match(/^(\D*)([\d,]+)(.*)$/);if(!m||rm)return;
+  var n=+m[2].replace(/,/g,''),c=m[2].indexOf(',')>-1,t0=performance.now(),D=1300;
+  var fmt=function(v){v=Math.round(v);return m[1]+(c?v.toLocaleString('en-IN'):v)+m[3]};
+  el.style.minWidth=el.offsetWidth+'px';el.textContent=fmt(0);
+  (function f(now){var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(n*e);if(p<1)requestAnimationFrame(f);else el.textContent=t})(t0)};
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.querySelectorAll(C.count).forEach(run);io.unobserve(x.target)}})},{threshold:.35});
+ var watch=function(){document.querySelectorAll(C.countIn).forEach(function(w){if(!w.dataset.kw&&w.querySelector(C.count)){w.dataset.kw=1;io.observe(w)}})};
+ watch();setTimeout(watch,800);setTimeout(watch,2500);addEventListener('hashchange',function(){setTimeout(watch,100)});
+}
+})();
+
+(function(){var go=function(){document.querySelectorAll('.h2slides img[data-src]').forEach(function(i){i.src=i.dataset.src;i.removeAttribute('data-src')})};
+if(document.readyState==='complete')setTimeout(go,900);else addEventListener('load',function(){setTimeout(go,900)});
+document.addEventListener('pointerdown',function(e){if(e.target.closest('.h2chap,.hero2'))go()},{once:true});})();
+(function(){var ch=document.querySelector('.h2chap');if(!ch)return;var w=document.createElement('div');w.className='h2word';w.setAttribute('aria-hidden','true');ch.parentNode.insertBefore(w,ch);
+var sync=function(){var on=ch.querySelector('button.on');if(!on)return;var t=on.querySelector('strong').textContent,sm=on.querySelector('small').textContent;if(w.dataset.t===t)return;w.dataset.t=t;
+w.textContent='';var b=document.createElement('b');b.textContent=t;b.appendChild(document.createElement('i'));var m=document.createElement('small');m.textContent=sm;w.appendChild(b);w.appendChild(m);w.classList.remove('go');void w.offsetWidth;w.classList.add('go')};
+new MutationObserver(sync).observe(ch,{subtree:true,attributes:true,attributeFilter:['class']});sync();})();
+</script>
 </body>
 </html>
