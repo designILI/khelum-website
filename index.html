@@ -1753,6 +1753,36 @@ body.app .progball,body.bare .progball{display:none}
 }
 @media(min-width:641px){.sqclose{display:none}}
 
+
+/* ---- impeccable pass ---- */
+h1,h2,h3,h4{text-wrap:balance}p,li,figcaption{text-wrap:pretty}
+::selection{background:#f7a832;color:#02273a}
+html{accent-color:#f7a832;scrollbar-color:#9db1bf transparent}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #f7a832;outline-offset:3px;border-radius:6px}
+/* no gradient text: solid colour carries the emphasis */
+.hero2 h1,.mvv h2 span:last-child,.mch h1 em,.purhead h2 em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important}
+.hero2 h1{color:#fff!important;-webkit-text-fill-color:#fff}
+.mch h1 em,.purhead h2 em{color:#e8590c!important;-webkit-text-fill-color:#e8590c}
+/* mission + vision emphasis readable on its panel */
+.mvm h2 span:nth-child(2){color:#02273a!important;text-shadow:none}
+.mvv{background:linear-gradient(135deg,#0a5d8c 0%,#0c7aa8 100%)}
+.mvv h2 span:last-child{color:#ffd166!important;-webkit-text-fill-color:#ffd166}
+/* project numbers carry no sequence */
+.gln{display:none}
+/* nothing under 12px */
+.enode b,body .mctag,body .ph .mctag,body .top .stamp,body .pmtag,body .pmown,.sqcard .ini,.sqav{font-size:12px!important}
+.fside{align-items:flex-start}
+@media(max-width:640px){
+ .stats{grid-template-columns:1fr 1fr;column-gap:20px}
+ .stats .stat{padding:0 0 22px}
+ .h2back,.h2eye,.h2chap button,.ftop,.sqtabs button,.sqwhistle,.sqclose,.sqnav button,.mcarr button,.chips .chip,.fld input,form.form button,.fbrand a.fl,a.logo,nav.main a.cta{min-height:44px;min-width:44px;box-sizing:border-box}
+ .h2chap button,.chips .chip,.sqtabs button{display:inline-flex;align-items:center;justify-content:center}
+ .fnav a,.fside a,.faddr,.flw a{display:inline-flex;align-items:center;min-height:44px}
+ .fside{gap:0}
+ .ftop{padding-top:0;padding-bottom:0}
+ .fsoc a{width:44px;height:44px;display:inline-grid;place-items:center}
+ .mcdots button{position:relative}.mcdots button::before{content:'';position:absolute;inset:-20px -1px}
+}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -1801,7 +1831,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <!-- HOME -->
 <section data-view="home">
   <div class="band hero2 cine"><div class="h2bg h2slides"><div class="hs on"><img src="img/hero/play.jpg" alt="Girls in Khelum kits hugging and laughing"></div><div class="hs"><img src="img/hero/grow.jpg" alt="A boy in a Khelum Foundation shirt standing with his arms spread wide on the pitch" loading="lazy"></div><div class="hs"><img src="img/hero/cheer.jpg" alt="Young players in Khelum kits cheering from the sideline" loading="lazy"></div><div class="hs"><img src="img/hero/scale.jpg" alt="A big group of young players celebrating at Paljor Stadium" loading="lazy"></div><div class="hs"><img src="img/hero/families.jpg" alt="A mother filming her son holding a Top Scorer trophy" loading="lazy"></div><div class="hs"><img src="img/hero/coaches.jpg" alt="A coach talking to a line of young players on a misty pitch" loading="lazy"></div><div class="hs"><img src="img/hero/win.jpg" alt="Young players sharing a trophy in front of a champions banner" loading="lazy"></div></div><div class="wrap h2in">
-    <p class="kicker">Khelum Foundation · not-for-profit · Sikkim</p>
+    
     <h1>Bringing positive change<br>through play</h1>
     <p class="lead">Sport that grows everyone it touches: children, parents, coaches and leaders. Eight projects, one 360° ecosystem.</p>
     <div class="doors"><a class="btn" href="#home" data-to="eco">Explore the ecosystem ↓</a><a class="btn ghost" href="#about">About the foundation</a></div>
@@ -1810,12 +1840,12 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
   <div class="flags" aria-hidden="true"></div>
 
   <div class="band ecoband" id="eco"><div class="wrap">
-    <div class="ecohead"><p class="kicker">The 360° ecosystem</p><h2>Eight projects. Each its own.<br>All connected.</h2><p class="mute">Hover or tap a project to meet it, then visit its website.</p></div>
+    <div class="ecohead"><h2>Eight projects. Each its own.<br>All connected.</h2><p class="mute">Hover or tap a project to meet it, then visit its website.</p></div>
     <div class="eco" id="ecoWrap"></div>
   </div></div>
 
   <div class="band glband"><div class="wrap">
-    <div class="glhead"><p class="kicker">At a glance</p><h2>A look inside every project</h2></div>
+    <div class="glhead"><h2>A look inside every project</h2></div>
     <div class="glrow"><a class="gl" href="gfs/" target="_blank" rel="noopener"><img src="img/glance/gfs.jpg" alt="" loading="lazy"><span><b>Grassroots Football School</b><small>Year-round football in schools ↗</small></span></a><a class="gl" href="cubs/" target="_blank" rel="noopener"><img src="img/glance/cubs.jpg" alt="" loading="lazy"><span><b>Mountain Cubs FC</b><small>A club for every child ↗</small></span></a><a class="gl" href="gpd/" target="_blank" rel="noopener"><img src="img/glance/gpd.jpg" alt="" loading="lazy"><span><b>Grassroots Playday League</b><small>Match days for all ↗</small></span></a><a class="gl" href="gss/" target="_blank" rel="noopener"><img src="img/glance/gss.jpg" alt="" loading="lazy"><span><b>Grassroots Sports School</b><small>Many sports, one school ↗</small></span></a><a class="gl" href="cmcs/" target="_blank" rel="noopener"><img src="img/glance/cmcs.jpg" alt="" loading="lazy"><span><b>Chief Minister's Charter School</b><small>Sport in government schools ↗</small></span></a><a class="gl" href="camp/" target="_blank" rel="noopener"><img src="img/glance/camp.jpg" alt="" loading="lazy"><span><b>Khelum Camp</b><small>Play, learn, grow outdoors ↗</small></span></a><a class="gl" href="media/" target="_blank" rel="noopener"><img src="img/glance/media.jpg" alt="" loading="lazy"><span><b>Khelum Media</b><small>Telling grassroots stories ↗</small></span></a><a class="gl" href="gcc/" target="_blank" rel="noopener"><img src="img/glance/gcc.jpg" alt="" loading="lazy"><span><b>Grassroots Coaches Community</b><small>Training the coaches ↗</small></span></a></div>
   </div></div>
   <section class="mvx" id="mvHome" aria-label="Mission and vision" style="position:relative">
@@ -1836,7 +1866,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
   <script>{const m=document.getElementById('mvHome');if('IntersectionObserver' in window){m.classList.add('pre');const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){m.classList.add('in');m.classList.remove('pre');o.disconnect()}},{threshold:.25});o.observe(m)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover:hover)').matches)m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));m.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))})}</script>
 
   <div class="band mchome" id="mcHomeBand"><div class="wrap">
-    <div class="mchh"><p class="kicker">Media Centre</p><h2>Fresh from <em>the pitch</em></h2><p class="lead">Tournaments, leagues and school days, told by Khelum Media. Read the latest stories and add your voice.</p><a class="btn" href="#media">Visit the Media Centre <span aria-hidden="true">→</span></a></div>
+    <div class="mchh"><h2>Fresh from <em>the pitch</em></h2><p class="lead">Tournaments, leagues and school days, told by Khelum Media. Read the latest stories and add your voice.</p><a class="btn" href="#media">Visit the Media Centre <span aria-hidden="true">→</span></a></div>
     <div class="mchstage" id="mcHome"></div>
   </div></div>
   <div hidden id="mtpHome"></div>
@@ -1846,7 +1876,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
   <div hidden id="flowHome"></div>
 
   <div class="band vidband"><div class="wrap">
-    <div class="vidhead"><p class="kicker">Watch</p><h2>See Khelum in action</h2></div>
+    <div class="vidhead"><h2>See Khelum in action</h2></div>
     <a class="vid" id="khVid" href="https://www.youtube.com/watch?v=k8yYN1yVcVo" target="_blank" rel="noopener" data-yt="k8yYN1yVcVo" aria-label="Play the Khelum video on YouTube">
       <img src="img/action.jpg" alt="Young Khelum players contesting the ball in a training game" loading="lazy" style="object-position:55% 50%">
       <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
@@ -1855,7 +1885,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
     <p class="vmore"><a href="https://www.youtube.com/@khelummedia4656" target="_blank" rel="noopener">More videos on the Khelum Media YouTube channel ↗</a></p>
   </div></div>
   <div class="band gib"><canvas class="kfield" aria-hidden="true"></canvas><div class="wrap">
-    <div class="gihead"><p class="kicker">Get involved</p><h2>Grow grassroots sport with us</h2><p class="lead">We are taking what works in Sikkim to new schools, districts and states. There is a place for you in it.</p></div>
+    <div class="gihead"><h2>Grow grassroots sport with us</h2><p class="lead">We are taking what works in Sikkim to new schools, districts and states. There is a place for you in it.</p></div>
     <div class="gigrid">
       <a class="gic" href="mailto:khelumfoundation@gmail.com?subject=Bring%20Khelum%20to%20our%20community"><span class="gii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><b>Bring Khelum to your community</b><span class="gid">Schools, districts and states: we help you start and run a grassroots programme.</span><span class="gia">Start a conversation →</span></a>
       <a class="gic" href="mailto:khelumfoundation@gmail.com?subject=Partnership%20with%20Khelum"><span class="gii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l2.5 2.5a1.8 1.8 0 0 0 2.5 0l4.5-4.5M3 11l4-4 3 1 2-1.5L15 8l4 3M3 11l3 3M21 11l-3 3"/></svg></span><b>Partner or fund a programme</b><span class="gid">CSR, sponsors and brands: back a project and see its impact, child by child.</span><span class="gia">Partner with us →</span></a>
@@ -1898,7 +1928,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <section data-view="about" hidden>
   <div class="band pagehead"><div class="wrap">
     <div>
-      <p class="kicker">About us</p>
+      
       <h1>Who we are</h1>
       <p class="lead">Khelum Foundation is a not-for-profit Section 8 company based in Gangtok, Sikkim. We design and run sport-based programmes for children, and build the capability of the parents, coaches, schools and leaders around them.</p>
       <div class="doors"><a class="btn" href="#about" data-to="storyH">Our story</a><a class="btn ghost" href="#about" data-to="teamH">Meet the team</a></div>
@@ -1956,7 +1986,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <section data-view="programmes" hidden>
   <div class="band pagehead"><div class="wrap">
     <div>
-      <p class="kicker">The Khelum ecosystem</p>
+      
       <h1>Programmes</h1>
       <p class="lead">Eight programmes, each with its own logo, team and mission, under one not-for-profit foundation.</p>
       <div class="doors"><a class="btn" href="#families">Register a child</a><a class="btn ghost" href="#tournaments">Tournaments</a></div>
@@ -1986,7 +2016,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
     <div class="mchbg" id="mcBg" aria-hidden="true"></div><canvas class="kfield mckf" aria-hidden="true"></canvas>
     <div class="wrap mchin">
       <div class="mchtx">
-        <p class="kicker">Stories from Khelum Media</p>
+        
         <h1>Media <em>Centre</em></h1>
         <p class="lead">Stories from the pitch, the classroom and the community, told by the people who were there. Read them, cheer them on and add your voice.</p>
         <div class="mcnums" id="mcNums"></div>
@@ -2067,7 +2097,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <section data-view="families" hidden>
   <div class="band pagehead"><div class="wrap">
     <div>
-      <p class="kicker">Families</p>
+      
       <h1>For parents and guardians</h1>
       <p class="lead">Which programme suits your child, how we keep them safe, and where to see their progress.</p>
       <div class="doors"><a class="btn" href="#families" data-to="famForm">Register your child</a><a class="btn ghost" href="#families" data-to="famReportsH">See your child's progress</a></div>
@@ -2126,7 +2156,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <section data-view="kids" hidden>
   <div class="band pagehead kidsh"><div class="wrap">
     <div>
-      <p class="kicker">For Khelum players</p>
+      
       <h1>Kids' zone</h1>
       <p class="lead">Earn your ten Khelum skill badges. When you have done a challenge, show your coach, then tap the badge to collect it.</p>
       <div class="kprog"><div class="kbar"><i id="badgeBar"></i></div><span><b id="badgeCount">0</b> of 10 badges collected</span></div>
@@ -2218,7 +2248,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <section data-view="careers" hidden>
   <div class="band pagehead"><div class="wrap">
     <div>
-      <p class="kicker">Careers</p>
+      
       <h1>Work with us</h1>
       <p class="lead">We are looking for passionate coaches who believe grassroots sport can transform lives. Join us in reimagining the future of sport in the hills.</p>
       <div class="doors"><a class="btn" href="#careers" data-to="jobForm">Apply now</a><a class="btn ghost" href="#about">Meet the team</a></div>
@@ -2267,7 +2297,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <section data-view="contact" hidden>
   <div class="band pagehead"><div class="wrap">
     <div>
-      <p class="kicker">Get in touch</p>
+      
       <h1>Contact us</h1>
       <p class="lead">We are based in Chandmari, Gangtok. Call, write or visit, or send us a message below.</p>
     </div>
