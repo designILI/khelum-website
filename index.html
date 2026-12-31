@@ -1656,6 +1656,10 @@ body.app .progball,body.bare .progball{display:none}
 @media(max-width:640px){.sqpitch{min-height:640px}.sqquip{top:auto;bottom:10px;max-width:88%;white-space:normal;text-align:center;border-radius:14px}.sqalbum{grid-template-columns:1fr 1fr}.sqalbum .stk.ld:first-of-type{grid-column:span 2;aspect-ratio:5/4}}
 @media(max-width:980px) and (min-width:641px){.sqquip{max-width:40%}}
 
+.sqalbum{grid-template-columns:repeat(30,minmax(0,1fr))}.sqalbum .stk.ld{grid-column:span 10}.sqalbum .stk:not(.ld){grid-column:span 6}
+@media(max-width:1100px){.sqalbum{grid-template-columns:repeat(6,minmax(0,1fr))}.sqalbum .stk.ld,.sqalbum .stk:not(.ld){grid-column:span 2}.sqalbum .stk:not(.ld):nth-last-child(-n+2){grid-column:span 3;aspect-ratio:5/6}}
+@media(max-width:640px){.sqalbum{grid-template-columns:1fr 1fr}.sqalbum .stk.ld,.sqalbum .stk:not(.ld),.sqalbum .stk:not(.ld):nth-last-child(-n+2){grid-column:span 1;aspect-ratio:5/7}.sqalbum .stk.ld:first-of-type,.sqalbum .stk:not(.ld):last-child{grid-column:span 2;aspect-ratio:5/4}}
+
 .sqport{display:none}@media(max-width:640px){.sqland{display:none}.sqport{display:block}}
 
 
@@ -1940,13 +1944,13 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
         <div class="sqpitch" id="sqPitch">
           <svg class="lines sqland" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"><rect x="20" y="20" width="960" height="560"/><path d="M500 20v560"/><circle cx="500" cy="300" r="80"/><rect x="20" y="170" width="120" height="260"/><rect x="860" y="170" width="120" height="260"/><rect x="20" y="240" width="45" height="120"/><rect x="935" y="240" width="45" height="120"/><circle cx="500" cy="300" r="4" fill="rgba(255,255,255,.7)"/></svg>
           <svg class="lines sqport" viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"><rect x="20" y="20" width="560" height="960"/><path d="M20 500h560"/><circle cx="300" cy="500" r="70"/><rect x="170" y="20" width="260" height="110"/><rect x="170" y="870" width="260" height="110"/></svg>
-          <span class="sqform">Formation 3-3-3</span>
+          <span class="sqform">Formation 3-3-2</span>
           <button type="button" class="sqwhistle" id="sqWhistle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="14" r="5"/><path d="M11 10l9-4v5l-7 3"/><circle cx="8" cy="14" r="1.5" fill="currentColor"/></svg>Blow the whistle</button>
           <span class="sqquip" id="sqQuip" aria-live="polite"></span>
         </div>
         <aside class="sqrep" id="sqRep" aria-live="polite"></aside>
       </div>
-      <div id="sqAV" role="tabpanel" hidden><div class="sqalbum" id="sqAlbum"></div><p class="sqhint">Tap a sticker to flip it. Collect all nine. Swaps not necessary.</p></div>
+      <div id="sqAV" role="tabpanel" hidden><div class="sqalbum" id="sqAlbum"></div><p class="sqhint">Tap a sticker to flip it. Collect all eight. Swaps not necessary.</p></div>
     </div>
     <p class="sqfoot">No transfer fees were paid in the making of this squad.</p>
     <div hidden id="teamList"></div><div hidden id="teamRest"></div>
@@ -2569,7 +2573,6 @@ const TEAM=[
   ['Sadeep Rai','Khelum Media Coordinator','Assistant coach and media coordinator. AIFF D License.'],
   ['Sonam Lepcha','CMCS Khelum Coordinator','Assistant coach and Khelum lead at the Charter School. AIFF D License.'],
   ['Uzal Rai','Mountain Cubs Project Lead','Coach, B.P.Ed. graduate specialising in football coaching.'],
-  ['Tseten Kaleon','Coach and Public Relations Manager','AIFF D License. Sikkim State AIFF Sub-Junior Nationals manager, 2022–23.'],
   ['Norbu Lepcha','Coach and Editorial Coordinator','Coach and editorial team coordinator. AIFF E License.']
 ];
 const PARTNERS=[
@@ -3358,11 +3361,11 @@ mcDraw();if(currentStory)mcStory(currentStory);if(db)mcBoot();
 /* ---- the squad ---- */
 var squadInit;
 {
-const SQC={kesang:'#0b4f75',sovnir:'#0f7a5a',prekila:'#d9a312',prateek:'#e0a21a',sadeep:'#1c242c',sonam:'#ef8a1f',uzal:'#1f6fb5',tseten:'#c4572a',norbu:'#2a8fc4'};
+const SQC={kesang:'#0b4f75',sovnir:'#0f7a5a',prekila:'#d9a312',prateek:'#e0a21a',sadeep:'#1c242c',sonam:'#ef8a1f',uzal:'#1f6fb5',norbu:'#2a8fc4'};
 const BADGE=[[/AIFF ([CDE]) Licen[cs]e/i,m=>'AIFF '+m[1].toUpperCase()+' Licence'],[/FIFA Football for Schools/i,()=>'FIFA Football for Schools'],[/B\.P\.Ed/,()=>'B.P.Ed.'],[/State women/i,()=>'Sikkim State player'],[/Sub-Junior Nationals manager/i,()=>'Nationals team manager']];
-const SLOT_D=[[19,27],[19,53],[19,79],[50,27],[50,53],[50,79],[80,27],[80,53],[80,79]];
-const SLOT_M=[[19,21],[50,21],[81,21],[19,50],[50,50],[81,50],[19,79],[50,79],[81,79]];
-const QUIP=['Formation: 3-3-3. Leadership at the back, coaches everywhere else.','Rolling substitutions, just like our Under-12 rules.','New shape, same whistle.','No offside rule here either. Ask our Under-12s.','Tactical reshuffle. The cones stay where they are.','Every position is a coaching position.'];
+const SLOT_D=[[19,27],[19,53],[19,79],[50,27],[50,53],[50,79],[80,40],[80,66]];
+const SLOT_M=[[19,21],[50,21],[81,21],[19,50],[50,50],[81,50],[34,79],[66,79]];
+const QUIP=['Formation: 3-3-2. Leadership at the back, coaches everywhere else.','Rolling substitutions, just like our Under-12 rules.','New shape, same whistle.','No offside rule here either. Ask our Under-12s.','Tactical reshuffle. The cones stay where they are.','Every position is a coaching position.'];
 let SQ=[],cur=0,order=[],auto=null,qi=0,built=false;
 const ini=n=>n.split(' ').map(w=>w[0]).join('');
 function people(){return TEAM.map((t,i)=>{const k=t[0].split(' ')[0].toLowerCase(),all=t[1]+' '+t[2];const bd=[];BADGE.forEach(([re,f])=>{const m=all.match(re);if(m)bd.push(f(m))});
