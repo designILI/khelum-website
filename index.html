@@ -529,7 +529,7 @@ body.bare header.top,body.bare footer,body.bare .flags{display:none}
 .eco.in .enode{animation:pop .7s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:var(--d)}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-34px) scale(.4)}}
 .cin{animation-name:pop2}@keyframes pop2{from{opacity:0;transform:scale(.7)}}
-.enode{transition:opacity .35s ease,filter .35s ease}.eco.act .enode:not(.on){opacity:.5;filter:saturate(.6)}.eco.act .elines line:not(.on){opacity:.35}.elines line{transition:opacity .35s}
+.enode{transition:opacity .35s ease,filter .35s ease}.eco.act .enode:not(.on){opacity:.5;filter:saturate(.6)}.ecore{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}.act .ecore.on{transform:translate(-50%,-50%) scale(1.07)}.ekf{height:44px;width:auto;display:block}.ecin>.lbl{display:block;margin-top:12px}.eco.act .elines line:not(.on){opacity:.35}.elines line{transition:opacity .35s}
 .enode:hover .pbadge,.enode.on .pbadge{transform:scale(1.18);box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--c),0 12px 28px rgba(2,30,45,.3)}
 .enode.on b{color:var(--flagink)}.enode b{transition:transform .35s,color .3s}.enode.on b,.enode:hover b{transform:translateY(9px)}.eco.act .enode.on .pbadge{transform:scale(1.34);box-shadow:0 0 0 5px var(--bg),0 0 0 9px var(--c),0 18px 36px rgba(2,30,45,.28)}.eco.act .enode.on b{transform:translateY(16px);font-weight:700}
 .enode:focus-visible{outline:none}.enode:focus-visible .pbadge{outline:3px solid var(--flag);outline-offset:6px}
@@ -1440,15 +1440,23 @@ function drawEco(){
     ${RING.map((id,i)=>{const p=P(id);return `<button type="button" class="enode" data-eco="${id}" style="left:${pos[i][0].toFixed(2)}%;top:${pos[i][1].toFixed(2)}%;--c:${p.c};--d:${(i*90)}ms" aria-label="${esc(p.t)}">${badge(p)}<b>${p.s==='GFS'||p.s==='GSS'||p.s==='CMCS'||p.s==='GPD'?p.t:p.t}</b></button>`}).join('')}
   </div><div class="ecard" id="eCard" aria-live="polite"></div>`;
   const W=$('#ecoWrap');
-  W.addEventListener('pointerover',e=>{const b=e.target.closest('.enode');if(b&&e.pointerType==='mouse'){ecoUser=true;W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('pointerleave',()=>W.classList.remove('act'));
+  W.addEventListener('pointerover',e=>{if(e.target.closest('.ecore')&&e.pointerType==='mouse'){ecoUser=true;W.classList.add('act');return selEco('kf')}const b=e.target.closest('.enode');if(b&&e.pointerType==='mouse'){ecoUser=true;W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('pointerleave',()=>W.classList.remove('act'));
   W.addEventListener('click',e=>{const b=e.target.closest('.enode');if(b){ecoUser=true;W.classList.add('act');selEco(b.dataset.eco)}});
-  W.addEventListener('focusin',e=>{const b=e.target.closest('.enode');if(b){ecoUser=true;W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget))W.classList.remove('act')});
+  W.addEventListener('focusin',e=>{if(e.target.closest('.ecore')){ecoUser=true;W.classList.add('act');return selEco('kf')}const b=e.target.closest('.enode');if(b){ecoUser=true;W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget))W.classList.remove('act')});
   const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){W.classList.add('in');io.disconnect();startEco()}})},{threshold:.25});io.observe(W);
   selEco(RING[1],true);
 }
 function startEco(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;clearInterval(ecoTimer);ecoTimer=setInterval(()=>{if(ecoUser)return clearInterval(ecoTimer);selEco(RING[(RING.indexOf(ecoSel)+1)%RING.length],true)},4200)}
 function selEco(id,auto){
-  if(id===ecoSel)return;ecoSel=id;const p=P(id);const url=psite(id);
+  if(id===ecoSel)return;ecoSel=id;
+  if(id==='kf'){document.querySelectorAll('.enode').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.elines line').forEach(l=>l.classList.add('on'));
+    const core=$('#eCore');core.classList.add('on');core.style.setProperty('--c','var(--flag)');const c=$('#eCard');c.style.setProperty('--c','var(--flag)');
+    c.innerHTML=`<div class="ecin"><div class="echd"><img class="ekf" src="img/wordmark.png" alt="Khelum Foundation"></div><span class="lbl">Not-for-profit · Section 8 company · Gangtok, Sikkim</span>
+    <p>The parent of eight projects that use sport to grow children, and the parents, coaches and leaders around them.</p>
+    <div class="estats"><div><b>8</b><span>projects</span></div><div><b>2023–24</b><span>AIFF Best Grassroots Academy</span></div><div><b>6</b><span>districts reached</span></div></div>
+    <a class="btn" href="#about">About Khelum Foundation →</a></div>`;return}
+  $('#eCore')?.classList.remove('on');
+  const p=P(id);const url=psite(id);
   document.querySelectorAll('.enode').forEach(b=>b.classList.toggle('on',b.dataset.eco===id));
   document.querySelectorAll('.elines line').forEach(l=>l.classList.toggle('on',l.dataset.l===id));
   const core=$('#eCore');core.style.setProperty('--c',p.c);if(!core.firstChild)core.innerHTML=`<a class="kcore" href="#about" aria-label="About Khelum Foundation"><img class="wm-l" src="img/wordmark.png" alt="Khelum Foundation"><img class="wm-d" src="img/wordmark-white.png" alt=""><span>Not-for-profit parent<br>of eight projects</span></a>`;
