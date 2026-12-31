@@ -495,7 +495,7 @@ body.bare header.top,body.bare footer,body.bare .flags{display:none}
 .hero2{position:relative;overflow:hidden;color:#fff;background:#011c2a;min-height:min(86vh,760px);display:flex;align-items:center;padding-block:clamp(80px,12vw,140px)}
 .h2bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;transform:scale(1.06);animation:kb 24s ease-out forwards}
 @keyframes kb{to{transform:scale(1)}}
-.hero2::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 60%,rgba(2,56,82,.2),rgba(1,20,30,.85) 75%),linear-gradient(180deg,transparent 60%,rgba(1,20,30,.6))}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,20,30,.84) 0%,rgba(1,20,30,.6) 42%,rgba(1,20,30,.18) 78%,rgba(1,20,30,.1) 100%),linear-gradient(180deg,transparent 65%,rgba(1,20,30,.55))}
 .h2in{position:relative;z-index:1;display:block}
 .hero2 h1{font-size:clamp(40px,7vw,84px);line-height:1.02;margin:10px 0 18px;letter-spacing:-.02em}
 .hero2 .lead{color:#d6e4ee;font-size:clamp(18px,2vw,22px)}
@@ -798,6 +798,14 @@ footer.fmin .wrap{display:block}
 .vcap{position:absolute;left:0;right:0;bottom:18px;z-index:1;text-align:center;color:#fff;font-weight:600;font-size:15px}
 .vid.playing::after,.vid.playing .vplay,.vid.playing .vcap{display:none}
 .vmore{text-align:center;margin:22px 0 0}.vmore a{font-weight:600;color:var(--flagink)}
+.glband{padding-top:clamp(20px,3vw,40px)}.glhead{margin-bottom:24px}
+.glrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gl{position:relative;display:block;aspect-ratio:600/780;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none;background:#0b1d29}
+.gl img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}.gl:hover img{transform:scale(1.06)}
+.gl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(1,20,30,.85))}
+.gl span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;flex-direction:column;gap:2px}
+.gl b{font:700 17px/1.2 Outfit,sans-serif}.gl small{font-size:13px;color:#d6e4ee}
+@media(max-width:900px){.glrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.gl{flex:0 0 62%;scroll-snap-align:start}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -844,7 +852,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <main>
 <!-- HOME -->
 <section data-view="home">
-  <div class="band hero2"><img class="h2bg" src="img/hero.jpg" alt=""><div class="wrap h2in">
+  <div class="band hero2"><img class="h2bg" src="img/action.jpg" alt="Children playing football at a Khelum session"><div class="wrap h2in">
     <p class="kicker">Khelum Foundation · not-for-profit · Sikkim</p>
     <h1>Bringing positive change<br>through play</h1>
     <p class="lead">Sport that grows everyone it touches: children, parents, coaches and leaders. Eight projects, one 360° ecosystem.</p>
@@ -858,6 +866,10 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
     <div class="eco" id="ecoWrap"></div>
   </div></div>
 
+  <div class="band glband"><div class="wrap">
+    <div class="glhead"><p class="kicker">At a glance</p><h2>A look inside every project</h2></div>
+    <div class="glrow"><a class="gl" href="gfs/" target="_blank" rel="noopener"><img src="img/glance/gfs.jpg" alt="" loading="lazy"><span><b>Grassroots Football School</b><small>Year-round football in schools ↗</small></span></a><a class="gl" href="cubs/" target="_blank" rel="noopener"><img src="img/glance/cubs.jpg" alt="" loading="lazy"><span><b>Mountain Cubs FC</b><small>A club for every child ↗</small></span></a><a class="gl" href="gpd/" target="_blank" rel="noopener"><img src="img/glance/gpd.jpg" alt="" loading="lazy"><span><b>Grassroots Playday League</b><small>Match days for all ↗</small></span></a><a class="gl" href="gss/" target="_blank" rel="noopener"><img src="img/glance/gss.jpg" alt="" loading="lazy"><span><b>Grassroots Sports School</b><small>Many sports, one school ↗</small></span></a><a class="gl" href="cmcs/" target="_blank" rel="noopener"><img src="img/glance/cmcs.jpg" alt="" loading="lazy"><span><b>Chief Minister's Charter School</b><small>Sport in government schools ↗</small></span></a><a class="gl" href="camp/" target="_blank" rel="noopener"><img src="img/glance/camp.jpg" alt="" loading="lazy"><span><b>Khelum Camp</b><small>Play, learn, grow outdoors ↗</small></span></a><a class="gl" href="media/" target="_blank" rel="noopener"><img src="img/glance/media.jpg" alt="" loading="lazy"><span><b>Khelum Media</b><small>Telling grassroots stories ↗</small></span></a><a class="gl" href="gcc/" target="_blank" rel="noopener"><img src="img/glance/gcc.jpg" alt="" loading="lazy"><span><b>Grassroots Coaches Community</b><small>Training the coaches ↗</small></span></a></div>
+  </div></div>
   <section class="mvx" id="mvHome" aria-label="Mission and vision">
     <div class="mvp mvm"><div class="mvin">
       <span class="mvtag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Our mission</span>
@@ -887,7 +899,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
   <div class="band vidband"><div class="wrap">
     <div class="vidhead"><p class="kicker">Watch</p><h2>See Khelum in action</h2></div>
     <a class="vid" id="khVid" href="https://www.youtube.com/watch?v=k8yYN1yVcVo" target="_blank" rel="noopener" data-yt="k8yYN1yVcVo" aria-label="Play the Khelum video on YouTube">
-      <img src="img/action.jpg" alt="Children playing football at a Khelum session" loading="lazy">
+      <img src="img/hero.jpg" alt="Khelum players lined up on match day" loading="lazy">
       <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
       <span class="vcap">Play video</span>
     </a>
@@ -2213,7 +2225,7 @@ renderPublic();renderFamily(null);route();
 <script>
 (()=>{if(!document.documentElement.classList.contains('rvjs'))return;
 const SC='[data-view=home],[data-view=about],[data-view=contact]';
-const G=[['.ecohead>*'],['.band:not(.ecoband):not(.pur) .kicker,.band:not(.ecoband):not(.pur) h2,.pagehead h1,.pagehead .lead,.band>.wrap>.mute'],['.pc'],['.purfoot'],['.purhead>*'],['.gihead>*'],['.gic'],['.vidhead>*'],['.vid'],['.stat'],['.partners>.logo-tile'],['.doorsrow>a'],['.team>div'],['.values>*'],['.mvc'],['.glance>*'],['.miles>li','rr'],['.ways>*','rr'],['.whom>*'],['.form.card']];
+const G=[['.ecohead>*'],['.band:not(.ecoband):not(.pur) .kicker,.band:not(.ecoband):not(.pur) h2,.pagehead h1,.pagehead .lead,.band>.wrap>.mute'],['.pc'],['.purfoot'],['.purhead>*'],['.gihead>*'],['.gic'],['.glhead>*'],['.gl'],['.vidhead>*'],['.vid'],['.stat'],['.partners>.logo-tile'],['.doorsrow>a'],['.team>div'],['.values>*'],['.mvc'],['.glance>*'],['.miles>li','rr'],['.ways>*','rr'],['.whom>*'],['.form.card']];
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=el=>{const b=el.querySelector('b');if(!b||b.dataset.done)return;b.dataset.done=1;const m=b.textContent.trim().match(/^(\d+)(\D*)$/);if(!m||R)return;const n=+m[1],suf=m[2];if(n>=1900&&n<=2100&&!suf)return;const t0=performance.now(),d=1400,f=t=>{if(!b.isConnected)return;const k=Math.min(1,(t-t0)/d);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)};b.textContent='0'+suf;requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('stat'))count(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
