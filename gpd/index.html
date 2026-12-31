@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><script>document.documentElement.classList.add("js")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grassroots Playday League</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -25 200 190'%3E%3Crect x='-5' y='-25' width='200' height='190' rx='40' fill='%231597b5'/%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='26.5' cy='71' r='19.5'/%3E%3Crect x='65' y='7' width='29.5' height='125.5'/%3E%3Cpath d='M147 9h39l-42 61 42 60h-39l-42-60z'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Inclusive, age-specific league for children aged 6 to 12. No trials: every child plays.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>:root{--c:#1597b5}
@@ -208,6 +209,13 @@ footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scal
 .ftop.go svg{animation:froll .7s cubic-bezier(.3,0,.3,1)}
 @keyframes froll{50%{transform:translateY(-10px) rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){footer::before,.fsky,.fmist i,.fmade .fsun{animation:none!important}footer.pre *{opacity:1!important;transform:none!important}}
+
+/* •K field on the "one of eight projects" strip */
+.kfmore{position:relative;overflow:hidden;isolation:isolate;padding-block:44px}
+.kfmore .kfield{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.kfmore .wrap{position:relative}
+.kfmore p{background:color-mix(in srgb,var(--soft) 80%,transparent);border-radius:10px}
+.kfmore a{background:var(--soft)}
 </style></head>
 <body>
 <div class="prog" aria-hidden="true"></div>
@@ -248,7 +256,7 @@ footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scal
     <a href="https://www.google.com/maps/search/?api=1&amp;query=Opposite%20Iris%20Villa%2C%20near%20Enchey%20Gumpa%2C%20Chandmari%2C%20Gangtok%2C%20Sikkim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Visit</b><span>Opposite Iris Villa, near Enchey Gumpa, Chandmari, Gangtok, Sikkim</span></a>
   </div></div></section>
 </main>
-<section class="kfmore"><div class="wrap"><p><b>Grassroots Playday League</b> is one of eight Khelum Foundation projects, from first kicks to coaching and media.</p><a href="../#eco" target="_blank" rel="noopener">See the whole ecosystem <span aria-hidden="true">→</span></a></div></section>
+<section class="kfmore"><canvas class="kfield" aria-hidden="true"></canvas><div class="wrap"><p><b>Grassroots Playday League</b> is one of eight Khelum Foundation projects, from first kicks to coaching and media.</p><a href="../#eco" target="_blank" rel="noopener">See the whole ecosystem <span aria-hidden="true">→</span></a></div></section>
 <footer><span class="fsky" aria-hidden="true"></span><span class="fmist" aria-hidden="true"><i></i><i></i></span><div class="wrap"><div class="fgrid">
 <div class="fbrand"><a href="../" target="_blank" rel="noopener" class="fl"><img src="img/wordmark-white.png" alt="Khelum Foundation"></a><p>A project of Khelum Foundation</p></div>
 <div class="fside"><span><a href="tel:+917892203613">+91 78922 03613</a> · <a href="mailto:khelumfoundation@gmail.com">khelumfoundation@gmail.com</a></span><a href="https://www.google.com/maps/search/?api=1&amp;query=Opposite%20Iris%20Villa%2C%20near%20Enchey%20Gumpa%2C%20Chandmari%2C%20Gangtok%2C%20Sikkim" target="_blank" rel="noopener">Chandmari, Gangtok, Sikkim</a></div>
@@ -267,6 +275,19 @@ let cur=null;for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.3
 addEventListener('scroll',onS,{passive:true});onS()})();
 </script>
 
+<script>{const c=document.querySelector('.kfmore .kfield');if(c&&c.getContext){const x=c.getContext('2d'),band=c.parentElement,R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hx=(getComputedStyle(document.documentElement).getPropertyValue('--c').trim()||'#f7a832').replace('#','');const rgb=[0,2,4].map(i=>parseInt(hx.substr(i,2),16)).join(',');
+const chev=new Path2D('M147 9h39l-42 61 42 60h-39l-42-60z');let W=0,H=0,dpr=1,pts=[],ball={x:0,y:0,tx:0,ty:0},hover=false,vis=false,t0=performance.now(),raf=0;
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=band.clientWidth;H=band.clientHeight;c.width=W*dpr;c.height=H*dpr;pts=[];const g=W<700?40:48;for(let yy=g/2;yy<H;yy+=g)for(let xx=g/2+((yy/g|0)%2)*g/2;xx<W+g;xx+=g)pts.push({x:xx,y:yy,a:0});if(!ball.x){ball.x=ball.tx=W*.7;ball.y=ball.ty=H*.5}};
+const draw=now=>{raf=0;const t=(now-t0)/1000;if(!hover){ball.tx=W*(.5+.42*Math.cos(t*.35));ball.ty=H*(.5+.3*Math.sin(t*.9))}
+ball.x+=(ball.tx-ball.x)*.12;ball.y+=(ball.ty-ball.y)*.12;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+for(const p of pts){const dx=ball.x-p.x,dy=ball.y-p.y,d=Math.hypot(dx,dy),tg=Math.atan2(dy,dx)+Math.PI;let da=tg-p.a;da=Math.atan2(Math.sin(da),Math.cos(da));p.a+=da*.15;
+const near=Math.max(0,1-d/220);x.save();x.translate(p.x,p.y);x.rotate(p.a);const sc=.09+near*.06;x.scale(sc,sc);x.translate(-145,-70);x.fillStyle=near>0?`rgba(${rgb},${.1+near*.5})`:'rgba(2,56,82,.06)';x.fill(chev);x.restore()}
+x.beginPath();x.arc(ball.x,ball.y,7,0,7);x.fillStyle='#f7a832';x.shadowColor='rgba(247,168,50,.7)';x.shadowBlur=14;x.fill();x.shadowBlur=0;
+if(vis&&!R&&!document.hidden)raf=requestAnimationFrame(draw)};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+band.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=band.getBoundingClientRect();hover=true;ball.tx=e.clientX-r.left;ball.ty=e.clientY-r.top});band.addEventListener('pointerleave',()=>{hover=false});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(band);addEventListener('resize',()=>{size();kick()});document.addEventListener('visibilitychange',kick);size();requestAnimationFrame(draw)}}</script>
 <script>{const F=document.querySelector('footer');if(F){const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window&&!R){F.classList.add('pre');const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){F.classList.add('in');F.classList.remove('pre');o.disconnect()}},{threshold:.15});o.observe(F)}
 const t=F.querySelector('.ftop');t&&t.addEventListener('click',()=>{t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:R?'auto':'smooth'})})}}</script>
