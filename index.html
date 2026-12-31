@@ -1042,6 +1042,13 @@ body.app .progball,body.bare .progball{display:none}
 .h2eye::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:#f7a832;transform-origin:0 50%;transform:scaleX(var(--idle,0));opacity:.9}
 @media(max-width:720px){.h2peek b{font-size:13px;white-space:normal;max-width:150px}.h2peek{right:max(5vw,16px);bottom:calc(var(--chh,60px) + 12px)}.h2eye{bottom:calc(var(--chh,60px) + 12px);padding:10px;transition:bottom .5s cubic-bezier(.2,.8,.2,1),background .25s}.h2eye span{display:none}.hero2.cine.peek .h2eye{bottom:calc(var(--chh,60px) + 76px)}}
 @media(prefers-reduced-motion:reduce){.hero2.cine .h2in>*,.h2peek,.hero2.cine::after{transition:none!important}.hero2.cine.peek .h2peek svg circle{animation:none}}
+/* eco photo: same picture as At a glance, framed to tell its story */
+.ephoto{height:clamp(200px,19vw,260px)}
+.ephoto img{object-position:50% var(--y0,35%);animation:epan 3.2s cubic-bezier(.45,0,.2,1) .2s forwards}
+@keyframes epan{from{object-position:50% var(--y0,35%);transform:scale(1.06)}to{object-position:50% var(--y1,55%);transform:scale(1)}}
+.ephoto::after{background:linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--c) 50%,rgba(1,20,30,.55)) 100%)}
+@media(prefers-reduced-motion:reduce){.ephoto img{object-position:50% var(--y1,35%)}}
+@media(max-width:600px){.ephoto{height:200px}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -1100,7 +1107,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
   <div class="flags" aria-hidden="true"></div>
 
   <div class="band ecoband" id="eco"><div class="wrap">
-    <div class="ecohead"><p class="kicker">The 360° ecosystem</p><h2>Eight projects. Each its own. All connected.</h2><p class="mute">Hover or tap a project to meet it, then visit its website.</p></div>
+    <div class="ecohead"><p class="kicker">The 360° ecosystem</p><h2>Eight projects. Each its own.<br>All connected.</h2><p class="mute">Hover or tap a project to meet it, then visit its website.</p></div>
     <div class="eco" id="ecoWrap"></div>
   </div></div>
 
@@ -1699,6 +1706,7 @@ const UI={
 };
 const svg=(d,c='')=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`:''}>${d}</svg>`;
 const P=id=>PROGS.find(p=>p.id===id);
+const EPAN={cubs:[80,14],gfs:[76,22],gpd:[72,18],gss:[54,24],cmcs:[80,50],camp:[64,44],media:[58,34],gcc:[74,30]};
 function ibadge(p,cls=''){return `<span class="pbadge ${cls}" style="--c:${p.c}" title="${esc(p.t)}">${svg(PI[p.id]||'')}</span>`}
 function badge(p,cls=''){const lg=(siteVal('logos')||{})[p.id];const src=imgSrc(lg)||LOGO[p.id]||'';if(src&&!imgSrc(lg)&&FULL.includes(p.id))cls+=' full';return src?`<span class="pbadge logo ${cls}"><img src="${esc(src)}" alt="${esc(p.t)} logo"></span>`:`<span class="pbadge ${cls}" style="--c:${p.c}" title="${esc(p.t)}">${svg(PI[p.id]||'')}</span>`}
 function ringHTML(){
@@ -1739,7 +1747,7 @@ function selEco(id,auto){
   const core=$('#eCore');core.style.setProperty('--c',p.c);if(!core.firstChild)core.innerHTML=`<a class="kcore" href="#about" aria-label="About Khelum Foundation"><img class="wm-l" src="img/wordmark.png" alt="Khelum Foundation"><img class="wm-d" src="img/wordmark-white.png" alt=""><span>Not-for-profit parent<br>of eight projects</span></a>`;
   const c=$('#eCard');c.style.setProperty('--c',p.c);
   const ix=RING.indexOf(id);
-  c.innerHTML=`<i class="eprog" aria-hidden="true"></i><div class="ephoto"><img src="img/glance/${esc(id)}.jpg" alt=""><span class="enum">${String(ix+1).padStart(2,'0')} / ${String(RING.length).padStart(2,'0')}</span></div><div class="ecin"><div class="echd">${badge(p)}<div><span class="lbl">${esc(p.pillar)} · ${esc(p.k)}</span><h3>${esc(p.t)}</h3></div></div>
+  c.innerHTML=`<i class="eprog" aria-hidden="true"></i><div class="ephoto"><img src="img/glance/${esc(id)}.jpg" alt="" style="--y0:${(EPAN[id]||[30,60])[0]}%;--y1:${(EPAN[id]||[30,60])[1]}%"><span class="enum">${String(ix+1).padStart(2,'0')} / ${String(RING.length).padStart(2,'0')}</span></div><div class="ecin"><div class="echd">${badge(p)}<div><span class="lbl">${esc(p.pillar)} · ${esc(p.k)}</span><h3>${esc(p.t)}</h3></div></div>
     <p>${esc(p.d)}</p>
     ${p.st?`<div class="estats">${p.st.slice(0,3).map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`:''}
     ${url?`<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Visit ${esc(p.s)} website ↗</a>`:`<span class="btn quiet" aria-disabled="true">Website coming soon</span>`}
