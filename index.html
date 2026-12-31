@@ -879,6 +879,38 @@ footer.fmin .wrap{display:block}
 .gl .gld i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .4s,width .4s}
 .gl .gld i.on{background:#fff;width:16px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){.gl,.gl .gli,.gl>img:first-child,.gl span{transition:none!important}}
+/* hero chapter category */
+.h2ck{grid-column:1/-1;margin:0 0 4px;display:flex;align-items:center;gap:10px;font:700 12px/1 Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffcf70}
+.h2ck span{width:28px;height:2px;background:#f5a623;border-radius:2px}
+@media(max-width:720px){.h2ck{display:none}}
+/* dynamic header */
+header.top{transition:background .45s ease,border-color .45s ease,box-shadow .45s ease,backdrop-filter .45s}
+header.top .wrap{transition:padding .35s ease}
+.logo img.wm{transition:height .35s ease,transform .5s cubic-bezier(.2,1.4,.4,1)}
+.logo:hover img.wm{transform:scale(1.05) rotate(-1.5deg)}
+header.top.solid{box-shadow:0 10px 30px rgba(2,30,45,.1)}
+header.top.solid .wrap{padding-block:6px}
+header.top.solid .logo img.wm{height:34px}
+nav.main{position:relative}
+nav.main a[aria-current=page]::after{display:none}
+nav.main a:not(.cta){transition:color .25s,transform .25s}
+nav.main a:not(.cta):hover{transform:translateY(-1px)}
+.navink{position:absolute;bottom:3px;left:0;height:3px;width:0;border-radius:3px;background:var(--flag);transition:transform .45s cubic-bezier(.2,1.2,.3,1),width .45s cubic-bezier(.2,1.2,.3,1),opacity .3s;pointer-events:none;opacity:0}
+nav.main a.cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 18px color-mix(in srgb,var(--flag) 40%,transparent);transition:transform .25s,box-shadow .25s}
+nav.main a.cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px color-mix(in srgb,var(--flag) 55%,transparent)}
+nav.main a.cta::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:ctash 4.5s ease-in-out 2s infinite}
+@keyframes ctash{0%,70%{left:-60%}100%{left:130%}}
+nav.main a.cta .ar{display:inline-block;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+nav.main a.cta:hover .ar{transform:translateX(4px)}
+/* transparent over the home hero */
+body.vhome .hero2.cine{min-height:min(100svh,960px);margin-top:calc(var(--hh,72px) * -1);padding-top:calc(clamp(80px,12vw,140px) + var(--hh,72px))}
+body.vhome header.top:not(.solid){background:transparent;border-color:transparent;backdrop-filter:none;box-shadow:none}
+body.vhome header.top:not(.solid) .wm-l{display:none!important}
+body.vhome header.top:not(.solid) .wm-d{display:block!important}
+body.vhome header.top:not(.solid) nav.main a:not(.cta){color:rgba(255,255,255,.82)}
+body.vhome header.top:not(.solid) nav.main a:not(.cta):hover,body.vhome header.top:not(.solid) nav.main a[aria-current=page]{color:#fff}
+body.vhome header.top:not(.solid)::after{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(180deg,rgba(1,20,30,.55),transparent);pointer-events:none}
+@media(prefers-reduced-motion:reduce){nav.main a.cta::before{animation:none;display:none}.navink,header.top,header.top .wrap,.logo img.wm{transition:none}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -918,7 +950,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" aria-label="Khelum Foundation home"><img class="wm wm-l" src="img/wordmark.png" alt=""><img class="wm wm-d" src="img/wordmark-white.png" alt=""></a>
   <nav class="main" aria-label="Main">
-    <a href="#home">Home</a><a href="#eco" data-to="eco">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#contact" class="cta">Partner with us</a>
+    <a href="#home">Home</a><a href="#eco" data-to="eco">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#contact" class="cta"><span>Partner with us</span><span class="ar" aria-hidden="true">→</span></a><span class="navink" aria-hidden="true"></span>
   </nav>
 </div></header>
 
@@ -931,7 +963,7 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
     <p class="lead">Sport that grows everyone it touches: children, parents, coaches and leaders. Eight projects, one 360° ecosystem.</p>
     <div class="doors"><a class="btn" href="#home" data-to="eco">Explore the ecosystem ↓</a><a class="btn ghost" href="#about">About the foundation</a></div>
     <div class="award-chip"><img src="img/award.jpg" alt=""><span><b>Best Grassroots Academy in India</b><span class="small">All India Football Federation, 2023–24</span></span></div>
-  </div><div class="h2chap"><div class="wrap"><button type="button" class="on" data-i="0" aria-label="Show photo: Play"><i><b></b></i><strong>Play</strong><small>Year-round football for girls and boys</small></button><button type="button" class="" data-i="1" aria-label="Show photo: Grow"><i><b></b></i><strong>Grow</strong><small>Confidence on and off the pitch</small></button><button type="button" class="" data-i="2" aria-label="Show photo: Cheer"><i><b></b></i><strong>Cheer</strong><small>Teammates cheering every moment</small></button><button type="button" class="" data-i="3" aria-label="Show photo: Belong"><i><b></b></i><strong>Belong</strong><small>Hundreds of young players, one family</small></button><button type="button" class="" data-i="4" aria-label="Show photo: Families"><i><b></b></i><strong>Families</strong><small>Families cheer every step</small></button><button type="button" class="" data-i="5" aria-label="Show photo: Coaches"><i><b></b></i><strong>Coaches</strong><small>AIFF certificate courses in Sikkim</small></button><button type="button" class="" data-i="6" aria-label="Show photo: Champions"><i><b></b></i><strong>Champions</strong><small>Grassroots Playday League champions</small></button></div></div></div>
+  </div><div class="h2chap"><div class="wrap"><p class="h2ck"><span></span>What Khelum grows</p><button type="button" class="on" data-i="0" aria-label="Show photo: Joy"><i><b></b></i><strong>Joy</strong><small>Every child gets to play</small></button><button type="button" class="" data-i="1" aria-label="Show photo: Confidence"><i><b></b></i><strong>Confidence</strong><small>Standing tall, on and off the pitch</small></button><button type="button" class="" data-i="2" aria-label="Show photo: Teamwork"><i><b></b></i><strong>Teamwork</strong><small>Teammates who lift each other up</small></button><button type="button" class="" data-i="3" aria-label="Show photo: Community"><i><b></b></i><strong>Community</strong><small>Hundreds of players, one Khelum family</small></button><button type="button" class="" data-i="4" aria-label="Show photo: Family"><i><b></b></i><strong>Family</strong><small>Parents are part of every match day</small></button><button type="button" class="" data-i="5" aria-label="Show photo: Mentors"><i><b></b></i><strong>Mentors</strong><small>Coaches trained through AIFF courses</small></button><button type="button" class="" data-i="6" aria-label="Show photo: Pride"><i><b></b></i><strong>Pride</strong><small>Playday League champions, made in Sikkim</small></button></div></div></div>
   <div class="flags" aria-hidden="true"></div>
 
   <div class="band ecoband" id="eco"><div class="wrap">
@@ -1774,7 +1806,7 @@ function route(){
   if(v!=='story')currentStory='';
   if(v==='staff'){const t=h.slice(6);if(TABS[t])staffTab=t}
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
-  document.body.classList.toggle('app',v==='staff');
+  document.body.classList.toggle('app',v==='staff');document.body.classList.toggle('vhome',v==='home');requestAnimationFrame(()=>window.khNav&&khNav());
   document.body.classList.toggle('bare',INFRAME&&['parents','tournaments','careers'].includes(v));
   const nv=NAVOF[v]||v;
   document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2334,5 +2366,13 @@ if(row){new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.2}).
  if(!R)setInterval(()=>{if(!vis||document.hidden)return;const g=tiles[k%tiles.length];k++;if(!g._n||g.matches(':hover'))return;
   const ims=[...g.querySelectorAll(':scope>img')];g._i=(g._i+1)%g._n;ims.forEach((e,j)=>e.classList.toggle('on',j==g._i));g.querySelectorAll('.gld i').forEach((e,j)=>e.classList.toggle('on',j==g._i))},900);
  if(!R&&matchMedia('(hover:hover)').matches)tiles.forEach(g=>{g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;g.style.transform=`rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*10}deg) translateZ(10px)`;g.style.setProperty('--mx',x*100+'%');g.style.setProperty('--my',y*100+'%')});g.addEventListener('pointerleave',()=>{g.style.transform=''})})}}</script>
+<script>{const H=document.querySelector('header.top'),N=H&&H.querySelector('nav.main'),I=N&&N.querySelector('.navink');
+const setH=()=>{if(H&&!H.classList.contains('solid'))document.documentElement.style.setProperty('--hh',H.offsetHeight+'px')};
+const onS=()=>{if(H)H.classList.toggle('solid',scrollY>40)};
+const to=a=>{if(!I)return;if(!a||a.classList.contains('cta')){I.style.opacity=0;return}I.style.opacity=1;I.style.width=(a.offsetWidth-20)+'px';I.style.transform=`translateX(${a.offsetLeft+10}px)`};
+const cur=()=>N&&N.querySelector('a[aria-current=page]:not(.cta)');
+window.khNav=()=>{setH();to(cur())};
+if(N){N.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a&&!a.classList.contains('cta'))to(a)});N.addEventListener('pointerleave',()=>to(cur()));N.addEventListener('focusin',e=>{const a=e.target.closest('a');if(a)to(a)});N.addEventListener('focusout',()=>to(cur()))}
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',()=>{khNav()});onS();khNav();document.fonts&&document.fonts.ready.then(khNav)}</script>
 </body>
 </html>
