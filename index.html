@@ -993,18 +993,38 @@ footer.fmin.in .fsoc a:nth-child(1){animation-delay:.5s}footer.fmin.in .fsoc a:n
 #khVid::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(0deg,rgba(2,20,30,.55),transparent);pointer-events:none}
 @media(max-width:600px){#khVid .vplay{width:52px;height:52px;left:14px;bottom:14px;box-shadow:0 0 0 6px rgba(247,168,50,.3)}#khVid .vcap{left:80px;bottom:28px;font-size:14px}}
 /* •K brand mark system */
-.kintro{position:fixed;inset:0;z-index:999;background:#023852;display:grid;place-items:center;align-content:center;gap:18px;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,0 100%);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
-.kintro.out{clip-path:polygon(0 0,100% 0,100% 0,50% 0,0 0)}
-.kintro svg{width:min(34vw,190px);overflow:visible;fill:#f7a832}
-.kintro p{margin:0;font:700 13px/1 Outfit,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#cfe0ea;opacity:0;animation:kiT .6s ease .95s forwards}
-.ki-dot{animation:kiDot .9s cubic-bezier(.3,0,.3,1) both}
-.ki-bar{transform-origin:50% 100%;transform-box:fill-box;animation:kiBar .45s cubic-bezier(.2,1.3,.4,1) .15s both}
-.ki-chev{transform-origin:0 50%;transform-box:fill-box;animation:kiChev .5s cubic-bezier(.2,1.5,.4,1) .4s both,kiKick .35s cubic-bezier(.5,0,.3,1) 1.15s}
-@keyframes kiDot{0%{transform:translate(-60px,-160px)}45%{transform:translate(-18px,0)}62%{transform:translate(-8px,-38px)}80%{transform:translate(0,0)}90%{transform:translate(0,-8px)}100%{transform:none}}
-@keyframes kiBar{from{transform:scaleY(0)}}
-@keyframes kiChev{from{transform:translateX(70px) rotate(25deg);opacity:0}}
-@keyframes kiKick{40%{transform:translateX(-14px)}}
-@keyframes kiT{to{opacity:1}}
+.kintro{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 45%,#064a6c 0%,#023852 45%,#01263a 100%);display:grid;place-items:center;align-content:center;gap:10px;cursor:pointer;overflow:hidden;clip-path:polygon(0% 0,100% 0,100% 100%,0% 100%,0% 50%)}
+.kintro.out{animation:kiOut .75s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes kiOut{from{clip-path:polygon(0% 0,100% 0,100% 100%,0% 100%,0% 50%)}to{clip-path:polygon(130% 0,100% 0,100% 100%,130% 100%,105% 50%)}}
+.kintro::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(255,255,255,.035) 120px 122px);animation:kiLines 3s linear}
+@keyframes kiLines{from{transform:translateX(-120px)}to{transform:translateX(0)}}
+.ki-stage{position:relative;width:260px;height:260px}
+@media(min-width:900px){.ki-stage{scale:1.45;margin:40px 0}.ki-name{font-size:22px;height:28px;line-height:28px}.ki-name.final{font-size:30px}.ki-sub{font-size:13px}}
+.ki-stage svg{position:absolute;left:35px;top:39.5px;width:190px;height:181px;overflow:visible;fill:#f7a832}
+.ki-p{position:absolute;left:123px;top:123px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);opacity:0}
+.ki-ring{position:absolute;left:30px;top:30px;width:200px;height:200px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.18);opacity:0;transform:scale(.6)}
+.kintro.go .ki-ring{animation:kiRing 1.5s ease .25s both}
+@keyframes kiRing{25%,70%{opacity:1;transform:scale(1) rotate(60deg)}100%{opacity:0;transform:scale(.3) rotate(120deg)}}
+.ki-dot,.ki-bar,.ki-chev{opacity:0}
+.kintro.go .ki-dot{transform-origin:center;transform-box:fill-box;animation:kiPop .5s cubic-bezier(.2,1.6,.4,1) 1.5s both,kiSquash .3s ease 2.08s}
+.kintro.go .ki-bar{transform-origin:50% 100%;transform-box:fill-box;animation:kiBar .45s cubic-bezier(.2,1.4,.4,1) 1.65s both}
+.kintro.go .ki-chev{transform-origin:0 50%;transform-box:fill-box;animation:kiChev .45s cubic-bezier(.2,1.5,.4,1) 1.85s both,kiKick .3s cubic-bezier(.5,0,.3,1) 2.05s}
+@keyframes kiPop{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.45)}100%{opacity:1;transform:scale(1)}}
+@keyframes kiSquash{40%{transform:scale(1.25,.8) translateX(-6px)}}
+@keyframes kiBar{from{opacity:0;transform:scaleY(0)}to{opacity:1}}
+@keyframes kiChev{from{opacity:0;transform:translateX(80px) rotate(35deg)}to{opacity:1}}
+@keyframes kiKick{40%{transform:translateX(-16px) rotate(-6deg)}}
+.ki-burst{position:absolute;left:68px;top:139.5px;width:0;height:0}
+.ki-burst i{position:absolute;left:-2px;top:-12px;width:4px;height:12px;border-radius:2px;background:#ffd38a;opacity:0;transform-origin:2px 12px}
+.kintro.go .ki-burst i{animation:kiRay .5s ease-out 2.1s}
+@keyframes kiRay{0%{opacity:1;transform:rotate(var(--r)) translateY(-14px) scaleY(.4)}100%{opacity:0;transform:rotate(var(--r)) translateY(-40px) scaleY(1)}}
+.ki-name{margin:0;height:22px;font:700 clamp(14px,2.2vw,18px)/22px Outfit,sans-serif;color:var(--nc,#fff);letter-spacing:.02em;text-align:center}
+.ki-name.final{color:#fff;font-size:clamp(18px,3vw,24px);letter-spacing:.04em;animation:kiIn .5s cubic-bezier(.2,1.4,.4,1)}
+.ki-sub{margin:0;font:600 12px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#9fc0d3;opacity:0}
+.kintro.go .ki-sub{animation:kiIn .6s ease 2.15s forwards}
+@keyframes kiIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ki-skip{all:unset;cursor:pointer;position:absolute;right:20px;bottom:20px;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cfe0ea;padding:8px 14px;border:1px solid rgba(255,255,255,.25);border-radius:99px}
+.ki-skip:hover,.ki-skip:focus-visible{background:#f7a832;color:#0b1d29;border-color:#f7a832}
 .progball{position:fixed;top:-5px;left:0;z-index:201;width:14px;height:14px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 35%,#ffd38a,#f7a832 55%,#d98a14);box-shadow:0 2px 8px rgba(247,168,50,.6);opacity:0;transition:opacity .3s}
 .progball::after{content:"";position:absolute;left:3px;top:6px;width:8px;height:2px;border-radius:2px;background:rgba(2,56,82,.55)}
 body.app .progball,body.bare .progball{display:none}
@@ -1084,8 +1104,23 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<div class="kintro" id="kIntro" hidden aria-hidden="true"><svg viewBox="-10 -40 210 200"><g class="ki-dot"><circle cx="26.5" cy="71" r="19.5"/></g><rect class="ki-bar" x="65" y="7" width="29.5" height="125.5"/><path class="ki-chev" d="M147 9h39l-42 61 42 60h-39l-42-60z"/></svg><p>Play. Grow. Belong.</p></div>
-<script>{try{const k=document.getElementById('kIntro'),h=(location.hash||'#home').slice(1);if(k&&(h==''||h=='home')&&!sessionStorage.getItem('kIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('kIntro','1');k.hidden=false;const end=()=>{k.classList.add('out');setTimeout(()=>k.remove(),700)};k.addEventListener('click',end);setTimeout(end,1900)}else if(k)k.remove()}catch(e){}}</script>
+<div class="kintro" id="kIntro" hidden aria-hidden="true"><div class="ki-stage"><span class="ki-ring"></span><span class="ki-burst"><i style="--r:-150deg"></i><i style="--r:-120deg"></i><i style="--r:-90deg"></i><i style="--r:-60deg"></i><i style="--r:-30deg"></i><i style="--r:0deg"></i><i style="--r:30deg"></i></span><svg viewBox="-10 -40 210 200"><circle class="ki-dot" cx="26.5" cy="71" r="19.5"/><rect class="ki-bar" x="65" y="7" width="29.5" height="125.5"/><path class="ki-chev" d="M147 9h39l-42 61 42 60h-39l-42-60z"/></svg></div><p class="ki-name"></p><p class="ki-sub">Eight projects · one 360° ecosystem</p><button type="button" class="ki-skip" tabindex="-1">Skip</button></div>
+<script>{try{const k=document.getElementById('kIntro'),h=(location.hash||'#home').slice(1);
+if(k&&(h==''||h=='home')&&!sessionStorage.getItem('kIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&k.animate){sessionStorage.setItem('kIntro','1');k.hidden=false;
+const P=[['Mountain Cubs FC','#3b8fe0'],['Grassroots Football School','#e8b21a'],['Grassroots Playday League','#1fb3d5'],['Grassroots Sports School','#9b7fe6'],["Chief Minister's Charter School",'#ef8a1f'],['Khelum Camp','#1fb35a'],['Khelum Media','#dfe7ec'],['Grassroots Coaches Community','#ef5a5a']];
+const st=k.querySelector('.ki-stage'),nm=k.querySelector('.ki-name'),R=100,DX=-62,DY=9.5;let done=false;
+const end=()=>{if(done)return;done=true;k.classList.add('out');setTimeout(()=>k.remove(),800)};
+k.addEventListener('click',end);k.querySelector('.ki-skip').tabIndex=0;
+P.forEach(([n,c],i)=>{const d=document.createElement('span');d.className='ki-p';d.style.setProperty('--c',c);st.appendChild(d);
+ const a0=(i/8)*Math.PI*2-Math.PI/2,pos=(a,r)=>`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`;const far=Math.max(innerWidth,innerHeight)*.7;
+ const kf=[{transform:pos(a0-1.2,far)+' scale(1.6)',opacity:0,offset:0},{transform:pos(a0,R)+' scale(1)',opacity:1,offset:.32}];
+ for(let s2=1;s2<=4;s2++)kf.push({transform:pos(a0+s2*.35,R),opacity:1,offset:.32+s2*.09});
+ kf.push({transform:`translate(${DX}px,${DY}px) scale(.6)`,opacity:1,offset:.94},{transform:`translate(${DX}px,${DY}px) scale(.2)`,opacity:0,offset:1});
+ d.animate(kf,{duration:1550,delay:i*55,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'})});
+requestAnimationFrame(()=>k.classList.add('go'));
+P.forEach(([n,c],i)=>setTimeout(()=>{nm.textContent=n;nm.style.setProperty('--nc',c)},180+i*150));
+setTimeout(()=>{nm.textContent='Khelum Foundation';nm.classList.add('final')},1600);
+setTimeout(end,3100)}else if(k)k.remove()}catch(e){const k=document.getElementById('kIntro');if(k)k.remove()}}</script>
 <div class="prog" aria-hidden="true"></div><span class="progball" aria-hidden="true"></span>
 <header class="top"><div class="wrap">
   <a class="logo" href="#home" aria-label="Khelum Foundation home"><img class="wm wm-l" src="img/wordmark.png" alt=""><img class="wm wm-d" src="img/wordmark-white.png" alt=""></a>
