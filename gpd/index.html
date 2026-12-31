@@ -177,6 +177,37 @@ html,body{overflow-x:clip}
 .vid.playing::after,.vid.playing .vplay,.vid.playing .vcap{display:none}
 .vmore{margin:20px 0 0}.vmore a{font-weight:600;color:var(--n)}
 .vidband h2{max-width:28ch;margin-inline:auto}
+
+/* dynamic footer */
+footer{position:relative;overflow:hidden;isolation:isolate;border-top:0!important}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;z-index:3;background:linear-gradient(90deg,var(--c),#f7a832,var(--c),#f7a832,var(--c)) 0 0/200% 100%;animation:fflow 10s linear infinite}
+@keyframes fflow{to{background-position:200% 0}}
+.fsky{position:absolute;inset:0 0 40%;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 8% 30%,#fff,transparent),radial-gradient(1px 1px at 22% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 37% 18%,#fff,transparent),radial-gradient(1px 1px at 51% 48%,#fff,transparent),radial-gradient(1.5px 1.5px at 66% 24%,#fff,transparent),radial-gradient(1px 1px at 79% 58%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 34%,#fff,transparent),radial-gradient(1px 1px at 14% 80%,#fff,transparent),radial-gradient(1px 1px at 86% 12%,#fff,transparent);opacity:.5;animation:ftwk 5s ease-in-out infinite alternate}
+@keyframes ftwk{from{opacity:.15}to{opacity:.6}}
+.fmist{position:absolute;left:0;right:0;bottom:0;height:max(17vw,190px);z-index:0;pointer-events:none;overflow:hidden}
+.fmist i{position:absolute;bottom:10%;left:-50%;width:200%;height:70%;background:radial-gradient(ellipse 18% 40% at 20% 60%,rgba(255,255,255,.28),transparent 70%),radial-gradient(ellipse 22% 35% at 55% 70%,rgba(255,255,255,.22),transparent 70%),radial-gradient(ellipse 16% 30% at 85% 55%,rgba(255,255,255,.25),transparent 70%);filter:blur(6px);animation:fmist 60s linear infinite}
+.fmist i:nth-child(2){bottom:-5%;opacity:.7;animation-duration:90s;animation-direction:reverse}
+@keyframes fmist{from{transform:translateX(0)}to{transform:translateX(25%)}}
+footer .wrap{position:relative;z-index:1}
+footer.pre .fbrand,footer.pre .fside>*,footer.pre .flegal{opacity:0;transform:translateY(18px)}
+footer.in .fbrand,footer.in .fside>*,footer.in .flegal{transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+footer.in .fside>*{transition-delay:.2s}footer.in .fside>*+*{transition-delay:.32s}footer.in .flegal{transition-delay:.45s}
+footer .fl img{transition:transform .5s cubic-bezier(.2,1.4,.4,1)}footer .fl:hover img{transform:scale(1.06) rotate(-2deg)}
+footer .fside a{position:relative}footer .fside a:hover{text-decoration:none}
+footer .fside a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:var(--c);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.fmade{display:inline-flex;align-items:center;gap:8px}
+.fmade svg{width:24px;height:14px;overflow:visible}.fmade path{fill:none;stroke:#a9bfcd;stroke-width:1.4;stroke-linejoin:round}
+.fmade .fsun{fill:#f7a832;animation:fsun 4s ease-in-out infinite}
+@keyframes fsun{50%{transform:translateY(-2px);filter:drop-shadow(0 0 3px #f7a832)}}
+.flegal{align-items:center}
+.ftop{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:#fff;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(255,255,255,.08);transition:background .25s,transform .25s}
+.ftop svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;transition:transform .6s cubic-bezier(.2,1.2,.3,1)}
+.ftop:hover,.ftop:focus-visible{background:#f7a832;color:#0b1d29;transform:translateY(-2px)}
+.ftop:hover svg,.ftop:focus-visible svg{stroke:#0b1d29;transform:rotate(-180deg) translateY(2px)}
+.ftop.go svg{animation:froll .7s cubic-bezier(.3,0,.3,1)}
+@keyframes froll{50%{transform:translateY(-10px) rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){footer::before,.fsky,.fmist i,.fmade .fsun{animation:none!important}footer.pre *{opacity:1!important;transform:none!important}}
 </style></head>
 <body>
 <div class="prog" aria-hidden="true"></div>
@@ -218,10 +249,10 @@ html,body{overflow-x:clip}
   </div></div></section>
 </main>
 <section class="kfmore"><div class="wrap"><p><b>Grassroots Playday League</b> is one of eight Khelum Foundation projects, from first kicks to coaching and media.</p><a href="../#eco" target="_blank" rel="noopener">See the whole ecosystem <span aria-hidden="true">→</span></a></div></section>
-<footer><div class="wrap"><div class="fgrid">
+<footer><span class="fsky" aria-hidden="true"></span><span class="fmist" aria-hidden="true"><i></i><i></i></span><div class="wrap"><div class="fgrid">
 <div class="fbrand"><a href="../" target="_blank" rel="noopener" class="fl"><img src="img/wordmark-white.png" alt="Khelum Foundation"></a><p>A project of Khelum Foundation</p></div>
 <div class="fside"><span><a href="tel:+917892203613">+91 78922 03613</a> · <a href="mailto:khelumfoundation@gmail.com">khelumfoundation@gmail.com</a></span><a href="https://www.google.com/maps/search/?api=1&amp;query=Opposite%20Iris%20Villa%2C%20near%20Enchey%20Gumpa%2C%20Chandmari%2C%20Gangtok%2C%20Sikkim" target="_blank" rel="noopener">Chandmari, Gangtok, Sikkim</a></div>
-</div><div class="flegal"><span>© 2026 Khelum Foundation</span><span>Made in the hills of Sikkim</span></div></div></footer>
+</div><div class="flegal"><span>© 2026 Khelum Foundation</span><span class="fmade"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M1 15 9 5l4 5 5-8 9 13z"/><circle class="fsun" cx="22" cy="4" r="2.4"/></svg>Made in the hills of Sikkim</span><button type="button" class="ftop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 2.5v4.7M15.4 9.7l4.3-1.6M14.1 13.7l2.6 3.9M9.9 13.7l-2.6 3.9M8.6 9.7 4.3 8.1"/></svg><span>Top</span></button></div></div></footer>
 <script>
 (()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=[['.stats .wrap>div'],['.facts .wrap>div'],['.band .kick,.band h2,.band>.wrap>.mute'],['.mvc','rl'],['.mva','rr'],['.feats>div'],['.gal img'],['.path3>*'],['.steps7>div'],['.plogos span'],['.ways a','rr'],['.socials a'],['.cb>*'],['.embed']];
@@ -236,6 +267,9 @@ let cur=null;for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.3
 addEventListener('scroll',onS,{passive:true});onS()})();
 </script>
 
+<script>{const F=document.querySelector('footer');if(F){const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('IntersectionObserver' in window&&!R){F.classList.add('pre');const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){F.classList.add('in');F.classList.remove('pre');o.disconnect()}},{threshold:.15});o.observe(F)}
+const t=F.querySelector('.ftop');t&&t.addEventListener('click',()=>{t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:R?'auto':'smooth'})})}}</script>
 <script>{const v=document.getElementById('khVid');if(v&&!window.claude&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname)&&location.protocol.startsWith('http'))v.addEventListener('click',e=>{if(v.classList.contains('playing'))return;e.preventDefault();v.classList.add('playing');v.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0" title="Khelum video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')})}</script>
 <script type="module">
 const E=[["embParents", "../#parents-gpd", {"project": "gpd"}], ["embTour", "../#tournaments", {"project": "gpd"}]];
