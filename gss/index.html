@@ -271,13 +271,13 @@ addEventListener('scroll',onS,{passive:true});onS()})();
 </script>
 
 <script>{const c=document.querySelector('.kfmore .kfield');if(c&&c.getContext){const x=c.getContext('2d'),band=c.parentElement,R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hx=(getComputedStyle(document.documentElement).getPropertyValue('--c').trim()||'#f7a832').replace('#','');const rgb=[0,2,4].map(i=>parseInt(hx.substr(i,2),16)).join(',');
+const hx=(getComputedStyle(document.documentElement).getPropertyValue('--c').trim()||'#f7a832').replace('#','');const ch=[0,2,4].map(i=>parseInt(hx.substr(i,2),16)),lum=(.299*ch[0]+.587*ch[1]+.114*ch[2])/255,lt=lum>.66,rgb=(lt?ch.map(v=>Math.round(v*.8)):ch).join(','),A0=lt?.28:.1,A1=lt?.62:.5;
 const chev=new Path2D('M147 9h39l-42 61 42 60h-39l-42-60z');let W=0,H=0,dpr=1,pts=[],ball={x:0,y:0,tx:0,ty:0},hover=false,vis=false,t0=performance.now(),raf=0;
 const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=band.clientWidth;H=band.clientHeight;c.width=W*dpr;c.height=H*dpr;pts=[];const g=W<700?40:48;for(let yy=g/2;yy<H;yy+=g)for(let xx=g/2+((yy/g|0)%2)*g/2;xx<W+g;xx+=g)pts.push({x:xx,y:yy,a:0});if(!ball.x){ball.x=ball.tx=W*.7;ball.y=ball.ty=H*.5}};
 const draw=now=>{raf=0;const t=(now-t0)/1000;if(!hover){ball.tx=W*(.5+.42*Math.cos(t*.35));ball.ty=H*(.5+.3*Math.sin(t*.9))}
 ball.x+=(ball.tx-ball.x)*.12;ball.y+=(ball.ty-ball.y)*.12;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
 for(const p of pts){const dx=ball.x-p.x,dy=ball.y-p.y,d=Math.hypot(dx,dy),tg=Math.atan2(dy,dx)+Math.PI;let da=tg-p.a;da=Math.atan2(Math.sin(da),Math.cos(da));p.a+=da*.15;
-const near=Math.max(0,1-d/220);x.save();x.translate(p.x,p.y);x.rotate(p.a);const sc=.09+near*.06;x.scale(sc,sc);x.translate(-145,-70);x.fillStyle=near>0?`rgba(${rgb},${.1+near*.5})`:'rgba(2,56,82,.06)';x.fill(chev);x.restore()}
+const near=Math.max(0,1-d/220);x.save();x.translate(p.x,p.y);x.rotate(p.a);const sc=.09+near*.06;x.scale(sc,sc);x.translate(-145,-70);x.fillStyle=near>0?`rgba(${rgb},${A0+near*A1})`:'rgba(2,56,82,.06)';x.fill(chev);x.restore()}
 x.beginPath();x.arc(ball.x,ball.y,7,0,7);x.fillStyle='#f7a832';x.shadowColor='rgba(247,168,50,.7)';x.shadowBlur=14;x.fill();x.shadowBlur=0;
 if(vis&&!R&&!document.hidden)raf=requestAnimationFrame(draw)};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
