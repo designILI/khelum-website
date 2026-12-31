@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khelum Foundation</title>
-<meta name="description" content="Khelum Foundation is a not-for-profit in Sikkim using sport to grow children, parents, coaches and leaders, through eight projects in one 360° ecosystem.">
+<meta name="description" content="Khelum Foundation is a not-for-profit from Sikkim using grassroots sport to grow children, parents, coaches and leaders, through eight projects in one 360° ecosystem.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="Website and operations system for a grassroots football foundation in the Himalayas. Visitors read about its programmes, team, partners and news, families register children, funders and job seekers get in touch, and kids track skill badges; staff run a back office for children, attendance, report cards, coach observations, funders, enquiries, equipment and website content. Navy and amber, with real match photos; like a sports club website joined to a small school management system.">
 
@@ -778,6 +778,16 @@ footer.fmin .wrap{display:block}
 .values.v3 h3{margin:0 0 6px;font-size:20px}.values.v3 p{margin:0}
 @media(max-width:820px){.values.v3{grid-template-columns:1fr;gap:14px}}
 .secsub{margin-top:6px}
+.gib{background:linear-gradient(160deg,#023852 0%,#04506f 100%);color:#fff}
+.gihead{max-width:640px}.gib .kicker{color:#ffcf70}.gib h2{color:#fff}.gib .lead{color:#cfe0ea}
+.gigrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.gic{display:flex;flex-direction:column;gap:8px;padding:26px 22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;transition:transform .3s,background .3s,border-color .3s}
+.gic:hover{transform:translateY(-4px);background:rgba(255,255,255,.12);border-color:#f7a832}
+.gii{width:50px;height:50px;border-radius:14px;background:#f7a832;display:grid;place-items:center;margin-bottom:8px}
+.gii svg{width:26px;height:26px;fill:none;stroke:#0b1d29;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,1.4,.4,1)}.gic:hover .gii svg{transform:rotate(-10deg) scale(1.12)}
+.gic b{font:700 19px/1.25 Outfit,sans-serif}.gid{color:#bcd2df;font-size:14.5px;line-height:1.55;flex:1}.gia{margin-top:8px;font-weight:600;color:#ffcf70;font-size:14.5px}
+@media(max-width:1000px){.gigrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gigrid{grid-template-columns:1fr}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -841,13 +851,13 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
   <section class="mvx" id="mvHome" aria-label="Mission and vision">
     <div class="mvp mvm"><div class="mvin">
       <span class="mvtag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>Our mission</span>
-      <h2><span>Grow</span> <span>people</span> <span>through play.</span></h2>
-      <p>Joyful, high-quality sport for every child, and the training, tools and support for the parents, coaches and leaders around them.</p>
+      <h2><span>Build grassroots sport</span> <span>that grows</span> <span>whole communities.</span></h2>
+      <p>Play-first programmes for children, with training and support for the parents, coaches, schools and leaders around them. Built and proven in Sikkim, designed to travel.</p>
     </div></div>
     <div class="mvp mvv"><div class="mvin">
       <span class="mvtag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Our vision</span>
-      <h2><span>A Sikkim where</span> <span>sport builds</span> <span>better lives for everyone.</span></h2>
-      <p>A thriving ecosystem where children, families, coaches, schools and organisations learn, lead and grow together, whatever the game.</p>
+      <h2><span>A place to play</span> <span>for every child,</span> <span>wherever they grow up.</span></h2>
+      <p>From the hills of Sikkim to communities across India and beyond: a grassroots ecosystem where every child plays, and every parent, coach and leader grows with them.</p>
     </div></div>
   </section>
   <script>{const m=document.getElementById('mvHome');if('IntersectionObserver' in window){m.classList.add('pre');const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){m.classList.add('in');m.classList.remove('pre');o.disconnect()}},{threshold:.25});o.observe(m)}}</script>
@@ -857,28 +867,23 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
     <h2>Every game builds <em>something bigger</em></h2>
     <p class="lead">Sport is where it starts. What we really grow is people: the children who play and everyone who stands behind them.</p></div>
     <div class="purgrid" id="mtpHome"></div>
-    <a class="purfoot" href="#eco" data-to="eco"><span class="dotpulse"></span>From one child at play to a whole community across Sikkim <b>→</b></a>
+    <a class="purfoot" href="#eco" data-to="eco"><span class="dotpulse"></span>From one child at play to whole communities, in Sikkim and beyond <b>→</b></a>
   </div></div>
 
   <div class="band"><div class="wrap"><div class="stats" id="statsHome"></div></div></div>
 
   <div hidden id="flowHome"></div>
 
-  <div class="band paper sup"><div class="wrap supin">
-    <div><p class="kicker">Supported by</p><p class="mute">Each project's own partners are listed on its website.</p></div>
-    <div class="partners duo" id="partnersHome"></div>
+  <div class="band gib"><div class="wrap">
+    <div class="gihead"><p class="kicker">Get involved</p><h2>Grow grassroots sport with us</h2><p class="lead">We are taking what works in Sikkim to new schools, districts and states. There is a place for you in it.</p></div>
+    <div class="gigrid">
+      <a class="gic" href="mailto:khelumfoundation@gmail.com?subject=Bring%20Khelum%20to%20our%20community"><span class="gii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><b>Bring Khelum to your community</b><span class="gid">Schools, districts and states: we help you start and run a grassroots programme.</span><span class="gia">Start a conversation →</span></a>
+      <a class="gic" href="mailto:khelumfoundation@gmail.com?subject=Partnership%20with%20Khelum"><span class="gii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5l2.5 2.5a1.8 1.8 0 0 0 2.5 0l4.5-4.5M3 11l4-4 3 1 2-1.5L15 8l4 3M3 11l3 3M21 11l-3 3"/></svg></span><b>Partner or fund a programme</b><span class="gid">CSR, sponsors and brands: back a project and see its impact, child by child.</span><span class="gia">Partner with us →</span></a>
+      <a class="gic" href="gcc/" target="_blank" rel="noopener"><span class="gii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l1 2h3v15H5V6h3z"/><path d="M9 11h6M9 15h4"/></svg></span><b>Coach or volunteer</b><span class="gid">Get trained, certified and on the pitch with the Grassroots Coaches Community.</span><span class="gia">Join the coaches →</span></a>
+      <a class="gic" href="#eco" data-to="eco"><span class="gii"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M6 21c.6-4 3-6.5 6-6.5s5.4 2.5 6 6.5"/></svg></span><b>Enrol a child</b><span class="gid">Find the right programme for your child, from age five upwards.</span><span class="gia">Find a programme →</span></a>
+    </div>
   </div></div>
-
-  <div class="band doorsband"><div class="wrap doorsrow">
-    <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><b>About the foundation</b><span>Our story, values and leadership</span></a>
-    <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11z"/></svg><b>Partner with us</b><span>CSR, schools, sponsors</span></a>
-  </div></div>
-  <section class="qband" aria-label="Closing quote"><div class="wrap qin">
-    <svg class="qmark" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c0-9 5-16 13-19l1.6 3.4C17.4 17 15 21 15 25h7v15H8zm19 0c0-9 5-16 13-19l1.6 3.4C36.4 17 34 21 34 25h7v15H27z"/></svg>
-    <blockquote><p>Sport has the power to change the world. It has the power to inspire. It has the power to unite people in a way that little else does.</p>
-    <footer><b>Nelson Mandela</b><span>Laureus World Sports Awards, 2000</span></footer></blockquote>
-    <p class="qsign">At Khelum, that change starts with one child at play, and grows through every parent, coach and leader who stands beside them.</p>
-  </div></section>
+  <div hidden><div id="partnersHome"></div></div>
 
   <div hidden><div id="ringHome"></div><div id="pilsHome"></div><div id="newsHome"></div></div>
 </section>
@@ -2189,7 +2194,7 @@ renderPublic();renderFamily(null);route();
 <script>
 (()=>{if(!document.documentElement.classList.contains('rvjs'))return;
 const SC='[data-view=home],[data-view=about],[data-view=contact]';
-const G=[['.ecohead>*'],['.band:not(.ecoband):not(.pur) .kicker,.band:not(.ecoband):not(.pur) h2,.pagehead h1,.pagehead .lead,.band>.wrap>.mute'],['.pc'],['.purfoot'],['.purhead>*'],['.qin>*'],['.stat'],['.partners>.logo-tile'],['.doorsrow>a'],['.team>div'],['.values>*'],['.mvc'],['.glance>*'],['.miles>li','rr'],['.ways>*','rr'],['.whom>*'],['.form.card']];
+const G=[['.ecohead>*'],['.band:not(.ecoband):not(.pur) .kicker,.band:not(.ecoband):not(.pur) h2,.pagehead h1,.pagehead .lead,.band>.wrap>.mute'],['.pc'],['.purfoot'],['.purhead>*'],['.gihead>*'],['.gic'],['.stat'],['.partners>.logo-tile'],['.doorsrow>a'],['.team>div'],['.values>*'],['.mvc'],['.glance>*'],['.miles>li','rr'],['.ways>*','rr'],['.whom>*'],['.form.card']];
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=el=>{const b=el.querySelector('b');if(!b||b.dataset.done)return;b.dataset.done=1;const m=b.textContent.trim().match(/^(\d+)(\D*)$/);if(!m||R)return;const n=+m[1],suf=m[2];if(n>=1900&&n<=2100&&!suf)return;const t0=performance.now(),d=1400,f=t=>{if(!b.isConnected)return;const k=Math.min(1,(t-t0)/d);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+suf;if(k<1)requestAnimationFrame(f)};b.textContent='0'+suf;requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('stat'))count(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
