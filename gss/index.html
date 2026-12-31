@@ -154,6 +154,17 @@ html,body{overflow-x:clip}
 .brand .bdiv{width:1px;height:26px;background:var(--line,#d7e0e6);flex:none}
 .brand b{font-size:17px;line-height:1.15}
 @media(max-width:600px){.brand .bwm{height:24px}.brand .bdiv{height:20px}.brand{gap:9px}.brand b{font-size:14.5px}}
+
+.vidband .wrap{text-align:center}
+.vid{position:relative;display:block;max-width:1040px;margin:26px auto 0;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0b1d29;box-shadow:0 30px 70px rgba(2,30,45,.2)}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.vid img{transition:transform .8s ease}.vid:hover img{transform:scale(1.04)}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,30,45,.05),rgba(2,30,45,.45));pointer-events:none}
+.vplay{position:absolute;left:50%;top:50%;z-index:1;width:clamp(68px,9vw,96px);height:clamp(68px,9vw,96px);transform:translate(-50%,-50%);border-radius:50%;background:var(--a);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(247,168,50,.3);transition:transform .3s}
+.vid:hover .vplay{transform:translate(-50%,-50%) scale(1.08)}.vplay svg{width:42%;height:42%;fill:#0b1d29;margin-left:6%}
+.vcap{position:absolute;left:0;right:0;bottom:18px;z-index:1;color:#fff;font-weight:600;font-size:15px}
+.vid.playing::after,.vid.playing .vplay,.vid.playing .vcap{display:none}
+.vmore{margin:20px 0 0}.vmore a{font-weight:600;color:var(--n)}
 </style></head>
 <body>
 <div class="prog" aria-hidden="true"></div>
@@ -177,6 +188,9 @@ html,body{overflow-x:clip}
 </div></section>
 <section class="band soft" id="highlights"><div class="wrap"><p class="kick">What makes it work</p><h2>Key features</h2>
   <div class="feats"><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Whole-school sports management</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Several sports, one programme</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Structured, consistent sessions</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Skill-based exposure opportunities</span></div><div><svg viewBox="0 0 24 24" aria-hidden="true" class=ck><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>With Taktse International School</span></div></div></div></section>
+<section class="band vidband"><div class="wrap"><p class="kick">Watch</p><h2>See Khelum in action</h2>
+<a class="vid" id="khVid" href="https://www.youtube.com/watch?v=k8yYN1yVcVo" target="_blank" rel="noopener" data-yt="k8yYN1yVcVo" aria-label="Play the Khelum video on YouTube"><img src="img/hero.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vcap">Play video</span></a>
+<p class="vmore"><a href="https://www.youtube.com/@khelummedia4656" target="_blank" rel="noopener">More videos on the Khelum Media YouTube channel ↗</a></p></div></section>
 <section class="band" id="gallery"><div class="wrap"><div class="gal g4"><img src="img/g1.jpg" alt="Grassroots Sports School" loading="lazy"><img src="img/g2.jpg" alt="Grassroots Sports School" loading="lazy"><img src="img/g3.jpg" alt="Grassroots Sports School" loading="lazy"><img src="img/g4.jpg" alt="Grassroots Sports School" loading="lazy"></div></div></section>
 
 <section class="band soft" id="parents"><div class="wrap"><p class="kick">For parents</p><h2>Your child at GSS</h2><p class="mute">Report cards, certificates and registration. Sign in to see what your child's coach has shared with you.</p>
@@ -206,6 +220,7 @@ let cur=null;for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.3
 addEventListener('scroll',onS,{passive:true});onS()})();
 </script>
 
+<script>{const v=document.getElementById('khVid');if(v&&!window.claude&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname)&&location.protocol.startsWith('http'))v.addEventListener('click',e=>{if(v.classList.contains('playing'))return;e.preventDefault();v.classList.add('playing');v.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0" title="Khelum video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')})}</script>
 <script type="module">
 const E=[["embParents", "../#parents-gss", {"project": "gss"}]];
 try{const embed=await window.claude?.use?.("embed");if(embed?.render)for(const [id,slug,input] of E){const el=document.getElementById(id);if(el)await embed.render(el,{server:"Artifacts",tool:"render_artifact",input:{slug,input}})}}catch(e){}
