@@ -216,8 +216,46 @@ footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scal
 .kfmore .wrap{position:relative}
 .kfmore p{background:color-mix(in srgb,var(--soft) 80%,transparent);border-radius:10px}
 .kfmore a{background:var(--soft)}
+
+/* kick-off intro */
+.kintro{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 45%,#064a6c 0%,#023852 45%,#01263a 100%);display:grid;place-items:center;align-content:center;gap:10px;cursor:pointer;overflow:hidden;clip-path:polygon(0% 0,100% 0,100% 100%,0% 100%,0% 50%)}
+.kintro.out{animation:kiOut .75s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes kiOut{from{clip-path:polygon(0% 0,100% 0,100% 100%,0% 100%,0% 50%)}to{clip-path:polygon(130% 0,100% 0,100% 100%,130% 100%,105% 50%)}}
+.kintro::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(255,255,255,.035) 120px 122px);animation:kiLines 3s linear}
+@keyframes kiLines{from{transform:translateX(-120px)}to{transform:translateX(0)}}
+.ki-stage{position:relative;width:260px;height:260px}
+@media(min-width:900px){.ki-stage{scale:1.45;margin:40px 0}.ki-name{font-size:22px;height:28px;line-height:28px}.ki-name.final{font-size:30px}.ki-sub{font-size:13px}}
+.ki-stage svg{position:absolute;left:35px;top:39.5px;width:190px;height:181px;overflow:visible;fill:#f7a832}
+.ki-dot{fill:var(--kd,#f7a832)}
+.ki-p{position:absolute;left:123px;top:123px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);opacity:0}
+.ki-ring{position:absolute;left:30px;top:30px;width:200px;height:200px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.18);opacity:0;transform:scale(.6)}
+.kintro.go .ki-ring{animation:kiRing 1.5s ease .25s both}
+@keyframes kiRing{25%,70%{opacity:1;transform:scale(1) rotate(60deg)}100%{opacity:0;transform:scale(.3) rotate(120deg)}}
+.ki-dot,.ki-bar,.ki-chev{opacity:0}
+.kintro.go .ki-dot{transform-origin:center;transform-box:fill-box;animation:kiPop .5s cubic-bezier(.2,1.6,.4,1) 1.5s both,kiSquash .3s ease 2.08s}
+.kintro.go .ki-bar{transform-origin:50% 100%;transform-box:fill-box;animation:kiBar .45s cubic-bezier(.2,1.4,.4,1) 1.65s both}
+.kintro.go .ki-chev{transform-origin:0 50%;transform-box:fill-box;animation:kiChev .45s cubic-bezier(.2,1.5,.4,1) 1.85s both,kiKick .3s cubic-bezier(.5,0,.3,1) 2.05s}
+@keyframes kiPop{0%{opacity:0;transform:scale(0)}60%{opacity:1;transform:scale(1.45)}100%{opacity:1;transform:scale(1)}}
+@keyframes kiSquash{40%{transform:scale(1.25,.8) translateX(-6px)}}
+@keyframes kiBar{from{opacity:0;transform:scaleY(0)}to{opacity:1}}
+@keyframes kiChev{from{opacity:0;transform:translateX(80px) rotate(35deg)}to{opacity:1}}
+@keyframes kiKick{40%{transform:translateX(-16px) rotate(-6deg)}}
+.ki-burst{position:absolute;left:68px;top:139.5px;width:0;height:0}
+.ki-burst i{position:absolute;left:-2px;top:-12px;width:4px;height:12px;border-radius:2px;background:#ffd38a;opacity:0;transform-origin:2px 12px}
+.kintro.go .ki-burst i{animation:kiRay .5s ease-out 2.1s}
+@keyframes kiRay{0%{opacity:1;transform:rotate(var(--r)) translateY(-14px) scaleY(.4)}100%{opacity:0;transform:rotate(var(--r)) translateY(-40px) scaleY(1)}}
+.ki-name{margin:0;height:22px;font:700 clamp(14px,2.2vw,18px)/22px Outfit,sans-serif;color:var(--nc,#fff);letter-spacing:.02em;text-align:center}
+.ki-name.final{color:#fff;font-size:clamp(18px,3vw,24px);letter-spacing:.04em;animation:kiIn .5s cubic-bezier(.2,1.4,.4,1)}
+.ki-sub{margin:0;font:600 12px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#9fc0d3;opacity:0}
+.kintro.go .ki-sub{animation:kiIn .6s ease 2.15s forwards}
+@keyframes kiIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ki-skip{all:unset;cursor:pointer;position:absolute;right:20px;bottom:20px;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cfe0ea;padding:8px 14px;border:1px solid rgba(255,255,255,.25);border-radius:99px}
+.ki-skip:hover,.ki-skip:focus-visible{background:#f7a832;color:#0b1d29;border-color:#f7a832}
+.kintro .ki-p.out{}
 </style></head>
 <body>
+<div class="kintro" id="kIntro" hidden aria-hidden="true" style="--kd:#3b8fe0"><div class="ki-stage"><span class="ki-ring"></span><span class="ki-burst"><i style="--r:-150deg"></i><i style="--r:-120deg"></i><i style="--r:-90deg"></i><i style="--r:-60deg"></i><i style="--r:-30deg"></i><i style="--r:0deg"></i><i style="--r:30deg"></i></span><svg viewBox="-10 -40 210 200"><circle class="ki-dot" cx="26.5" cy="71" r="19.5"/><rect class="ki-bar" x="65" y="7" width="29.5" height="125.5"/><path class="ki-chev" d="M147 9h39l-42 61 42 60h-39l-42-60z"/></svg></div><p class="ki-name"></p><p class="ki-sub">A Khelum Foundation project</p><button type="button" class="ki-skip" tabindex="-1">Skip</button></div>
+<script>{try{const k=document.getElementById('kIntro'),key='kIntro-cubs';if(k&&!sessionStorage.getItem(key)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&k.animate){sessionStorage.setItem(key,'1');k.hidden=false;const P=[["Mountain Cubs FC", "#3b8fe0"], ["Grassroots Football School", "#e8b21a"], ["Grassroots Playday League", "#1fb3d5"], ["Grassroots Sports School", "#9b7fe6"], ["Chief Minister's Charter School", "#ef8a1f"], ["Khelum Camp", "#1fb35a"], ["Khelum Media", "#dfe7ec"], ["Grassroots Coaches Community", "#ef5a5a"]],ME=0;const st=k.querySelector('.ki-stage'),nm=k.querySelector('.ki-name'),R=100,DX=-62,DY=9.5;let done=false;const end=()=>{if(done)return;done=true;k.classList.add('out');setTimeout(()=>k.remove(),800)};k.addEventListener('click',end);k.querySelector('.ki-skip').tabIndex=0;P.forEach(([n,c],i)=>{const d=document.createElement('span');d.className='ki-p';d.style.setProperty('--c',c);st.appendChild(d);const a0=(i/8)*Math.PI*2-Math.PI/2,pos=(a,r)=>`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`;const far=Math.max(innerWidth,innerHeight)*.7;const kf=[{transform:pos(a0-1.2,far)+' scale(1.6)',opacity:0,offset:0},{transform:pos(a0,R)+' scale(1)',opacity:1,offset:.32}];for(let s2=1;s2<=4;s2++)kf.push({transform:pos(a0+s2*.35,R)+(i===ME&&s2>2?' scale(1.6)':''),opacity:(i===ME||s2<3)?1:.35,offset:.32+s2*.09});if(i===ME)kf.push({transform:`translate(${DX}px,${DY}px) scale(1.2)`,opacity:1,offset:.94},{transform:`translate(${DX}px,${DY}px) scale(.4)`,opacity:0,offset:1});else kf.push({transform:pos(a0+1.6,R*2.2)+' scale(.3)',opacity:0,offset:.9},{transform:pos(a0+1.6,R*2.4)+' scale(.2)',opacity:0,offset:1});d.animate(kf,{duration:1550,delay:i*55,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'})});requestAnimationFrame(()=>k.classList.add('go'));P.forEach(([n,c],i)=>setTimeout(()=>{nm.textContent=n;nm.style.setProperty('--nc',c)},180+i*130));setTimeout(()=>{nm.textContent=P[ME][0];nm.style.setProperty('--nc',P[ME][1]);nm.classList.add('pick')},180+8*130);setTimeout(()=>{nm.textContent=P[ME][0];nm.classList.add('final')},1600);setTimeout(end,3100)}else if(k)k.remove()}catch(e){const k=document.getElementById('kIntro');if(k)k.remove()}}</script>
 <div class="prog" aria-hidden="true"></div>
 <div class="kf"><div class="wrap"><a href="../" target="_blank" rel="noopener"><img src="img/wordmark-white.png" alt="Khelum Foundation"><span>A Khelum Foundation project</span></a><a href="../#eco" target="_blank" rel="noopener" class="kfo">Explore all eight projects ↗</a></div></div>
 <header class="top"><div class="wrap"><div class="brand"><a href="../" target="_blank" rel="noopener" title="Khelum Foundation" aria-label="Khelum Foundation home"><img class="bwm" src="img/wordmark.png" alt="Khelum"></a><i class="bdiv" aria-hidden="true"></i><a href="#top"><b>Mountain Cubs FC</b></a></div>
