@@ -273,60 +273,68 @@ footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scal
 @media(max-width:820px){.mva p{font-size:18.5px;line-height:1.72}.mvc p{font-size:19px}}
 
 
-/* ---- kick-off intro (2s) ---- */
 .ko[hidden]{display:none!important}
-.ko{position:fixed;inset:0;z-index:999;overflow:hidden;cursor:pointer;background:#022c40;display:grid;place-items:center;--ac:#f7a832;font-family:Outfit,sans-serif;-webkit-tap-highlight-color:transparent}
-.ko::before{content:"";position:absolute;inset:-10%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 9vw,transparent 9vw 18vw),radial-gradient(ellipse at 50% 55%,#0a5878 0%,#023852 45%,#011a27 100%);animation:koMow 2s linear both}
-@keyframes koMow{from{transform:translateX(-9vw) scale(1.12)}to{transform:none}}
-.ko-pitch{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.22);stroke-width:2;vector-effect:non-scaling-stroke}
-.ko-pitch *{stroke-dasharray:3000;stroke-dashoffset:3000;animation:koDraw .55s cubic-bezier(.6,0,.2,1) forwards}
-.ko-pitch circle{animation-delay:.08s}
-@keyframes koDraw{to{stroke-dashoffset:0}}
-.ko-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:koFlash .32s ease-out .62s}
-@keyframes koFlash{0%{opacity:.55}100%{opacity:0}}
-.ko-rays{position:absolute;left:50%;top:50%;width:0;height:0}
-.ko-rays i{position:absolute;left:-1.5px;top:0;width:3px;height:22vmin;border-radius:3px;background:linear-gradient(var(--ac),transparent);transform-origin:50% 0;opacity:0;transform:rotate(var(--r)) translateY(8vmin) scaleY(.2);animation:koRay .5s cubic-bezier(.2,.8,.2,1) .64s}
-@keyframes koRay{0%{opacity:1;transform:rotate(var(--r)) translateY(6vmin) scaleY(.2)}60%{opacity:1}100%{opacity:0;transform:rotate(var(--r)) translateY(34vmin) scaleY(1)}}
-.ko-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vmin,20px);animation:koShake .26s linear .63s}
-@keyframes koShake{20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-5px)}60%{transform:translate(-4px,3px)}80%{transform:translate(2px,-1px)}}
-.ko-mark{width:clamp(120px,30vmin,230px);height:auto;overflow:visible}
-.ko-mark *{transform-box:fill-box}
-.ko-ball{fill:#f7a832;transform-origin:center;animation:koBall .62s cubic-bezier(.3,.1,.3,1) both,koSquash .22s ease-out .62s}
-@keyframes koBall{0%{transform:translate(-70vw,55vh) rotate(-720deg) scale(1.8)}55%{transform:translate(-26vw,-22vh) rotate(-260deg) scale(1.35)}100%{transform:none}}
-@keyframes koSquash{35%{transform:scale(1.35,.7)}70%{transform:scale(.9,1.12)}}
-.ko-ball.gh{animation:koBall .62s cubic-bezier(.3,.1,.3,1) both,koGh .62s linear both}
-.ko-ball.g1{animation-delay:.035s,.035s}.ko-ball.g2{animation-delay:.07s,.07s}.ko-ball.g3{animation-delay:.105s,.105s}
-@keyframes koGh{0%,80%{opacity:var(--o)}100%{opacity:0}}
-.ko-ball.g1{--o:.45}.ko-ball.g2{--o:.25}.ko-ball.g3{--o:.12}
-.ko-trail{fill:none;stroke:#f7a832;stroke-width:14;stroke-linecap:round;opacity:0;animation:koTrail .62s ease-in both}
-@keyframes koTrail{0%{opacity:0}40%{opacity:.5}100%{opacity:0}}
-.ko-ring{fill:none;stroke:var(--ac);stroke-width:3;transform-origin:center;opacity:0;animation:koRing .55s cubic-bezier(.2,.8,.2,1) .63s}
-.ko-ring.r2{stroke:#fff;animation-delay:.7s}
-@keyframes koRing{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4.2)}}
-.ko-bar{fill:#fff;transform-origin:50% 100%;animation:koBar .34s cubic-bezier(.3,1.5,.5,1) .68s both}
-@keyframes koBar{0%{transform:translateY(-110vh) scaleY(1.6)}70%{transform:translateY(0) scaleY(.82)}100%{transform:none}}
-.ko-chev{fill:#fff;transform-origin:0 50%;animation:koChev .36s cubic-bezier(.3,1.4,.5,1) .82s both}
-@keyframes koChev{0%{transform:translateX(90vw) skewX(-25deg)}75%{transform:translateX(-10px) skewX(6deg)}100%{transform:none}}
-.ko-word{display:flex;font:900 clamp(34px,9.5vmin,84px)/.9 Outfit,sans-serif;letter-spacing:.02em;color:#fff;overflow:hidden;padding:0 .05em}
-.ko-word span{display:inline-block;transform:translateY(110%);animation:koUp .38s cubic-bezier(.2,1.3,.4,1) forwards;animation-delay:calc(.95s + var(--i)*.035s)}
-@keyframes koUp{to{transform:none}}
-.ko-sub{font:700 clamp(11px,2.2vmin,15px)/1.2 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--ac);text-align:center;max-width:86vw;opacity:0;animation:koFade .35s ease 1.2s forwards}
-@keyframes koFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.ko-bars{display:flex;gap:4px;height:5px;width:clamp(160px,40vmin,300px)}
-.ko-bars i{flex:1;border-radius:3px;background:var(--c);transform:scaleX(0);transform-origin:left;animation:koBarIn .25s ease forwards;animation-delay:calc(1.1s + var(--i)*.04s)}
-@keyframes koBarIn{to{transform:none}}
-.ko-wipe{position:absolute;inset:-20% -60%;pointer-events:none;transform:translateX(-120%) skewX(-18deg)}
-.ko-wipe.w1{background:var(--ac)}.ko-wipe.w2{background:#fff}
-.ko.out .ko-wipe.w1{animation:koWipe .5s cubic-bezier(.7,0,.3,1) forwards}
-.ko.out .ko-wipe.w2{animation:koWipe .5s cubic-bezier(.7,0,.3,1) .07s forwards}
-@keyframes koWipe{0%{transform:translateX(-120%) skewX(-18deg)}50%{transform:translateX(0) skewX(-18deg)}100%{transform:translateX(120%) skewX(-18deg)}}
-.ko.out{animation:koOut .5s steps(1) forwards}
-@keyframes koOut{50%{background:transparent}50%,100%{background:transparent}}
-.ko.out::before,.ko.out .ko-in,.ko.out .ko-pitch,.ko.out .ko-rays{animation:koGone .01s linear .25s forwards}
-@keyframes koGone{to{opacity:0;visibility:hidden}}
-.ko-skip{all:unset;cursor:pointer;position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:2;font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75);padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
-@media(max-width:640px){.ko-sub{letter-spacing:.16em}.ko-pitch{stroke-width:1.5}}
-.ko-skip:focus-visible{outline:2px solid var(--ac)}
+.ko{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 45%,#064a6c 0%,#023852 45%,#01263a 100%);display:grid;place-items:center;align-content:center;gap:6px;cursor:pointer;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 50%);-webkit-user-select:none;user-select:none}
+.ko::before{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(90deg,transparent 0 120px,rgba(255,255,255,.035) 120px 122px);animation:gLines 2.6s linear}
+@keyframes gLines{from{transform:translateX(-120px)}to{transform:none}}
+.ko.out{animation:gOut .45s cubic-bezier(.7,0,.25,1) forwards}
+@keyframes gOut{to{clip-path:polygon(130% 0,100% 0,100% 100%,130% 100%,105% 50%)}}
+.g-wrap{position:relative;width:300px;height:225px}
+.g-st{position:absolute;left:0;top:0;width:200px;height:150px;transform:scale(1.5);transform-origin:0 0}
+.ko.go .g-st{animation:gShake .22s linear 1.26s}
+@keyframes gShake{25%{translate:3px 2px}50%{translate:-3px -1px}75%{translate:2px -2px}}
+.g-fl{position:absolute;left:-400px;right:-400px;top:132px;height:1.5px;background:rgba(255,255,255,.13)}
+.g-p{position:absolute;top:118px;width:14px;height:14px;opacity:0}
+.g-p i{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.ko.go .g-p{animation:gDrop .58s cubic-bezier(.3,0,.5,1) calc(var(--i)*60ms) both;transform-origin:50% 100%}
+.ko.go .g-p i{animation:gMerge .26s cubic-bezier(.6,0,.4,1) calc(820ms + var(--i)*22ms) forwards}
+@keyframes gDrop{0%{opacity:0;transform:translateY(-70vh)}1%{opacity:1;transform:translateY(-70vh)}40%{transform:translateY(0) scale(1.45,.6)}55%{transform:translateY(-34px) scale(.85,1.15)}70%{transform:translateY(0) scale(1.2,.8)}83%{transform:translateY(-9px)}100%{opacity:1;transform:none}}
+@keyframes gMerge{to{transform:translate(var(--mx),var(--my)) scale(.4);opacity:0}}
+.g-b{position:absolute;left:7px;top:51.5px;width:39px;height:39px;border-radius:50%;background:#f7a832;opacity:0}
+.g-e{position:absolute;top:12px;width:10px;height:11px;border-radius:50%;background:#fff;overflow:hidden}
+.g-e::after{content:"";position:absolute;left:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#0b1d29;transition:transform .15s}
+.g-e.l{left:8px}.g-e.r{left:21px}
+.ko.go .g-e::after{animation:gLook .5s ease 1.08s both}
+@keyframes gLook{0%{transform:none}30%,100%{transform:translate(2px,-3px)}}
+.ko.go .g-e{animation:gBlink .16s ease 1.9s forwards}
+@keyframes gBlink{to{transform:scaleY(0);opacity:0}}
+.ko.go .g-b{animation:gPop .38s cubic-bezier(.2,1.6,.4,1) .98s forwards,gHop .3s ease-out 1.24s,gFly .52s cubic-bezier(.35,0,.5,1) 1.47s}
+@keyframes gPop{0%{opacity:1;transform:scale(0)}60%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:none}}
+@keyframes gHop{40%{transform:translateY(-16px) scale(.9,1.12)}80%{transform:translateY(0) scale(1.18,.84)}}
+@keyframes gFly{0%{transform:none}22%{transform:translate(-3px,-78px) rotate(-200deg) scale(.88,1.12)}50%{transform:translate(0,-108px) rotate(-400deg)}80%{transform:translate(0,0) rotate(-720deg)}88%{transform:rotate(-720deg) scale(1.35,.66)}100%{transform:rotate(-720deg)}}
+.g-r{position:absolute;left:65px;top:7px;width:29.5px;height:125.5px;background:#f7a832;opacity:0;transform-origin:50% 100%}
+.ko.go .g-r{animation:gSlam .3s cubic-bezier(.5,0,.6,1) 1.06s both,gWob .5s ease-out 1.44s}
+@keyframes gSlam{0%{opacity:0;transform:translateY(-75vh) scaleY(1.3)}1%{opacity:1;transform:translateY(-75vh) scaleY(1.3)}60%{opacity:1;transform:translateY(0) scale(1.28,.68)}82%{transform:scale(.92,1.08)}100%{opacity:1;transform:none}}
+@keyframes gWob{20%{transform:rotate(-11deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-3deg)}100%{transform:none}}
+.g-c{position:absolute;left:105px;top:9px;width:81px;height:121px;fill:#f7a832;overflow:visible;opacity:0;transform-origin:0 50%}
+.ko.go .g-c{animation:gSwing .24s cubic-bezier(.2,1.4,.4,1) 1.22s both,gKick .24s cubic-bezier(.5,0,.3,1) 1.4s}
+@keyframes gSwing{0%{opacity:0;transform:translateX(160px) rotate(40deg)}1%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes gKick{45%{transform:translateX(-14px) rotate(-12deg)}}
+.g-x{position:absolute;left:26.5px;top:71px;width:0;height:0}
+.g-x i{position:absolute;left:-2px;top:-12px;width:4px;height:12px;border-radius:2px;background:#ffd38a;opacity:0;transform-origin:2px 12px}
+.ko.go .g-x i{animation:gRay .45s ease-out 1.88s}
+@keyframes gRay{0%{opacity:1;transform:rotate(var(--r)) translateY(-20px) scaleY(.4)}100%{opacity:0;transform:rotate(var(--r)) translateY(-46px) scaleY(1)}}
+.g-n{margin:10px 0 0;font:800 min(84px,calc(132vw / var(--len)))/1 Outfit,sans-serif;color:#fff;letter-spacing:.04em;white-space:nowrap;display:flex;justify-content:center}
+.g-n b{display:inline-block;opacity:0;font:inherit}
+.g-n b.sp{width:.3em}
+.ko.go .g-n b{animation:gLet .46s cubic-bezier(.2,1.5,.4,1) calc(1.56s + var(--i)*45ms) both}
+@keyframes gLet{0%{opacity:0;transform:translateY(44px) rotate(var(--t)) scale(.3)}60%{opacity:1;transform:translateY(-10px) rotate(calc(var(--t)*-.5)) scale(1.15)}100%{opacity:1;transform:none}}
+.g-u{width:min(220px,50vw);height:4px;border-radius:2px;background:var(--ac);transform:scaleX(0)}
+.ko.go .g-u{animation:gU .4s cubic-bezier(.2,1.2,.4,1) 1.95s forwards}
+@keyframes gU{to{transform:none}}
+.g-l{display:grid;place-items:center;min-height:20px;margin-top:4px}
+.g-l>*{grid-area:1/1;margin:0;opacity:0;text-align:center;padding:0 18px}
+.g-q{font:700 clamp(15px,1.5vw,21px)/1.2 Outfit,sans-serif;color:#ffd38a;letter-spacing:.02em}
+.ko.go .g-q{animation:gQ .62s ease calc(var(--i)*620ms)}
+.ko.go .g-q:last-of-type{animation-duration:.66s}
+@keyframes gQ{0%{opacity:0;transform:translateY(8px)}15%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+.g-s{font:600 clamp(11px,.95vw,14px)/1.4 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9fc0d3}
+.ko.go .g-s{animation:gIn .5s ease 1.95s forwards}
+@keyframes gIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ko-skip{all:unset;cursor:pointer;position:absolute;right:20px;bottom:max(20px,env(safe-area-inset-bottom));font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cfe0ea;padding:10px 16px;border:1px solid rgba(255,255,255,.25);border-radius:99px}
+.ko-skip:hover,.ko-skip:focus-visible{background:#f7a832;color:#0b1d29;border-color:#f7a832}
+@media(min-width:900px){.g-wrap{width:380px;height:285px}.g-st{transform:scale(1.9)}}
+@media(max-width:480px){.g-wrap{width:240px;height:180px}.g-st{transform:scale(1.2)}.g-s{letter-spacing:.14em;font-size:11px}}
 
 /* ---- phone pass ---- */
 @media(max-width:640px){
@@ -340,8 +348,7 @@ h2{text-wrap:balance}
 }
 </style></head>
 <body>
-<div class="ko" id="kIntro" hidden aria-hidden="true" style="--ac:#ef8a1f"><svg class="ko-pitch" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><path d="M500 0V1000"/><circle cx="500" cy="500" r="150"/></svg><span class="ko-rays"><i style="--r:0deg"></i><i style="--r:30deg"></i><i style="--r:60deg"></i><i style="--r:90deg"></i><i style="--r:120deg"></i><i style="--r:150deg"></i><i style="--r:180deg"></i><i style="--r:210deg"></i><i style="--r:240deg"></i><i style="--r:270deg"></i><i style="--r:300deg"></i><i style="--r:330deg"></i></span><span class="ko-flash"></span><div class="ko-in"><svg class="ko-mark" viewBox="-10 -10 210 160" aria-hidden="true"><circle class="ko-ring" cx="26.5" cy="71" r="19.5"/><circle class="ko-ring r2" cx="26.5" cy="71" r="19.5"/><rect class="ko-bar" x="65" y="7" width="29.5" height="125.5"/><path class="ko-chev" d="M147 9h39l-42 61 42 60h-39l-42-60z"/><circle class="ko-ball gh g3" cx="26.5" cy="71" r="19.5"/><circle class="ko-ball gh g2" cx="26.5" cy="71" r="19.5"/><circle class="ko-ball gh g1" cx="26.5" cy="71" r="19.5"/><circle class="ko-ball" cx="26.5" cy="71" r="19.5"/></svg><div class="ko-word"><span style="--i:0">C</span><span style="--i:1">M</span><span style="--i:2">C</span><span style="--i:3">S</span></div><div class="ko-bars"><i style="--c:#3b8fe0;--i:0"></i><i style="--c:#e8b21a;--i:1"></i><i style="--c:#1fb3d5;--i:2"></i><i style="--c:#9b7fe6;--i:3"></i><i style="--c:#ef8a1f;--i:4"></i><i style="--c:#1fb35a;--i:5"></i><i style="--c:#dfe7ec;--i:6"></i><i style="--c:#ef5a5a;--i:7"></i></div><div class="ko-sub">Chief Minister's Charter School · a Khelum Foundation project</div></div><span class="ko-wipe w1"></span><span class="ko-wipe w2"></span><button type="button" class="ko-skip" tabindex="-1">Skip</button></div>
-<script>{try{const k=document.getElementById('kIntro'),h=(location.hash||'#home').slice(1),key="kIntro-cmcs";if(k&&!sessionStorage.getItem(key)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem(key,'1');k.hidden=false;document.documentElement.style.overflow='hidden';let done=false;const end=()=>{if(done)return;done=true;k.classList.add('out');setTimeout(()=>{k.remove();document.documentElement.style.overflow=''},560)};k.addEventListener('click',end);k.querySelector('.ko-skip').tabIndex=0;setTimeout(end,1900)}else if(k)k.remove()}catch(e){const k=document.getElementById('kIntro');if(k)k.remove();document.documentElement.style.overflow=''}}</script>
+<div class="ko" id="kIntro" hidden aria-hidden="true" style="--ac:#ef8a1f"><div class="g-wrap"><div class="g-st"><span class="g-fl"></span><span class="g-p" style="left:-56px;--i:0;--c:#3b8fe0;--mx:75.5px;--my:-54px"><i></i></span><span class="g-p" style="left:-14px;--i:1;--c:#e8b21a;--mx:33.5px;--my:-54px"><i></i></span><span class="g-p" style="left:28px;--i:2;--c:#1fb3d5;--mx:-8.5px;--my:-54px"><i></i></span><span class="g-p" style="left:70px;--i:3;--c:#9b7fe6;--mx:-50.5px;--my:-54px"><i></i></span><span class="g-p" style="left:112px;--i:4;--c:#ef8a1f;--mx:-92.5px;--my:-54px"><i></i></span><span class="g-p" style="left:154px;--i:5;--c:#1fb35a;--mx:-134.5px;--my:-54px"><i></i></span><span class="g-p" style="left:196px;--i:6;--c:#dfe7ec;--mx:-176.5px;--my:-54px"><i></i></span><span class="g-p" style="left:238px;--i:7;--c:#ef5a5a;--mx:-218.5px;--my:-54px"><i></i></span><span class="g-r"></span><svg class="g-c" viewBox="105 9 81 121"><path d="M147 9h39l-42 61 42 60h-39l-42-60z"/></svg><span class="g-b"><span class="g-e l"></span><span class="g-e r"></span></span><span class="g-x"><i style="--r:0deg"></i><i style="--r:36deg"></i><i style="--r:72deg"></i><i style="--r:108deg"></i><i style="--r:144deg"></i><i style="--r:180deg"></i><i style="--r:216deg"></i><i style="--r:252deg"></i><i style="--r:288deg"></i><i style="--r:324deg"></i></span></div></div><p class="g-n" style="--len:5"><b style="--i:0;--t:-14deg">C</b><b style="--i:1;--t:14deg">M</b><b style="--i:2;--t:-14deg">C</b><b style="--i:3;--t:14deg">S</b></p><span class="g-u"></span><div class="g-l"><p class="g-q" style="--i:0">Lacing boots…</p><p class="g-q" style="--i:1">Pumping up the ball…</p><p class="g-q" style="--i:2">Kick-off!</p><p class="g-s">Chief Minister&#x27;s Charter School · a Khelum Foundation project</p></div><button type="button" class="ko-skip" tabindex="-1">Skip</button></div><script>{try{const k=document.getElementById('kIntro'),h=(location.hash||'#home').slice(1),key="kIntro-cmcs";if(k&&!sessionStorage.getItem(key)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem(key,'1');k.hidden=false;document.documentElement.style.overflow='hidden';let done=false;const end=()=>{if(done)return;done=true;k.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>k.remove(),470)};requestAnimationFrame(()=>k.classList.add('go'));k.addEventListener('click',end);k.querySelector('.ko-skip').tabIndex=0;setTimeout(end,2450)}else if(k)k.remove()}catch(e){const k=document.getElementById('kIntro');if(k)k.remove();document.documentElement.style.overflow=''}}</script>
 <div class="prog" aria-hidden="true"></div>
 <div class="kf"><div class="wrap"><a href="../" target="_blank" rel="noopener"><img src="img/wordmark-white.png" alt="Khelum Foundation"><span>A Khelum Foundation project</span></a><a href="../#eco" target="_blank" rel="noopener" class="kfo">Explore all eight projects ↗</a></div></div>
 <header class="top"><div class="wrap"><div class="brand"><a href="../" target="_blank" rel="noopener" title="Khelum Foundation" aria-label="Khelum Foundation home"><img class="bwm" src="img/wordmark.png" alt="Khelum"></a><i class="bdiv" aria-hidden="true"></i><a href="#top"><b>Chief Minister&#x27;s Charter School</b></a></div>
