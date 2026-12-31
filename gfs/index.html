@@ -100,8 +100,14 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--a);outline-offset:3px
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:center}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
 .ways{display:grid;gap:12px}
-footer{background:linear-gradient(180deg,#011c2a 0%,#011c2a 44%,rgba(1,28,42,.72) 64%,rgba(1,28,42,.52) 100%),url(img/hills.jpg) center bottom/max(100%,1000px) auto no-repeat #011c2a;color:#b9cddb;padding-block:44px clamp(120px,13vw,170px);border-top:6px solid var(--c);font-size:14.5px}
-footer .fl img{height:30px;width:auto}footer p{max-width:70ch}footer a{color:#fff}.fsm{font-size:14px}
+footer{background:linear-gradient(180deg,#011c2a 0%,rgba(1,28,42,.7) 9%,rgba(1,28,42,0) 22%,rgba(1,28,42,0) 70%,rgba(1,28,42,.25) 100%) center bottom/100% max(30vw,330px) no-repeat,url(img/hills.jpg) center bottom/max(100%,1100px) auto no-repeat #011c2a;color:#b9cddb;padding:52px 0 max(28.5vw,312px);border-top:6px solid var(--c);font-size:14.5px}
+footer .fl img{height:34px;width:auto}footer a{color:#e3edf4;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1.1fr;gap:32px 40px}.fbrand p{margin:14px 0 0;max-width:36ch;line-height:1.55}
+.fcol h4{font:600 13px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f7a832;margin:6px 0 16px}
+.fcol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.fcol li{line-height:1.45}
+.flegal{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:#a9bfcd}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr;gap:26px}footer{padding-bottom:190px;background:linear-gradient(180deg,#011c2a 0%,rgba(1,28,42,.5) 10%,rgba(1,28,42,0) 25%,rgba(1,28,42,.25) 100%) center bottom/100% 220px no-repeat,url(img/hills.jpg) center bottom/auto 220px no-repeat #011c2a}}
 
 .plogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:20px}.plogos span{background:#fff;border:1px solid var(--line);border-radius:var(--r);height:112px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}.plogos img{max-height:58px;max-width:100%;object-fit:contain}.plogos small{font-size:12px;font-weight:600;color:var(--mute)}
 
@@ -203,9 +209,12 @@ html,body{overflow-x:clip}
     <a href="https://www.google.com/maps/search/?api=1&amp;query=Opposite%20Iris%20Villa%2C%20near%20Enchey%20Gumpa%2C%20Chandmari%2C%20Gangtok%2C%20Sikkim" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Visit</b><span>Opposite Iris Villa, near Enchey Gumpa, Chandmari, Gangtok, Sikkim</span></a>
   </div></div></section>
 </main>
-<footer><div class="wrap"><a href="../" target="_blank" rel="noopener" class="fl"><img src="img/wordmark-white.png" alt="Khelum Foundation"></a>
-<p>Grassroots Football School is a project of Khelum Foundation, a not-for-profit Section 8 company in Gangtok, Sikkim. AIFF Best Grassroots Academy in India, 2023–24.</p>
-<p class="fsm"><a href="../" target="_blank" rel="noopener">Khelum Foundation ↗</a> · <a href="../#eco" target="_blank" rel="noopener">All projects ↗</a></p></div></footer>
+<footer><div class="wrap"><div class="fgrid">
+<div class="fbrand"><a href="../" target="_blank" rel="noopener" class="fl"><img src="img/wordmark-white.png" alt="Khelum Foundation"></a>
+<p>Grassroots Football School is a project of Khelum Foundation, a not-for-profit Section 8 company in Gangtok, Sikkim.</p></div>
+<div class="fcol"><h4>Khelum Foundation</h4><ul><li><a href="../" target="_blank" rel="noopener">About the foundation ↗</a></li><li><a href="../#eco" target="_blank" rel="noopener">All eight projects ↗</a></li><li><a href="https://www.youtube.com/@khelummedia4656" target="_blank" rel="noopener">Khelum Media on YouTube ↗</a></li><li><a href="https://www.instagram.com/khelum_foundation/" target="_blank" rel="noopener">Instagram ↗</a></li></ul></div>
+<div class="fcol"><h4>Get in touch</h4><ul><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Opposite%20Iris%20Villa%2C%20near%20Enchey%20Gumpa%2C%20Chandmari%2C%20Gangtok%2C%20Sikkim" target="_blank" rel="noopener">Opposite Iris Villa, near Enchey Gumpa, Chandmari, Gangtok, Sikkim</a></li><li><a href="tel:+917892203613">+91 78922 03613</a></li><li><a href="mailto:khelumfoundation@gmail.com">khelumfoundation@gmail.com</a></li></ul></div>
+</div><div class="flegal"><span>© 2026 Khelum Foundation · AIFF Best Grassroots Academy in India, 2023–24</span><span>Made in the hills of Sikkim</span></div></div></footer>
 <script>
 (()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=[['.stats .wrap>div'],['.facts .wrap>div'],['.band .kick,.band h2,.band>.wrap>.mute'],['.mvc','rl'],['.mva','rr'],['.feats>div'],['.gal img'],['.path3>*'],['.steps7>div'],['.plogos span'],['.ways a','rr'],['.socials a'],['.cb>*'],['.embed']];
