@@ -808,6 +808,28 @@ footer.fmin .wrap{display:block}
 .gl span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;flex-direction:column;gap:2px}
 .gl b{font:700 17px/1.2 Outfit,sans-serif}.gl small{font-size:13px;color:#d6e4ee}
 @media(max-width:900px){.glrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.gl{flex:0 0 62%;scroll-snap-align:start}}
+/* cinematic hero */
+.hero2.cine{min-height:min(calc(100svh - 64px),900px);padding-bottom:clamp(150px,16vw,190px)}
+.h2slides{opacity:1!important;animation:none!important;transform:none}
+.h2slides .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.h2slides .hs.on{opacity:1}
+.h2slides img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.h2slides .hs.on img{animation:kb2 7s linear forwards}
+@keyframes kb2{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.hero2.cine::after{z-index:1;background:linear-gradient(90deg,rgba(1,20,30,.84),rgba(1,20,30,.52) 45%,rgba(1,20,30,.08) 85%),linear-gradient(0deg,rgba(1,20,30,.78),transparent 42%)}
+.hero2.cine .h2in{position:relative;z-index:2}
+.h2chap{position:absolute;z-index:3;left:0;right:0;bottom:30px}
+.h2chap .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.h2chap button{all:unset;display:block;align-self:start;cursor:pointer;color:#fff;opacity:.6;transition:opacity .3s}
+.h2chap button.on,.h2chap button:hover,.h2chap button:focus-visible{opacity:1}
+.h2chap button:focus-visible{outline:2px solid var(--flag,#f5a623);outline-offset:4px}
+.h2chap i{display:block;height:3px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden;margin-bottom:10px}
+.h2chap i b{display:block;height:100%;width:0;background:#f5a623}
+.h2chap button.on i b{animation:hfill 6s linear forwards}
+@keyframes hfill{to{width:100%}}
+.h2chap strong{font:700 16px Outfit,sans-serif;display:block}.h2chap small{font-size:13px;opacity:.85;display:block;line-height:1.35}
+@media(max-width:720px){.h2chap small{display:none}.h2chap strong{font-size:13px}.h2chap .wrap{gap:8px}.hero2.cine{padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){.h2slides .hs.on img,.h2chap button.on i b{animation:none}.h2chap button.on i b{width:100%}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -854,13 +876,13 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
 <main>
 <!-- HOME -->
 <section data-view="home">
-  <div class="band hero2"><img class="h2bg" src="img/action.jpg" alt="Children playing football at a Khelum session"><div class="wrap h2in">
+  <div class="band hero2 cine"><div class="h2bg h2slides"><div class="hs on"><img src="img/hero/play.jpg" alt="Girls in Khelum kits hugging and laughing"></div><div class="hs"><img src="img/hero/scale.jpg" alt="A big group of young players celebrating at Paljor Stadium" loading="lazy"></div><div class="hs"><img src="img/hero/families.jpg" alt="A mother filming her son holding a Top Scorer trophy" loading="lazy"></div><div class="hs"><img src="img/hero/coaches.jpg" alt="A coach talking to a line of young players on a misty pitch" loading="lazy"></div><div class="hs"><img src="img/hero/win.jpg" alt="Young players sharing a trophy in front of a champions banner" loading="lazy"></div></div><div class="wrap h2in">
     <p class="kicker">Khelum Foundation · not-for-profit · Sikkim</p>
     <h1>Bringing positive change<br>through play</h1>
     <p class="lead">Sport that grows everyone it touches: children, parents, coaches and leaders. Eight projects, one 360° ecosystem.</p>
     <div class="doors"><a class="btn" href="#home" data-to="eco">Explore the ecosystem ↓</a><a class="btn ghost" href="#about">About the foundation</a></div>
     <div class="award-chip"><img src="img/award.jpg" alt=""><span><b>Best Grassroots Academy in India</b><span class="small">All India Football Federation, 2023–24</span></span></div>
-  </div></div>
+  </div><div class="h2chap"><div class="wrap"><button type="button" class="on" data-i="0" aria-label="Show photo: Play"><i><b></b></i><strong>Play</strong><small>Year-round football for girls and boys</small></button><button type="button" class="" data-i="1" aria-label="Show photo: Belong"><i><b></b></i><strong>Belong</strong><small>Hundreds of young players, one family</small></button><button type="button" class="" data-i="2" aria-label="Show photo: Families"><i><b></b></i><strong>Families</strong><small>Families cheer every step</small></button><button type="button" class="" data-i="3" aria-label="Show photo: Coaches"><i><b></b></i><strong>Coaches</strong><small>AIFF certificate courses in Sikkim</small></button><button type="button" class="" data-i="4" aria-label="Show photo: Champions"><i><b></b></i><strong>Champions</strong><small>Grassroots Playday League champions</small></button></div></div></div>
   <div class="flags" aria-hidden="true"></div>
 
   <div class="band ecoband" id="eco"><div class="wrap">
@@ -2238,5 +2260,9 @@ const onS=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,h
 addEventListener('scroll',onS,{passive:true});addEventListener('hashchange',()=>setTimeout(onS,50));onS()})();
 </script>
 <script>{const v=document.getElementById('khVid');if(v&&!window.claude&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname)&&location.protocol.startsWith('http'))v.addEventListener('click',e=>{if(v.classList.contains('playing'))return;e.preventDefault();v.classList.add('playing');v.insertAdjacentHTML('beforeend','<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0" title="Khelum video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')})}</script>
+<script>{const h=document.querySelector('.hero2.cine');if(h){const S=h.querySelectorAll('.hs'),B=h.querySelectorAll('.h2chap button'),R=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t;
+const go=n=>{i=n;S.forEach((e,j)=>e.classList.toggle('on',j==n));B.forEach((e,j)=>{e.classList.remove('on');void e.offsetWidth;e.classList.toggle('on',j==n)})};
+const run=()=>{clearInterval(t);if(!R)t=setInterval(()=>{if(!document.hidden&&h.offsetParent)go((i+1)%S.length)},6000)};
+h.querySelector('.h2chap').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);run()}});run()}}</script>
 </body>
 </html>
