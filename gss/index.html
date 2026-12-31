@@ -4,6 +4,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5 -25 200 190'%3E%3Crect x='-5' y='-25' width='200' height='190' rx='40' fill='%236a4fb0'/%3E%3Cg fill='%23ffffff'%3E%3Ccircle cx='26.5' cy='71' r='19.5'/%3E%3Crect x='65' y='7' width='29.5' height='125.5'/%3E%3Cpath d='M147 9h39l-42 61 42 60h-39l-42-60z'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Year-round, holistic multi-sport education focused on skill development, physical literacy, social-emotional growth and healthy lifestyles.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>:root{--c:#6a4fb0}
 *{box-sizing:border-box}
 :root{color-scheme:light;--n:#023852;--a:#f7a832;--ink:#12212b;--mute:#566673;--line:#e1e7ec;--soft:#f3f6f8;--r:12px}
@@ -293,6 +294,17 @@ footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scal
 @media(max-width:820px){.pmstage{grid-template-columns:1fr;min-height:0}.pmbig{aspect-ratio:4/4}.pmlist a{flex:none}}
 @media(max-width:520px){.pmbig{aspect-ratio:4/4.6}.pmlist a:nth-child(n+4){display:none}}
 @media(prefers-reduced-motion:reduce){.pmbig a.on img{animation:none}.pmst>*{transform:none;opacity:1;transition:none}.pmlist a.on i{animation:none;transform:scaleX(1)}}
+/* ---- editorial typography (matches the foundation Media Centre) ---- */
+:root{--serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;--txt:#1f2d37}
+.mva p{font-family:var(--serif);font-size:20px;line-height:1.75;color:var(--txt);max-width:34em;margin:0;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.mva p::first-letter{float:left;font:600 3.3em/.82 var(--serif);color:color-mix(in srgb,var(--c) 75%,#000);margin:.06em .1em 0 0}
+.mvc p{font:600 21px/1.45 var(--serif);color:var(--ink);letter-spacing:0}
+.mvc span{font-family:Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.band .wrap>.mute,.pmhead .mute{font-size:17px;line-height:1.65}
+.pmst h3{font-size:clamp(21px,2.1vw,27px);line-height:1.18;font-weight:700}
+.pmlist b{font-size:15px;line-height:1.25}
+.pmtag,.pmown{font-size:11px;letter-spacing:.1em}
+@media(max-width:820px){.mva p{font-size:18.5px;line-height:1.72}.mvc p{font-size:19px}}
 </style></head>
 <body>
 <div class="kintro" id="kIntro" hidden aria-hidden="true" style="--kd:#9b7fe6"><div class="ki-stage"><span class="ki-ring"></span><span class="ki-burst"><i style="--r:-150deg"></i><i style="--r:-120deg"></i><i style="--r:-90deg"></i><i style="--r:-60deg"></i><i style="--r:-30deg"></i><i style="--r:0deg"></i><i style="--r:30deg"></i></span><svg viewBox="-10 -40 210 200"><circle class="ki-dot" cx="26.5" cy="71" r="19.5"/><rect class="ki-bar" x="65" y="7" width="29.5" height="125.5"/><path class="ki-chev" d="M147 9h39l-42 61 42 60h-39l-42-60z"/></svg></div><p class="ki-name"></p><p class="ki-sub">A Khelum Foundation project</p><button type="button" class="ki-skip" tabindex="-1">Skip</button></div>
