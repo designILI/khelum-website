@@ -252,6 +252,47 @@ footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scal
 .ki-skip{all:unset;cursor:pointer;position:absolute;right:20px;bottom:20px;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cfe0ea;padding:8px 14px;border:1px solid rgba(255,255,255,.25);border-radius:99px}
 .ki-skip:hover,.ki-skip:focus-visible{background:#f7a832;color:#0b1d29;border-color:#f7a832}
 .kintro .ki-p.out{}
+/* Media Centre stories */
+.pmc{background:linear-gradient(180deg,#fff,var(--soft))}
+.pmhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;margin-bottom:28px}
+.pmhead h2{margin:0 0 8px}
+.pmbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--n);color:#fff;font-weight:600;text-decoration:none;position:relative;overflow:hidden;transition:transform .2s}
+.pmbtn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);transition:transform .8s}
+.pmbtn:hover{transform:translateY(-2px)}.pmbtn:hover::after{transform:translateX(100%)}
+.pmstage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;min-height:440px}
+.pmbig{position:relative;border-radius:20px;overflow:hidden;background:var(--n);box-shadow:0 24px 56px rgba(2,56,82,.22)}
+.pmbig a{position:absolute;inset:0;color:#fff;text-decoration:none;opacity:0;transition:opacity .9s}
+.pmbig a.on{opacity:1;z-index:2}
+.pmbig img{width:100%;height:100%;object-fit:cover}
+.pmbig a.on img{animation:pmkb 7s ease-out forwards}
+@keyframes pmkb{from{transform:scale(1.13) translate(1.5%,1%)}to{transform:scale(1.02)}}
+.pmbig a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(1,26,39,.92))}
+.pmst{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,3vw,28px);z-index:2;display:flex;flex-direction:column;gap:10px}
+.pmst>*{transform:translateY(16px);opacity:0;transition:transform .6s,opacity .6s}
+.pmbig a.on .pmst>*{transform:none;opacity:1}.pmbig a.on .pmst>*:nth-child(2){transition-delay:.12s}.pmbig a.on .pmst>*:nth-child(3){transition-delay:.24s}
+.pmst>span{display:flex;gap:6px;flex-wrap:wrap}
+.pmst h3{color:#fff;font-size:clamp(20px,2.3vw,28px);line-height:1.12;margin:0;text-wrap:balance}
+.pmtag,.pmown{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--tc);padding:6px 10px 6px 8px;border-radius:999px}
+.pmtag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.pmown{background:var(--c);padding:6px 10px}
+.pmchips{display:flex;gap:6px;flex-wrap:wrap}
+.pmchips span{font-size:12.5px;padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.14);backdrop-filter:blur(4px);color:#dbe8f0}
+.pmchips b{font:800 15px Outfit,sans-serif;color:#fff;margin-right:4px}
+.pmlist{display:flex;flex-direction:column;gap:10px}
+.pmlist a{position:relative;flex:1;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:14px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
+.pmlist img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.pmlist b{font:700 15px/1.22 Outfit,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmlist small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.pmlist small em{font-style:normal;font-weight:700;color:var(--tc)}
+.pmlist i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);transform:scaleX(0);transform-origin:0 50%}
+.pmlist a.on{border-color:var(--c);transform:translateX(-6px);box-shadow:0 10px 26px rgba(2,56,82,.12)}
+.pmlist a.on i{animation:pmfill 6.5s linear forwards}
+.pmc.paused .pmlist a.on i{animation-play-state:paused}
+@keyframes pmfill{to{transform:scaleX(1)}}
+.pmnote{margin:18px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.pmstage{grid-template-columns:1fr;min-height:0}.pmbig{aspect-ratio:4/4}.pmlist a{flex:none}}
+@media(max-width:520px){.pmbig{aspect-ratio:4/4.6}.pmlist a:nth-child(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){.pmbig a.on img{animation:none}.pmst>*{transform:none;opacity:1;transition:none}.pmlist a.on i{animation:none;transform:scaleX(1)}}
 </style></head>
 <body>
 <div class="kintro" id="kIntro" hidden aria-hidden="true" style="--kd:#e8b21a"><div class="ki-stage"><span class="ki-ring"></span><span class="ki-burst"><i style="--r:-150deg"></i><i style="--r:-120deg"></i><i style="--r:-90deg"></i><i style="--r:-60deg"></i><i style="--r:-30deg"></i><i style="--r:0deg"></i><i style="--r:30deg"></i></span><svg viewBox="-10 -40 210 200"><circle class="ki-dot" cx="26.5" cy="71" r="19.5"/><rect class="ki-bar" x="65" y="7" width="29.5" height="125.5"/><path class="ki-chev" d="M147 9h39l-42 61 42 60h-39l-42-60z"/></svg></div><p class="ki-name"></p><p class="ki-sub">A Khelum Foundation project</p><button type="button" class="ki-skip" tabindex="-1">Skip</button></div>
@@ -259,7 +300,7 @@ footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scal
 <div class="prog" aria-hidden="true"></div>
 <div class="kf"><div class="wrap"><a href="../" target="_blank" rel="noopener"><img src="img/wordmark-white.png" alt="Khelum Foundation"><span>A Khelum Foundation project</span></a><a href="../#eco" target="_blank" rel="noopener" class="kfo">Explore all eight projects ↗</a></div></div>
 <header class="top"><div class="wrap"><div class="brand"><a href="../" target="_blank" rel="noopener" title="Khelum Foundation" aria-label="Khelum Foundation home"><img class="bwm" src="img/wordmark.png" alt="Khelum"></a><i class="bdiv" aria-hidden="true"></i><a href="#top"><b>Grassroots Football School</b></a></div>
-<nav aria-label="Sections"><a href="#about">About</a><a href="#highlights">Highlights</a><a href="#gallery">Gallery</a><a href="#parents">Parents</a><a href="#contact">Contact</a></nav></div></header>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#highlights">Highlights</a><a href="#gallery">Gallery</a><a href="#stories">Stories</a><a href="#parents">Parents</a><a href="#contact">Contact</a></nav></div></header>
 <main id="top">
 <section class="hero"><img class="hbg" src="img/hero.jpg" alt=""><div class="wrap hin">
   <p class="hk">Ages 6–14</p>
@@ -282,6 +323,11 @@ footer .fside a:hover::after,footer .fside a:focus-visible::after{transform:scal
 <p class="vmore"><a href="https://www.youtube.com/@khelummedia4656" target="_blank" rel="noopener">More on the Khelum Media YouTube channel ↗</a></p></div></section>
 <section class="band" id="gallery"><div class="wrap"><div class="gal g4"><img src="img/g1.jpg" alt="Grassroots Football School" loading="lazy"><img src="img/g2.jpg" alt="Grassroots Football School" loading="lazy"><img src="img/g3.jpg" alt="Grassroots Football School" loading="lazy"><img src="img/g4.jpg" alt="Grassroots Football School" loading="lazy"></div></div></section>
 <section class="band"><div class="wrap"><p class="kick">The player pathway</p><h2>From first kick to match day</h2><div class="path3"><div class=""><span class="pb" style="--c:#1f6fb5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2"/><circle cx="12" cy="5.5" r="2"/><circle cx="17" cy="8" r="2"/><path d="M12 11c-3.5 0-6 3.2-6 5.8 0 1.9 1.6 2.7 3.2 2.2 1-.3 1.8-.6 2.8-.6s1.8.3 2.8.6c1.6.5 3.2-.3 3.2-2.2 0-2.6-2.5-5.8-6-5.8z"/></svg></span><b>Mountain Cubs FC</b><span>Ages 5–13 · club and winter camp</span></div><span class="arr" aria-hidden="true">→</span><div class="on"><span class="pb" style="--c:#e8b21a"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.7h-5L8 10.4zM12 3v4.5M16 10.4l4.3-1.4M14.5 15.1l2.6 3.7M9.5 15.1l-2.6 3.7M8 10.4L3.7 9"/></svg></span><b>Grassroots Football School</b><span>Ages 6–14</span></div><span class="arr" aria-hidden="true">→</span><div class=""><span class="pb" style="--c:#1597b5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8 21h8M9.5 18h5"/></svg></span><b>Grassroots Playday League</b><span>Ages 6–12</span></div></div></div></section>
+<section class="band pmc" id="stories"><div class="wrap">
+  <div class="pmhead"><div><p class="kick">From the Media Centre</p><h2>GFS in the news</h2><p class="mute">Stories about Grassroots Football School from the Khelum Media Centre, alongside the latest from across Khelum.</p></div><a class="pmbtn" href="../#media" target="_blank" rel="noopener">Visit the Media Centre <span aria-hidden="true">↗</span></a></div>
+  <div class="pmstage"><div class="pmbig"><a href="../#news-u12-inter-school-2026" target="_blank" rel="noopener" data-k="0" tabindex="0" class="on"><img src="img/mc/cd8734074033.jpg" alt="" loading="lazy" style="object-position:50% 62%"><div class="pmst"><span><span class="pmtag" style="--tc:#1597b5">Tournaments</span><span class="pmown">GFS</span></span><h3>New Friends, One Game: Our Second Under-12 Inter-School Football Tournament, 2026</h3><div class="pmchips"><span><b>6</b>schools</span><span><b>15</b>matches</span><span><b>76</b>goals</span></div></div></a><a href="../#news-alumni-tournament-2026" target="_blank" rel="noopener" data-k="1" tabindex="-1"><img src="img/mc/b386cead578e.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div class="pmst"><span><span class="pmtag" style="--tc:#1597b5">Tournaments</span><span class="pmown">GFS</span></span><h3>Behind the Whistle: Khelum Foundation at the TNA Inter-School Alumni Football Tournament 2026</h3><div class="pmchips"><span><b>9</b>schools</span><span><b>19</b>fixtures</span><span><b>0</b>red cards</span></div></div></a><a href="../#news-taktse-olympics-2026" target="_blank" rel="noopener" data-k="2" tabindex="-1"><img src="img/mc/203373c8712b.jpg" alt="" loading="lazy" style="object-position:50% 35%"><div class="pmst"><span><span class="pmtag" style="--tc:#6a4fb0">Schools</span><span class="pmown">GFS</span></span><h3>Ready, Set, Go: A Day of Games at the Taktse Olympics 2026</h3><div class="pmchips"><span><b>80+</b>events</span><span><b>K–12</b>every grade</span><span><b>3</b>tug of war finals</span></div></div></a><a href="../#news-gpd-2026" target="_blank" rel="noopener" data-k="3" tabindex="-1"><img src="img/mc/80dd8427843b.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div class="pmst"><span><span class="pmtag" style="--tc:#1fb35a">Leagues</span></span><h3>Play, Learn, Grow, Together: Inside the Grassroots PlayDay League 2026</h3><div class="pmchips"><span><b>266</b>young players</span><span><b>176</b>matches</span><span><b>300+</b>parents</span></div></div></a></div><div class="pmlist"><a href="../#news-u12-inter-school-2026" target="_blank" rel="noopener" data-k="0" style="--tc:#1597b5"><img src="img/mc/cd8734074033.jpg" alt="" loading="lazy" style="object-position:50% 62%"><span><b>New Friends, One Game: Our Second Under-12 Inter-School Football Tournament, 2026</b><small><em>Tournaments</em> · 28 Dec 2026 · 6 min read</small></span><i></i></a><a href="../#news-alumni-tournament-2026" target="_blank" rel="noopener" data-k="1" style="--tc:#1597b5"><img src="img/mc/b386cead578e.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span><b>Behind the Whistle: Khelum Foundation at the TNA Inter-School Alumni Football Tournament 2026</b><small><em>Tournaments</em> · 30 Dec 2026 · 4 min read</small></span><i></i></a><a href="../#news-taktse-olympics-2026" target="_blank" rel="noopener" data-k="2" style="--tc:#6a4fb0"><img src="img/mc/203373c8712b.jpg" alt="" loading="lazy" style="object-position:50% 35%"><span><b>Ready, Set, Go: A Day of Games at the Taktse Olympics 2026</b><small><em>Schools</em> · 30 Dec 2026 · 4 min read</small></span><i></i></a><a href="../#news-gpd-2026" target="_blank" rel="noopener" data-k="3" style="--tc:#1fb35a"><img src="img/mc/80dd8427843b.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span><b>Play, Learn, Grow, Together: Inside the Grassroots PlayDay League 2026</b><small><em>Leagues</em> · 28 Dec 2026 · 5 min read</small></span><i></i></a></div></div>
+  <p class="pmnote">Read the full stories, cheer them on and leave a comment in the Khelum Foundation Media Centre.</p>
+</div></section>
 <section class="band soft" id="parents"><div class="wrap"><p class="kick">For parents</p><h2>Your child at GFS</h2><p class="mute">Report cards, certificates and registration. Sign in to see what your child's coach has shared with you.</p>
   <div class="embed" id="embParents"><p><a href="../#parents-gfs" target="_blank" rel="noopener">Open the parent section ↗</a></p></div></div></section>
 <section class="band" id="contact"><div class="wrap ct">
@@ -324,6 +370,11 @@ if(vis&&!R&&!document.hidden)raf=requestAnimationFrame(draw)};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
 band.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=band.getBoundingClientRect();hover=true;ball.tx=e.clientX-r.left;ball.ty=e.clientY-r.top});band.addEventListener('pointerleave',()=>{hover=false});
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)kick()}).observe(band);addEventListener('resize',()=>{size();kick()});document.addEventListener('visibilitychange',kick);size();requestAnimationFrame(draw)}}</script>
+<script>{const S=document.querySelector('.pmc');if(S){const R=matchMedia('(prefers-reduced-motion: reduce)').matches,B=S.querySelectorAll('.pmbig a'),I=S.querySelectorAll('.pmlist a');let i=0,t,paused=false,vis=false;
+const go=k=>{i=(k+B.length)%B.length;B.forEach((a,j)=>{a.classList.toggle('on',j===i);a.tabIndex=j===i?0:-1;a.setAttribute('aria-hidden',j!==i)});I.forEach((a,j)=>{a.classList.remove('on');if(j===i){void a.offsetWidth;a.classList.add('on')}});clearTimeout(t);if(!R&&!paused&&vis&&B.length>1)t=setTimeout(()=>go(i+1),6500)};
+I.forEach((a,j)=>a.addEventListener('mouseenter',()=>{if(j!==i)go(j)}));
+const st=S.querySelector('.pmstage');['mouseenter','focusin'].forEach(ev=>st.addEventListener(ev,()=>{paused=true;S.classList.add('paused');clearTimeout(t)}));['mouseleave','focusout'].forEach(ev=>st.addEventListener(ev,e=>{if(e.relatedTarget&&st.contains(e.relatedTarget))return;paused=false;S.classList.remove('paused');go(i)}));
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v!==vis){vis=v;go(i)}},{threshold:.25}).observe(S);else{vis=true;go(0)}}}</script>
 <script>{const F=document.querySelector('footer');if(F){const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if('IntersectionObserver' in window&&!R){F.classList.add('pre');const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){F.classList.add('in');F.classList.remove('pre');o.disconnect()}},{threshold:.15});o.observe(F)}
 const t=F.querySelector('.ftop');t&&t.addEventListener('click',()=>{t.classList.remove('go');void t.offsetWidth;t.classList.add('go');scrollTo({top:0,behavior:R?'auto':'smooth'})})}}</script>
