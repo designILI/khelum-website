@@ -1894,13 +1894,21 @@ html{scroll-padding-top:calc(var(--hh,72px) + 16px)}
 .champs .chl{font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffcf70}
 .champs b{font:800 clamp(26px,3vw,38px)/1.05 Outfit,sans-serif}
 .champs .fs{color:#d6e4ee;font-size:15px}.champs em{font-style:normal;font-weight:800;color:#f7a832}
+.sponsors{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.splogos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.splogos li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;height:112px;display:grid;place-items:center;padding:16px 18px}
+.splogos img{max-width:86%;max-height:50px;width:auto;height:auto;object-fit:contain}
+.splogos li.sq img{max-height:84px}
+.splogos li.media{border-style:dashed;padding-top:26px}
+.splogos li.media img{max-height:40px}
+.splogos li.media small{position:absolute;top:9px;left:0;right:0;text-align:center;font:700 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .inthenews{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:clamp(22px,4vw,48px);align-items:center;margin-top:30px;padding-top:30px;border-top:1px solid var(--line)}
 .inthenews .clip{display:block;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(2,39,58,.22);border-radius:4px;overflow:hidden;background:#fff;padding:8px}
 .inthenews .clip img{display:block;width:100%;height:auto}
 .inthenews h3{font:800 clamp(22px,2.4vw,30px)/1.15 Outfit,sans-serif;margin:0 0 8px}
 a.btn.line{background:transparent;color:#02273a;box-shadow:inset 0 0 0 2px #02273a}a.btn.line:hover{background:#02273a;color:#fff}
 .evdate.ev2 b{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
-@media(max-width:720px){.champs{grid-template-columns:1fr}.inthenews{grid-template-columns:1fr}.inthenews .clip{max-width:260px;margin:0 auto}}
+@media(max-width:720px){.splogos{grid-template-columns:1fr 1fr}.splogos li.media{grid-column:1/-1}.splogos li{height:104px}.splogos li.sq img{max-height:76px}.splogos li.media img{max-width:70%}.champs{grid-template-columns:1fr}.inthenews{grid-template-columns:1fr}.inthenews .clip{max-width:260px;margin:0 auto}}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -2337,6 +2345,17 @@ body.app .prog,body.bare .prog{display:none}html,body{overflow-x:clip}
       <div><h3>U12 Boys · Group A</h3><ol><li>Bojoghari<li>Nazitam School<li>Amitabha School<li>TNA×GFS Phoenix</ol></div>
       <div><h3>U12 Boys · Group B</h3><ol><li>King George<li>Enchey School<li>TNA×GFS Dragons</ol></div>
       <div><h3>U12 Girls</h3><ol><li>TNA×GFS Girls<li>Amitabha Girls<li>King George Girls</ol></div>
+    </div>
+    <div class="sponsors">
+      <p class="kicker" style="margin:0 0 14px">Supported by</p>
+      <ul class="splogos">
+        <li><img src="img/news/sp-decathlon-kipsta.png" alt="Decathlon | Kipsta" loading="lazy"></li>
+        <li class="sq"><img src="img/news/sp-sikkim-inspires.png" alt="Sikkim Inspires, Government of Sikkim" loading="lazy"></li>
+        <li><img src="img/news/sp-smcahp.png" alt="SMCAHP, Sikkim Manipal University" loading="lazy"></li>
+        <li class="sq"><img src="img/news/sp-northway.png" alt="The Northway Inn International" loading="lazy"></li>
+        <li class="media"><small>Media partner</small><img src="img/news/sp-sikkim-express.png" alt="Sikkim Express" loading="lazy"></li>
+      </ul>
+      <p class="small mute" style="margin:12px 0 0">and other well-wishers</p>
     </div>
     <div class="inthenews">
       <a class="clip" href="img/news/se-u12-2026.jpg" target="_blank" rel="noopener"><img src="img/news/se-u12-2026.jpg" alt="Sikkim Express clipping: Khelum Grassroots U-12 Inter-School Football Tournament kicks off" loading="lazy"></a>
