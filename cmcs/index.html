@@ -666,7 +666,7 @@ const t=F.querySelector('.ftop');t&&t.addEventListener('click',()=>{t.classList.
 const E=[["embParents", "../#parents-cmcs", {"project": "cmcs"}]];
 try{const embed=await window.claude?.use?.("embed");if(embed?.render)for(const [id,slug,input] of E){const el=document.getElementById(id);if(el)await embed.render(el,{server:"Artifacts",tool:"render_artifact",input:{slug,input}})}}catch(e){}
 </script>
-<script>window.KBOLD={"h": ".top", "n": "nav", "bar": [["#parents", "Register a child"], ["#contact", "Contact"]], "after": ".hero", "count": "b", "countIn": ".stats"};(function(){
+<script>/*toTopSame*/document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#top"]');if(!a)return;e.preventDefault();document.body.classList.remove('navopen');scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});</script><script>window.KBOLD={"h": ".top", "n": "nav", "bar": [["#parents", "Register a child"], ["#contact", "Contact"]], "after": ".hero", "count": "b", "countIn": ".stats"};(function(){
 var C=window.KBOLD||{};
 var H=document.querySelector(C.h),N=H&&H.querySelector(C.n),B=document.body;
 if(H&&N){

@@ -3706,5 +3706,5 @@ var sync=function(){var on=ch.querySelector('button.on');if(!on)return;var t=on.
 w.textContent='';var b=document.createElement('b');b.textContent=t;b.appendChild(document.createElement('i'));var m=document.createElement('small');m.textContent=sm;w.appendChild(b);w.appendChild(m);w.classList.remove('go');void w.offsetWidth;w.classList.add('go')};
 new MutationObserver(sync).observe(ch,{subtree:true,attributes:true,attributeFilter:['class']});sync();})();
 </script>
-</body>
+<script>document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.dataset.to||e.metaKey||e.ctrlKey||e.shiftKey)return;const h=a.getAttribute('href'),cur=location.hash||'#home';if(h!==cur&&!(h==='#home'&&(cur==='#'||cur==='')))return;e.preventDefault();document.body.classList.remove('navopen');const R=matchMedia('(prefers-reduced-motion: reduce)').matches;scrollTo({top:0,behavior:R?'auto':'smooth'});a.blur()});</script></body>
 </html>
