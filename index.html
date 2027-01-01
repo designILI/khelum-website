@@ -1909,6 +1909,7 @@ html{scroll-padding-top:calc(var(--hh,72px) + 16px)}
 a.btn.line{background:transparent;color:#02273a;box-shadow:inset 0 0 0 2px #02273a}a.btn.line:hover{background:#02273a;color:#fff}
 .evdate.ev2 b{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
 @media(max-width:720px){.splogos{grid-template-columns:1fr 1fr}.splogos li.media{grid-column:1/-1}.splogos li{height:104px}.splogos li.sq img{max-height:76px}.splogos li.media img{max-width:70%}.champs{grid-template-columns:1fr}.inthenews{grid-template-columns:1fr}.inthenews .clip{max-width:260px;margin:0 auto}}
+a.enode{text-decoration:none}
 /* closing quote */
 .qband{position:relative;overflow:hidden;padding:clamp(72px,10vw,128px) max(5vw,16px);background:linear-gradient(135deg,#fff3d6 0%,#ffe3ae 45%,#ffd2a8 100%);color:#023852;text-align:center}
 .qband::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 65%);pointer-events:none}
@@ -2625,11 +2626,11 @@ function drawEco(){
     <svg class="elines" viewBox="0 0 100 100" aria-hidden="true">${pos.map(([x,y],i)=>`<line data-l="${RING[i]}" x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}"/><line class="fl" data-f="${RING[i]}" x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}"/>`).join('')}</svg>
     <div class="orbit o1" aria-hidden="true"></div><div class="orbit o2" aria-hidden="true"></div>
     <div class="ecore" id="eCore"></div>
-    ${RING.map((id,i)=>{const p=P(id);return `<button type="button" class="enode" data-eco="${id}" style="left:${pos[i][0].toFixed(2)}%;top:${pos[i][1].toFixed(2)}%;--c:${p.c};--d:${(i*90)}ms" aria-label="${esc(p.t)}: show, then press again to visit its website">${badge(p)}<b>${p.s==='GFS'||p.s==='GSS'||p.s==='CMCS'||p.s==='GPD'?p.t:p.t}</b></button>`}).join('')}
+    ${RING.map((id,i)=>{const p=P(id);return `<a class="enode" href="${esc(psite(id)||'#eco')}" target="_blank" rel="noopener" data-eco="${id}" style="left:${pos[i][0].toFixed(2)}%;top:${pos[i][1].toFixed(2)}%;--c:${p.c};--d:${(i*90)}ms" aria-label="${esc(p.t)}: show, then press again to visit its website">${badge(p)}<b>${p.t}</b></a>`}).join('')}
   </div><div class="ecard" id="eCard" aria-live="polite"></div>`;
   const W=$('#ecoWrap');
   W.addEventListener('pointerover',e=>{if(e.target.closest('.ecore')&&e.pointerType==='mouse'){ecoHold();W.classList.add('act');return selEco('kf')}const b=e.target.closest('.enode');if(b&&e.pointerType==='mouse'){ecoHold();W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('pointerleave',()=>W.classList.remove('act'));
-  W.addEventListener('click',e=>{const st=e.target.closest('[data-step]');if(st){ecoHold();const i=Math.max(0,RING.indexOf(ecoSel));return selEco(RING[(i+ +st.dataset.step+RING.length)%RING.length])}const b=e.target.closest('.enode');if(b){ecoHold();W.classList.add('act');const id=b.dataset.eco,u=psite(id),was=e.detail===0?ecoSel:W._pre;if(id===was&&u){window.open(u,'_blank','noopener');return}selEco(id)}});
+  W.addEventListener('click',e=>{const st=e.target.closest('[data-step]');if(st){ecoHold();const i=Math.max(0,RING.indexOf(ecoSel));return selEco(RING[(i+ +st.dataset.step+RING.length)%RING.length])}const b=e.target.closest('.enode');if(b){ecoHold();W.classList.add('act');const id=b.dataset.eco,u=psite(id),was=e.detail===0?ecoSel:W._pre;if(id===was&&u)return;e.preventDefault();selEco(id)}});
   W.addEventListener('pointerdown',e=>{W._pre=ecoSel},true);
   W.addEventListener('focusin',e=>{if(e.target.closest('.ecore')){ecoHold();W.classList.add('act');return selEco('kf')}const b=e.target.closest('.enode');if(b){ecoHold();W.classList.add('act');selEco(b.dataset.eco)}});W.addEventListener('focusout',e=>{if(!W.contains(e.relatedTarget))W.classList.remove('act')});
   const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){W.classList.add('in');io.disconnect();startEco()}})},{threshold:.25});io.observe(W);
@@ -2659,7 +2660,7 @@ function selEco(id,auto){
   ecoCount(c);
 }
 function ecoCount(c){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;c.querySelectorAll('.estats b').forEach(b=>{const m=b.textContent.trim().match(/^(\d[\d,]*)(\+|%)?$/);if(!m)return;const to=+m[1].replace(/,/g,''),sf=m[2]||'',t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=v+sf;if(k<1)requestAnimationFrame(f)};b.textContent='0'+sf;requestAnimationFrame(f)})}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-eco]');if(!a)return;e.preventDefault();ecoHold();selEco(a.dataset.eco);const t=document.getElementById('eco');if(location.hash&&location.hash!=='#home')location.hash='#home';setTimeout(()=>document.getElementById('eco').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),30)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-eco]:not(.enode)');if(!a)return;e.preventDefault();ecoHold();selEco(a.dataset.eco);const t=document.getElementById('eco');if(location.hash&&location.hash!=='#home')location.hash='#home';setTimeout(()=>document.getElementById('eco').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),30)});
 
 /* ---------- parents (embedded on project sites) ---------- */
 let FAMDOC=null,ppTab='rep';
